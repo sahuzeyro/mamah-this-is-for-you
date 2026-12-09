@@ -81,32 +81,87 @@ const DEFAULT_WISH_PHOTO_CSS = 'url("image-1.jpeg")';
  *   - HTML text/blocks : <!--CFG:key-->default<!--/CFG:key-->
  *   - BIRTHDAY object  : /*CFG:birthday*\/default/*CFG-END:birthday*\/
  *   - videoUrl/wishPhoto: the built-in default string is swapped for config
+ * If index.html was saved WITHOUT anchors (e.g. the rendered page was re-uploaded),
+ * a structural fallback matches the known elements directly — config still applies.
  */
+const CFG_FALLBACK = {
+  wishHeadline: /(<h2 class="wish-headline">)[\s\S]*?(<\/h2>)/,
+  wishReturns: /(<p class="wish-returns">)[\s\S]*?(<\/p>)/,
+  wishDedication: /(<p class="wish-dedication">)[\s\S]*?(<\/p>)/,
+  signature: /(<p class="wish-wisher">)[\s\S]*?(<\/p>)/,
+  wishBody: /(<div class="wish-body">)[\s\S]*?(<\/div>)/,
+  album: /(<div class="album-grid">)[\s\S]*?(<\/div>)/
+};
+
 function applyConfig(html, cfg) {
+  const hadAnchors = html.indexOf("<!--CFG:") !== -1 || html.indexOf("/*CFG:birthday*/") !== -1;
+  let usedFallback = false;
   const putHtml = (key, value) => {
     const re = new RegExp("<!--CFG:" + key + "-->[\\s\\S]*?<!--/CFG:" + key + "-->", "g");
     // function replacer so "$", "'" etc. in values stay literal
-    html = html.replace(re, () => String(value));
+    let hit = false;
+    html = html.replace(re, () => { hit = true; return String(value); });
+    if (hit) return;
+    // no anchor → inject between the element's own tags
+    const fb = CFG_FALLBACK[key];
+    if (fb) {
+      const m = fb.exec(html);
+      if (m) {
+        usedFallback = true;
+        html = html.slice(0, m.index) + m[1] + String(value) + m[2] + html.slice(m.index + m[0].length);
+      } else {
+        console.warn('[config] could not find a place to inject "' + key + '" in index.html');
+      }
+    }
   };
 
   if (cfg && typeof cfg === "object") {
     if (cfg.birthday && typeof cfg.birthday === "object") {
+      let hit = false;
       html = html.replace(
         /\/\*CFG:birthday\*\/[\s\S]*?\/\*CFG-END:birthday\*\//g,
-        () => JSON.stringify(cfg.birthday)
+        () => { hit = true; return JSON.stringify(cfg.birthday); }
       );
+      if (!hit) {
+        // rendered page style: const BIRTHDAY = {...};
+        const m = /(const BIRTHDAY\s*=\s*)[^\n]*;/.exec(html);
+        if (m) {
+          usedFallback = true;
+          html = html.slice(0, m.index) + m[1] + JSON.stringify(cfg.birthday) + ";" +
+            html.slice(m.index + m[0].length);
+        } else {
+          console.warn('[config] could not find a place to inject "birthday" in index.html');
+        }
+      }
     }
     if (typeof cfg.wishHeadline === "string") putHtml("wishHeadline", escapeHtml(cfg.wishHeadline));
     if (typeof cfg.wishReturns === "string") putHtml("wishReturns", escapeHtml(cfg.wishReturns));
     if (typeof cfg.wishDedication === "string") putHtml("wishDedication", escapeHtml(cfg.wishDedication));
     if (typeof cfg.signature === "string") putHtml("signature", escapeHtml(cfg.signature));
     if (typeof cfg.videoUrl === "string" && cfg.videoUrl) {
-      html = html.split(DEFAULT_VIDEO_URL).join(escapeHtml(cfg.videoUrl));
+      const url = escapeHtml(cfg.videoUrl);
+      const before = html;
+      html = html.split(DEFAULT_VIDEO_URL).join(url);
+      if (html === before) {
+        // anchor-less/rendered file: swap the actual <source> tag instead
+        const m = /(<source src=")[^"]*(" type="video\/mp4">)/.exec(html);
+        if (m) {
+          usedFallback = true;
+          html = html.slice(0, m.index) + m[1] + url + m[2] + html.slice(m.index + m[0].length);
+        }
+      }
     }
     if (typeof cfg.wishPhoto === "string" && cfg.wishPhoto) {
       // inside url("...") — a double quote would break out of the CSS string
       const photo = cfg.wishPhoto.replace(/["\\]/g, "");
-      html = html.split(DEFAULT_WISH_PHOTO_CSS).join('url("' + photo + '")');
+      const css = 'url("' + photo + '")';
+      const before = html;
+      html = html.split(DEFAULT_WISH_PHOTO_CSS).join(css);
+      if (html === before && /url\("[^"]*"\)/.test(html)) {
+        // anchor-less/rendered file: replace the quoted background url(s) directly
+        usedFallback = true;
+        html = html.replace(/url\("[^"]*"\)/g, css);
+      }
     }
     if (Array.isArray(cfg.wishMessage) && cfg.wishMessage.length) {
       const body = cfg.wishMessage
@@ -135,6 +190,9 @@ function applyConfig(html, cfg) {
       });
       putHtml("album", figures.join("\n"));
     }
+  }
+  if (usedFallback && !hadAnchors) {
+    console.log("[config] index.html has no CFG anchors — injected config by matching elements instead");
   }
   return html;
 }
