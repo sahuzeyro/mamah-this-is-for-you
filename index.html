@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbeef2">
+<title>A Little Birthday Surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Sacramento&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff8fa;--blush:#fde8ef;--pink:#e77e9f;--rose:#b84e70;
+  --wine:#702d46;--muted:#956b79;--line:#f1d2dc;--gold:#c69a60;
+  --shadow:0 18px 50px rgba(116,43,69,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--wine);font-family:"DM Sans",Arial,sans-serif}
+button{font:inherit}
+.hidden{display:none!important}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outline-offset:4px}
+.script{font-family:"Sacramento",cursive;font-weight:400}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.soft-glow{box-shadow:0 0 0 1px #fff,0 0 30px rgba(231,126,159,.18)}
+/* PAGE 1 — minimal premium welcome screen (blush + cream) */
+#welcome{
+ min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;
+ background:
+ radial-gradient(ellipse 72% 58% at 50% 50%,rgba(255,252,247,.96) 0%,rgba(253,240,236,.9) 42%,transparent 76%),
+ linear-gradient(165deg,#f9dfe9 0%,#fceeea 48%,#f8dce7 100%);
+ isolation:isolate;
+}
+#welcome:before{content:"";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+ width:min(78vw,520px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,250,243,.7) 0%,rgba(255,246,240,.35) 45%,transparent 72%);
+ filter:blur(6px)}
+.gift-hit{position:relative;z-index:4;width:clamp(180px,54vw,255px);aspect-ratio:1;display:grid;place-items:center;
+ cursor:pointer;-webkit-tap-highlight-color:transparent;animation:gift-float 4.6s ease-in-out infinite}
+.gift-shadow{position:absolute;bottom:15%;width:58%;height:9%;border-radius:50%;
+ background:rgba(155,85,110,.17);filter:blur(14px);animation:shadow-breathe 4.6s ease-in-out infinite}
+.gift-box{position:absolute;bottom:18%;width:57%;height:43%;border-radius:9px 9px 13px 13px;z-index:2;
+ background:linear-gradient(155deg,#f8cbdb 0%,#f1aac2 48%,#ea95b4 100%);
+ box-shadow:inset 7px 0 13px rgba(255,255,255,.42),inset -8px -7px 13px rgba(160,70,105,.13),0 16px 32px rgba(160,80,110,.17)}
+.gift-box:before{content:"";position:absolute;left:-6%;top:-15%;width:112%;height:22%;border-radius:7px 7px 4px 4px;z-index:2;
+ background:linear-gradient(180deg,#fadde7,#f3bcd0);box-shadow:0 4px 10px rgba(145,65,98,.12)}
+.gift-box:after{content:"";position:absolute;left:44%;top:-15%;width:12%;height:117%;z-index:3;
+ background:linear-gradient(90deg,#ebe0cc,#fcf7ee,#e6d9c0)}
+.gift-band{position:absolute;z-index:4;left:-6%;top:-3%;width:112%;height:12%;border-radius:3px;
+ background:linear-gradient(180deg,#f7f0e2,#ebd9be)}
+.gift-bow{position:absolute;z-index:5;top:7%;left:50%;width:68%;height:26%;transform:translateX(-50%)}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;top:12%;width:48%;height:72%;
+ background:linear-gradient(140deg,#fbf6ec,#f0e3cd);border-radius:72% 72% 18% 72%;
+ box-shadow:inset 0 0 0 1px rgba(205,185,155,.3),0 4px 8px rgba(140,100,70,.08)}
+.gift-bow:before{left:0;transform:rotate(22deg)}
+.gift-bow:after{right:0;transform:scaleX(-1) rotate(22deg)}
+.gift-knot{position:absolute;left:41%;top:18%;width:18%;height:44%;z-index:6;border-radius:4px;
+ background:linear-gradient(90deg,#f0e5d2,#fcf8ef,#e6d7bb);box-shadow:0 2px 5px rgba(120,90,60,.1)}
+.gift-open .gift-box{animation:box-open .85s ease forwards}
+.gift-open .gift-bow{animation:bow-up .75s ease forwards}
+@keyframes gift-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shadow-breathe{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(.82);opacity:.45}}
+@keyframes box-open{45%{transform:scale(1.07) rotate(-3deg)}100%{transform:scale(.55);opacity:0}}
+@keyframes bow-up{from{transform:translateX(-50%)}to{transform:translateX(-50%) translateY(-120px) rotate(14deg);opacity:0}}
+/* Sparse hearts & sparkles */
+.welcome-sparkle{position:absolute;z-index:1;pointer-events:none;color:#d291a9;opacity:.4;
+ font-size:var(--size,12px);
+ animation:sparkle-float var(--dur,7s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+@keyframes sparkle-float{
+ from{transform:translate3d(0,8px,0) scale(.9);opacity:.26}
+ to{transform:translate3d(6px,-12px,0) scale(1.06);opacity:.55}}
+/* Premium gift surprise reveal — soft light burst + crossfade (subtle, no flashing) */
+.reveal-glow{position:absolute;left:50%;top:50%;width:130%;aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:1;
+ background:radial-gradient(circle,rgba(255,252,242,.98) 0%,rgba(255,240,220,.6) 32%,rgba(255,224,238,.3) 55%,rgba(255,224,238,0) 72%);
+ opacity:0;animation:revealGlow 1s ease-out forwards}
+@keyframes revealGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}16%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(3.4)}}
+.reveal-spark{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:6;
+ background:radial-gradient(circle,#fffdf4,#f3d5a1);opacity:0;
+ animation:revealSpark .85s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--sd,0s)}
+@keyframes revealSpark{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1)}}
+#welcome.welcome-leave{position:absolute;left:0;top:0;width:100%;z-index:30;pointer-events:none;
+ opacity:0;transform:scale(.965) translateY(-8px);transition:opacity .6s ease,transform .75s ease}
+.page-transition{animation:page-in .8s ease both}
+@keyframes page-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* PAGE 2 */
+#birthday-page{position:relative;min-height:100vh;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 0%,#fff 0%,transparent 55%),
+ linear-gradient(180deg,#fff5f8 0%,#fffaf9 48%,#fff0f5 100%)}
+#birthday-page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;
+ background-image:radial-gradient(#df9ab0 .8px,transparent .8px);background-size:22px 22px}
+.page-shell{width:min(100% - 20px,560px);margin:0 auto;padding:22px 0 52px;position:relative;z-index:1}
+.section{margin:0 0 42px;text-align:center;position:relative}
+#calendar-section{min-height:calc(100svh - 24px);display:flex;flex-direction:column;justify-content:flex-start;
+ align-items:stretch;width:100%;padding:clamp(28px,7vh,64px) 0 24px}
+#calendar-section .main-script,#calendar-section .subheading{width:100%;text-align:center}
+#wish-section{
+ min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ position:relative;width:100%;border-radius:26px;overflow:hidden;isolation:isolate;
+ padding:clamp(36px,8vw,64px) clamp(16px,5vw,40px);
+ /* Reference photo IS the section background — color grading + lighting overlays blended in */
+ background:
+ linear-gradient(180deg,rgba(28,38,72,.62) 0%,rgba(70,48,42,.38) 28%,rgba(48,28,24,.42) 58%,rgba(22,16,28,.72) 100%),
+ radial-gradient(ellipse 90% 75% at 50% 42%,rgba(255,180,90,.12) 0%,transparent 55%),
+ radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(18,10,22,.5) 100%),
+ url("image-1.jpeg") center 28%/cover no-repeat;
+ box-shadow:0 28px 70px rgba(70,35,18,.32),0 0 0 1px rgba(255,205,145,.28)}
+#wish-section:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:
+ linear-gradient(125deg,rgba(70,110,160,.22) 0%,transparent 38%,rgba(255,160,60,.14) 72%,rgba(180,70,40,.2) 100%);
+ mix-blend-mode:soft-light}
+#wish-section:after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 0%,rgba(20,12,24,.35) 45%,rgba(14,10,20,.72) 100%)}
+.wish-content{position:relative;z-index:1;width:100%;max-width:560px;text-align:center}
+.wish-badge{display:inline-block;font-size:10px;letter-spacing:3.2px;text-transform:uppercase;font-weight:600;
+ color:#ffe7b8;margin-bottom:16px;padding:7px 16px;border-radius:999px;
+ background:rgba(40,24,18,.28);border:1px solid rgba(255,215,150,.45);
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.wish-headline{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0 0 12px;
+ font-size:clamp(1.55rem,5.5vw,2.15rem);line-height:1.35;color:#fff6e8;
+ text-shadow:0 2px 4px rgba(20,10,5,.55),0 8px 28px rgba(255,170,70,.4),0 1px 0 rgba(0,0,0,.25)}
+.wish-emoji{font-style:normal}
+.wish-returns{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;margin:0 0 8px;
+ font-size:clamp(1.02rem,3.8vw,1.25rem);color:#ffd98f;letter-spacing:.02em;
+ text-shadow:0 2px 6px rgba(20,10,5,.6),0 4px 22px rgba(255,170,60,.45)}
+.wish-dedication{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(.92rem,3.4vw,1.05rem);
+ color:#fff0d8;margin:0;font-weight:500;letter-spacing:.03em;
+ text-shadow:0 2px 6px rgba(20,10,5,.55)}
+.wish-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0}
+.wish-divider:before,.wish-divider:after{content:"";height:1px;flex:1;
+ background:linear-gradient(90deg,transparent,rgba(255,220,160,.75),transparent)}
+.wish-divider span{width:7px;height:7px;border-radius:50%;background:#ffd98a;
+ box-shadow:0 0 14px rgba(255,200,100,.9),0 0 4px rgba(255,255,255,.6)}
+.wish-body{font-family:"Noto Serif Bengali","Playfair Display",serif;color:#fff4e4;
+ font-size:clamp(1rem,4.2vw,1.14rem);line-height:2.05;text-align:center;
+ text-shadow:0 1px 3px rgba(15,8,4,.7),0 4px 18px rgba(15,8,4,.45)}
+.wish-body p{margin:0 0 16px}
+.wish-body p:last-child{margin-bottom:0}
+.wish-wisher{position:relative;z-index:1;width:100%;text-align:center;font-family:"Sacramento",cursive;
+ font-size:clamp(2.1rem,7vw,2.7rem);color:#ffe2a8;
+ margin:28px 0 0;text-align:center;letter-spacing:.03em;
+ text-shadow:0 2px 6px rgba(10,6,4,.75),0 6px 28px rgba(255,180,70,.45)}
+#video-section{min-height:88svh;display:flex;flex-direction:column;justify-content:center}
+#album-section{min-height:92svh}
+#scene-section{min-height:90svh;display:flex;flex-direction:column;justify-content:center}
+.main-script{font-family:"Sacramento",cursive;color:#8f3656;font-size:clamp(3.8rem,14vw,5.4rem);
+ line-height:1;margin:0;padding:0 .1em;letter-spacing:.01em}
+.subheading{font-family:"Playfair Display",Georgia,serif;font-size:14px;font-style:italic;color:#986b7b;
+ margin:22px 0 32px;padding:0;line-height:1.5;clear:both}
+.calendar-card{position:relative;width:100%;max-width:100%;box-sizing:border-box;
+ background:linear-gradient(145deg,#fffdfd,#fff0f5);border:1px solid #eac4d0;
+ border-radius:20px;padding:20px 15px 16px;box-shadow:var(--shadow)}
+.calendar-card:before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:14px;border-radius:50%;background:#e6a1b8;filter:blur(10px);opacity:.25}
+.calendar-ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:125px;height:25px;
+ background:linear-gradient(90deg,#e7a2b7,#f8d9e2,#e7a2b7);clip-path:polygon(0 0,100% 0,94% 100%,50% 76%,6% 100%)}
+.calendar-top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.month-name{font-family:"Playfair Display",serif;font-size:21px;color:#71344b;font-weight:700}
+.month-arrow{border:0;width:32px;height:32px;border-radius:50%;background:#f4c3d2;color:#8e3c5a;font-size:21px;cursor:pointer;transition:.2s}
+.month-arrow:active{transform:scale(.92)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.weekday{font-size:11px;font-weight:700;color:#a36f81;padding:7px 0}
+.calendar-day{min-height:43px;display:grid;place-items:center;border-radius:10px;color:#694456;font-size:13px;background:rgba(255,255,255,.65)}
+/* Birthday date 28 — same round highlight as before, cleaned up */
+.calendar-day.today-birthday{
+ background:transparent;color:#fff;font-weight:700;position:relative;
+ box-shadow:none;border-radius:10px;z-index:1}
+.calendar-day.today-birthday::before{
+ content:"";position:absolute;left:50%;top:50%;z-index:-1;
+ width:40px;height:40px;border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:linear-gradient(145deg,#f0a4bc 0%,#e77e9f 48%,#c95078 100%);
+ box-shadow:0 4px 12px rgba(213,108,141,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(140,40,75,.15)}
+.calendar-day.today-birthday:after{
+ content:"♥";position:absolute;top:3px;right:5px;
+ font-size:8px;color:#fff;opacity:.95;line-height:1}
+@media(min-width:600px){
+ .calendar-day.today-birthday::before{width:42px;height:42px}
+ .calendar-day.today-birthday{font-size:14px}}
+.calendar-caption{font-family:"Sacramento",cursive;color:#a74e6e;font-size:24px;margin:13px 0 0}
+.panel{background:rgba(255,255,255,.78);border:1px solid #f0d8e0;border-radius:20px;padding:27px 20px;box-shadow:0 12px 34px rgba(116,43,69,.07)}
+.panel-title{font-family:"Sacramento",cursive;font-size:42px;color:#963d5e;line-height:1;margin:0 0 10px}
+.ribbon-label{display:inline-block;background:linear-gradient(90deg,#f7dce5,#fcebf0);color:#8c4560;padding:8px 18px;border-radius:4px;
+ font-family:"Playfair Display",serif;font-size:14px;font-style:italic;margin:4px 0 15px}
+.media-heading{font-family:"Sacramento",cursive;font-size:39px;color:#963d5e;margin:0 0 12px}
+.video-shell{padding:7px;background:#fff;border:1px solid #e9b6c8;border-radius:18px;box-shadow:var(--shadow);max-width:536px;margin:0 auto}
+.video-shell video{display:block;width:100%;max-height:520px;aspect-ratio:1/1;object-fit:cover;background:#f3d7e1;border-radius:12px}
+.album-panel{padding:22px 14px}
+.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:16px}
+.polaroid{margin:0;padding:7px 7px 12px;background:#fff;position:relative;
+ box-shadow:0 5px 16px rgba(100,45,65,.12),0 1px 2px rgba(100,45,65,.06);
+ transform:rotate(var(--tilt));transform-origin:center center;
+ transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1);
+ cursor:pointer;-webkit-tap-highlight-color:transparent}
+.polaroid:after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;
+ background:linear-gradient(145deg,rgba(255,255,255,.35),transparent 42%,transparent 58%,rgba(255,220,235,.2));
+ opacity:0;transition:opacity .45s ease;z-index:1}
+.polaroid img{width:100%;display:block;aspect-ratio:1/1.08;object-fit:cover;background:#f9dce6;
+ transition:transform .55s cubic-bezier(.22,1,.36,1),filter .55s ease}
+.polaroid figcaption{transition:color .4s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+/* Desktop hover: smooth lift + gentle float + soft sheen */
+@media(hover:hover) and (pointer:fine){
+ .polaroid:hover{
+  transform:rotate(0deg) translateY(-10px) scale(1.035);
+  box-shadow:0 22px 40px rgba(100,45,65,.2),0 8px 16px rgba(100,45,65,.1),
+   0 0 0 1px rgba(255,255,255,.65) inset;
+  animation:polaroid-float 2.8s ease-in-out infinite;
+ }
+ .polaroid:hover img{transform:scale(1.06);filter:saturate(1.06) brightness(1.03)}
+ .polaroid:hover:after{opacity:1}
+ .polaroid:hover figcaption{color:#a83d63;transform:translateY(-2px)}
+}
+/* Touch / press: keep click behaviour, add premium spring */
+.polaroid:active{
+ transform:rotate(0deg) translateY(-4px) scale(1.02);
+ box-shadow:0 12px 26px rgba(100,45,65,.18),0 4px 10px rgba(100,45,65,.08);
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.polaroid:active img{transform:scale(1.03);transition:transform .18s ease}
+@keyframes polaroid-float{
+ 0%,100%{transform:rotate(0deg) translateY(-10px) scale(1.035)}
+ 50%{transform:rotate(0deg) translateY(-16px) scale(1.035)}
+}
+.polaroid figcaption{font-family:"Sacramento",cursive;color:#82415a;font-size:23px;padding-top:6px}
+.album-footer{font-family:"Sacramento",cursive;font-size:26px;color:#a14b6a;margin:22px 0 0}
+/* Interactive couple birthday scene — premium editorial illustration; effects stay inside the scene */
+.scene-card{width:100%;padding:22px 14px;background:linear-gradient(145deg,#fff,#fff0f5);border:1px solid #f0d4df;border-radius:20px;box-shadow:var(--shadow)}
+.scene-wrap{position:relative;max-width:660px;margin:0 auto}
+.scene-stage{position:relative;overflow:hidden;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#fffdfb 0%,#fff8fa 58%,#fdeff4 100%);-webkit-tap-highlight-color:transparent}
+.scene-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 64px rgba(184,78,112,.09)}
+.scene-svg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.scene-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.scene-confetti span{position:absolute;top:-24px;width:7px;height:16px;border-radius:3px;opacity:0;animation:scene-fall linear forwards;will-change:transform,opacity}
+.scene-confetti span.dot{border-radius:50%}
+@keyframes scene-fall{
+ 0%{transform:translate3d(0,-24px,0) rotate(0deg);opacity:0}
+ 10%{opacity:1}
+ 50%{transform:translate3d(calc(var(--drift,12px) * -.5),calc(var(--fall,420px) * .55),0) rotate(calc(var(--spin,300deg) * .5));opacity:1}
+ 100%{transform:translate3d(var(--drift,12px),var(--fall,420px),0) rotate(var(--spin,300deg));opacity:.2}
+}
+.scene-controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;min-height:40px;margin-top:14px}
+.scene-hint{font-size:12px;letter-spacing:.05em;color:#a16c80;margin:0}
+.scene-message{font-family:"Sacramento",cursive;font-size:33px;color:#a13c63;min-height:38px;margin-top:8px}
+.scene-replay{padding:9px 24px;border:1.5px solid #dd90ab;border-radius:999px;background:rgba(255,255,255,.7);color:#a14867;font-size:12.5px;font-weight:600;letter-spacing:.08em;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .45s ease,transform .45s ease,background .25s ease;box-shadow:0 6px 18px rgba(184,78,112,.14)}
+.scene-replay.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.scene-replay:hover{background:#fff}
+.scene-replay:active{transform:scale(.96)}
+/* Idle life: soft breathing bob, slow blink, warm flame glow, gentle sway */
+.bob{transform-box:fill-box;transform-origin:center;animation:bob 4.2s ease-in-out infinite}
+.bob-b{animation-duration:4.7s;animation-delay:.7s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+.cake-group{transform-box:fill-box;transform-origin:50% 100%;animation:cakeSway 6.5s ease-in-out infinite}
+@keyframes cakeSway{0%,100%{transform:rotate(0)}50%{transform:rotate(.5deg)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+.eyes-b{animation-delay:2.1s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}97.5%{transform:scaleY(1)}}
+.sparkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.8;transform:scale(1.05)}}
+.flame-core{transform-box:fill-box;transform-origin:50% 100%;animation:sceneFlicker .5s ease-in-out infinite alternate}
+@keyframes sceneFlicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(.93) rotate(2.5deg)}}
+.flame-halo{transform-box:fill-box;transform-origin:center;animation:haloPulse 1.6s ease-in-out infinite alternate}
+@keyframes haloPulse{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+/* Click sequence: knife press → slice glide → blow out → celebrate (delays on .cutting so replay resets clean) */
+.knife{transform-box:fill-box;transform-origin:center}
+.scene-stage.cutting .knife{animation:knifePress 1s cubic-bezier(.5,.05,.35,1) .1s forwards}
+@keyframes knifePress{
+ 0%{transform:translateY(0)}
+ 20%{transform:translateY(-7px)}
+ 100%{transform:translateY(45px)}
+}
+.flame-wrap{transition:opacity .35s ease,transform .35s ease;transform-box:fill-box;transform-origin:50% 100%}
+.scene-stage.cutting .flame-wrap{opacity:0;transform:scale(.2)}
+.scene-stage.cutting .fw-a{transition-delay:.92s}
+.scene-stage.cutting .fw-b{transition-delay:1.02s}
+.scene-stage.cutting .fw-c{transition-delay:1.12s}
+.smoke circle{opacity:0;transform-box:fill-box;transform-origin:center}
+.scene-stage.cutting .smoke circle{animation:puff 1.5s ease-out .95s forwards}
+.scene-stage.cutting .smoke circle:nth-child(2){animation-delay:1.06s}
+.scene-stage.cutting .smoke circle:nth-child(3){animation-delay:1.17s}
+@keyframes puff{0%{opacity:0;transform:translateY(6px) scale(.4)}25%{opacity:.5}100%{opacity:0;transform:translateY(-36px) scale(1.9)}}
+.scene-slice{transform-box:fill-box;transform-origin:center}
+.scene-stage.cutting .scene-slice{animation:sliceAway 1s cubic-bezier(.5,0,.2,1) .55s forwards}
+@keyframes sliceAway{
+ 0%{transform:translate(0,0) rotate(0)}
+ 22%{transform:translate(7px,-13px) rotate(-5deg)}
+ 100%{transform:translate(77px,20px) rotate(13deg)}
+}
+.pose{transition:transform .8s cubic-bezier(.25,.8,.3,1);transform-box:fill-box}
+.pose-g{transform-origin:18% 100%}
+.pose-b{transform-origin:82% 100%}
+.scene-stage.cutting .pose-g{transform:translateX(8px) rotate(2.5deg)}
+.scene-stage.cutting .pose-b{transform:translateX(-8px) rotate(-2.5deg)}
+.arm{transition:transform .8s cubic-bezier(.25,.8,.3,1);transform-box:fill-box}
+.arm-g{transform-origin:0% 6%}
+.arm-b{transform-origin:100% 6%}
+.arm-go{transform-origin:100% 0%}
+.arm-bo{transform-origin:0% 0%}
+.scene-stage.cutting .arm-g{transform:rotate(20deg);transition-delay:.12s}
+.scene-stage.cutting .arm-b{transform:rotate(-18deg);transition-delay:.12s}
+.scene-stage.cutting .arm-go{transform:rotate(6deg)}
+.scene-stage.cutting .arm-bo{transform:rotate(-6deg)}
+/* Celebration: graceful rise + joyful sway, arms open upward (no game-style hop) */
+.scene-stage.celebrate .pose-g{animation:joyG 1.5s ease-in-out 2 forwards}
+.scene-stage.celebrate .pose-b{animation:joyB 1.5s ease-in-out 2 .15s forwards}
+@keyframes joyG{
+ 0%{transform:translateX(8px) rotate(2.5deg)}
+ 30%{transform:translateX(4px) translateY(-7px) rotate(-1.6deg)}
+ 65%{transform:translateX(0) translateY(-4px) rotate(1.4deg)}
+ 100%{transform:translateX(0) translateY(-5px) rotate(0)}
+}
+@keyframes joyB{
+ 0%{transform:translateX(-8px) rotate(-2.5deg)}
+ 30%{transform:translateX(-4px) translateY(-7px) rotate(1.6deg)}
+ 65%{transform:translateX(0) translateY(-4px) rotate(-1.4deg)}
+ 100%{transform:translateX(0) translateY(-5px) rotate(0)}
+}
+.scene-stage.celebrate .arm-g{transform:rotate(-75deg);transition-delay:.06s}
+.scene-stage.celebrate .arm-b{transform:rotate(75deg);transition-delay:.06s}
+.scene-stage.celebrate .arm-go{transform:rotate(150deg);transition-delay:.14s}
+.scene-stage.celebrate .arm-bo{transform:rotate(-150deg);transition-delay:.14s}
+.face-happy{opacity:0;transition:opacity .35s ease}
+.scene-stage.celebrate .eyes,.scene-stage.celebrate .mouth-idle{opacity:0;transition:opacity .35s ease}
+.scene-stage.celebrate .face-happy{opacity:1}
+.music-button{position:fixed;right:16px;bottom:16px;z-index:20;width:44px;height:44px;border:1px solid #fff;
+ border-radius:50%;background:rgba(174,75,108,.92);color:#fff;font-size:18px;box-shadow:0 7px 20px #76354c35;cursor:pointer}
+.music-button.hidden{display:none}
+/* Scroll reveal — initial hidden, one-shot on enter (JS adds .has-js)
+   Transition lives on the BASE state so adding .is-visible actually animates. */
+.has-js .reveal-up{
+ opacity:0;transform:translateY(22px);
+ transition:opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1);
+ transition-delay:var(--rd,0ms)}
+.has-js .reveal-up.is-visible{opacity:1;transform:translateY(0)}
+.has-js .reveal-fade{
+ opacity:0;
+ transition:opacity .7s ease;
+ transition-delay:var(--rd,0ms)}
+.has-js .reveal-fade.is-visible{opacity:1}
+/* Subtle scroll-linked box float via `translate` (composes with reveal `transform`) */
+.has-js .scroll-float{translate:0 var(--fy,0px);transition:translate .18s linear;will-change:translate}
+/* Wish typography — staggered word reveal when .type-play is added */
+.has-js .wish-type .tw{
+ display:inline-block;opacity:0;transform:translateY(0.55em);
+ transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1);
+ transition-delay:calc(var(--wi,0) * 42ms)}
+.has-js .wish-type.type-play .tw{opacity:1;transform:translateY(0)}
+/* Heading: slightly stronger rise + settle */
+.has-js .wish-headline.wish-type .tw{transform:translateY(0.7em);transition-duration:.6s,.75s}
+.has-js .wish-headline.wish-type.type-play .tw{transform:translateY(0)}
+/* Returns line: soft fade with tiny tracking settle */
+.has-js .wish-returns.wish-type .tw{transform:translateY(0.4em);letter-spacing:.06em;transition:opacity .6s ease,transform .7s ease,letter-spacing .7s ease}
+.has-js .wish-returns.wish-type.type-play .tw{transform:translateY(0);letter-spacing:.02em}
+/* Dedication: gentle rise */
+.has-js .wish-dedication.wish-type .tw{transform:translateY(0.45em)}
+.has-js .wish-dedication.wish-type.type-play .tw{transform:translateY(0)}
+/* Body paragraphs: calmer, longer stagger for reading comfort */
+.has-js .wish-body.wish-type .tw{
+ transform:translateY(0.35em);
+ transition-delay:calc(var(--wi,0) * 28ms + var(--pd,0ms))}
+.has-js .wish-body.wish-type.type-play .tw{transform:translateY(0)}
+/* Signature name: elegant fade-rise */
+.has-js .wish-wisher.wish-type .tw{transform:translateY(0.5em);transition-duration:.7s,.8s;transition-delay:calc(var(--wi,0) * 55ms + 200ms)}
+.has-js .wish-wisher.wish-type.type-play .tw{transform:translateY(0)}
+.wish-emoji{display:inline-block}
+@media(min-width:600px){.page-shell{padding-top:48px}.calendar-day{min-height:45px}.album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
+ .has-js .reveal-up:not(.is-visible),.has-js .reveal-fade:not(.is-visible){opacity:1!important;transform:none!important}
+ .has-js .wish-type .tw{opacity:1!important;transform:none!important;letter-spacing:normal!important}
+ .has-js .scroll-float{translate:none!important}
+}
+/* Consistent content-box sizing across all main sections */
+.video-shell,.scene-card,.album-panel,.calendar-card{box-sizing:border-box}
+</style>
+</head>
+<body>
+<section id="welcome" aria-label="Birthday welcome">
+  <div class="gift-hit" id="gift-hit" role="button" tabindex="0" aria-label="Open the birthday gift">
+    <div class="gift-shadow"></div>
+    <div class="gift-bow"><i class="gift-knot"></i></div>
+    <div class="gift-box"><div class="gift-band"></div></div>
+  </div>
+</section>
+
+<main id="birthday-page" class="hidden">
+ <div class="page-shell">
+  <!-- 1. Calendar is the first section, as in the supplied reference. -->
+  <section class="section" id="calendar-section">
+   <h1 class="main-script">Happy Birthday</h1>
+   <p class="subheading">May all your dreams come true... ♡</p>
+   <div class="calendar-card">
+    <div class="calendar-ribbon"></div>
+    <div class="calendar-top">
+     <button class="month-arrow" id="previous-month" aria-label="Previous month">‹</button>
+     <div class="month-name" id="month-name"></div>
+     <button class="month-arrow" id="following-month" aria-label="Next month">›</button>
+    </div>
+    <div class="calendar-grid" id="calendar-grid"></div>
+    <p class="calendar-caption">Your special day ♡</p>
+   </div>
+  </section>
+
+  <!-- 2. Birthday wish message — reference photo as full section background -->
+  <section class="section" id="wish-section" aria-label="Birthday wish">
+   <div class="wish-content">
+    <h2 class="wish-headline"><!--CFG:wishHeadline-->Happy Birthday, Mamah!<!--/CFG:wishHeadline--> <span class="wish-emoji">🎂❤️</span></h2>
+    <p class="wish-returns"><!--CFG:wishReturns-->Many Many Happy Returns of the Day!<!--/CFG:wishReturns--></p>
+    <p class="wish-dedication"><!--CFG:wishDedication-->My Dear Sister + Friend<!--/CFG:wishDedication--> <span class="wish-emoji">💖</span></p>
+    <div class="wish-body"><!--CFG:wishBody--><p>আজকের দিনটা তোর জন্য খুবই স্পেশাল। এই স্পেশাল দিনে আল্লাহর কাছে একটাই দোয়া করি—পৃথিবীর সব সুখ যেন তোকে দেন, তোর জীবনের সব দুঃখ-কষ্ট যেন দূরে সরে যায়। তোর জীবনের প্রতিটি দিন যেন হাসি, আনন্দ আর ভালোবাসায় ভরে ওঠে।</p>
+     <p>জীবনের প্রতিটি দিন আরও ভালো কাটুক, আমাদের Friendship যেন এমনি থাকে। সবসময় হাসিখুশি থাকিস থাকিস। ❤️</p><!--/CFG:wishBody--></div>
+   </div>
+   <p class="wish-wisher"><!--CFG:signature-->Your Favorite Sahu<!--/CFG:signature--></p>
+  </section>
+
+  <!-- 3. Birthday video -->
+  <section class="section" id="video-section">
+   <h2 class="media-heading">A Little Birthday Surprise ♡</h2>
+   <div class="video-shell">
+    <video controls playsinline preload="metadata">
+     <source src="https://i.imgur.com/gH0iw88.mp4" type="video/mp4">
+     Your browser does not support video playback.
+    </video>
+   </div>
+  </section>
+
+  <!-- 4. Photo album -->
+  <section class="section panel album-panel" id="album-section">
+   <h2 class="media-heading">My Special Album ♡</h2>
+   <div class="album-grid">
+    <!--CFG:album--><figure class="polaroid" style="--tilt:-2deg"><img src="https://i.ibb.co.com/Tdr0tz2/1796620000357.jpg" alt="Photo memory one" loading="lazy"><figcaption>Sweet Memory ♡</figcaption></figure>
+    <figure class="polaroid" style="--tilt:2deg"><img src="https://i.ibb.co.com/rKKWH7j6/1796619926693.jpg" alt="Photo memory two" loading="lazy"><figcaption>Beautiful Day</figcaption></figure>
+    <figure class="polaroid" style="--tilt:1.5deg"><img src="https://i.ibb.co.com/hFMTv0GJ/Messenger-creation-0-D850681-A59-B-4-EBF-902-C-A74-C364-D9839.jpg" alt="Photo memory three" loading="lazy"><figcaption>Always Special</figcaption></figure>
+    <figure class="polaroid" style="--tilt:-2deg"><img src="https://i.ibb.co.com/JWHM3GB7/Messenger-creation-C3282483-3-D0-D-42-E3-969-B-F6430-C935-A18.jpg" alt="Photo memory four" loading="lazy"><figcaption>Good Times ♡</figcaption></figure>
+    <figure class="polaroid" style="--tilt:-1deg"><img src="https://i.ibb.co.com/dwwTgCQW/Messenger-creation-0-E389112-2-D3-B-464-D-A1-F6-4-F8-B95-F4-D653.jpg" alt="Photo memory five" loading="lazy"><figcaption>Forever Friend ♡</figcaption></figure>
+    <figure class="polaroid" style="--tilt:2deg"><img src="https://i.ibb.co.com/GvCgnTxV/Messenger-creation-72629-D30-323-D-472-F-B3-F8-B47-E61-E8479-B.jpg" alt="Photo memory six" loading="lazy"><figcaption>True Friendship</figcaption></figure>
+   <!--/CFG:album--></div>
+   <p class="album-footer">Thanks for being a part of my life ♡</p>
+  </section>
+
+  <!-- 5. Interactive couple birthday scene -->
+  <section class="section scene-card" id="scene-section">
+   <h2 class="media-heading">Cutting the Cake Together ♡</h2>
+   <div class="scene-wrap">
+    <div class="scene-stage" id="scene-stage" role="button" tabindex="0" aria-label="Tap to cut the birthday cake together">
+     <svg class="scene-svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+      <defs>
+       <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdfb"/><stop offset="1" stop-color="#fdeff4"/></linearGradient>
+       <radialGradient id="gWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7ee" stop-opacity=".9"/><stop offset="1" stop-color="#fff7ee" stop-opacity="0"/></radialGradient>
+       <radialGradient id="gShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#96465f" stop-opacity=".2"/><stop offset="1" stop-color="#96465f" stop-opacity="0"/></radialGradient>
+       <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeadd"/><stop offset="1" stop-color="#f8d5bf"/></linearGradient>
+       <linearGradient id="gDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9bcd0"/><stop offset="1" stop-color="#e57fa2"/></linearGradient>
+       <linearGradient id="gShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#f3e7ed"/></linearGradient>
+       <linearGradient id="gTrouser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83405a"/><stop offset="1" stop-color="#5e2b40"/></linearGradient>
+       <linearGradient id="gHairW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#523244"/><stop offset="1" stop-color="#3a2330"/></linearGradient>
+       <linearGradient id="gHairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a333d"/><stop offset="1" stop-color="#33222b"/></linearGradient>
+       <linearGradient id="gCream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5e9dc"/><stop offset=".32" stop-color="#fffefb"/><stop offset=".68" stop-color="#fdf7f0"/><stop offset="1" stop-color="#f1e3d4"/></linearGradient>
+       <linearGradient id="gCream2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8efe4"/><stop offset=".35" stop-color="#fffdf9"/><stop offset=".7" stop-color="#fef9f3"/><stop offset="1" stop-color="#f4e8db"/></linearGradient>
+       <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd9ad"/><stop offset="1" stop-color="#c1955a"/></linearGradient>
+       <linearGradient id="gBlade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfeff"/><stop offset=".5" stop-color="#eef4f9"/><stop offset="1" stop-color="#d7e1ec"/></linearGradient>
+       <radialGradient id="gFlame" cx=".5" cy=".7" r=".65"><stop offset="0" stop-color="#fffbdc"/><stop offset="1" stop-color="#f6b13e"/></radialGradient>
+       <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdc96" stop-opacity=".6"/><stop offset="1" stop-color="#ffc878" stop-opacity="0"/></radialGradient>
+       <filter id="fSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+       <filter id="fDrop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#8c3e5b" flood-opacity=".14"/></filter>
+      </defs>
+      <!-- backdrop -->
+      <rect x="0" y="0" width="640" height="400" fill="url(#gBg)"/>
+      <ellipse cx="320" cy="292" rx="152" ry="112" fill="url(#gWarm)"/>
+      <g filter="url(#fSoft)">
+       <circle cx="84" cy="80" r="16" fill="#ffffff" opacity=".6"/>
+       <circle cx="566" cy="104" r="13" fill="#ffffff" opacity=".5"/>
+       <circle cx="598" cy="54" r="9" fill="#fdf0d9" opacity=".55"/>
+       <circle cx="58" cy="196" r="9" fill="#ffffff" opacity=".4"/>
+       <circle cx="548" cy="56" r="7" fill="#fdf0d9" opacity=".5"/>
+      </g>
+      <!-- elegant arch -->
+      <path d="M152 366 V236 A168 168 0 0 1 488 236 V366" fill="none" stroke="#c69a60" stroke-width="1.6" opacity=".32"/>
+      <!-- delicate twinkles -->
+      <g>
+       <path class="sparkle" style="animation-delay:0s" fill="#d8b078" d="M96 100 C97 105.5 98.5 107 104 108 C98.5 109 97 110.5 96 116 C95 110.5 93.5 109 88 108 C93.5 107 95 105.5 96 100 Z"/>
+       <path class="sparkle" style="animation-delay:1.1s" fill="#e79ab5" d="M548 85.5 C548.8 89.8 549.7 90.9 554 91.7 C549.7 92.5 548.8 93.6 548 98 C547.2 93.6 546.3 92.5 542 91.7 C546.3 90.9 547.2 89.8 548 85.5 Z"/>
+       <path class="sparkle" style="animation-delay:1.9s" fill="#d8b078" d="M588 204.5 C588.7 208.1 589.4 209 593 209.7 C589.4 210.4 588.7 211.3 588 215 C587.3 211.3 586.6 210.4 583 209.7 C586.6 209 587.3 208.1 588 204.5 Z"/>
+       <path class="sparkle" style="animation-delay:2.6s" fill="#e79ab5" d="M72 220.5 C72.7 224.1 73.4 225 77 225.7 C73.4 226.4 72.7 227.3 72 231 C71.3 227.3 70.6 226.4 67 225.7 C70.6 225 71.3 224.1 72 220.5 Z"/>
+      </g>
+      <!-- ground shadows + slice plate -->
+      <ellipse cx="160" cy="364" rx="46" ry="8" fill="url(#gShadow)"/>
+      <ellipse cx="480" cy="364" rx="46" ry="8" fill="url(#gShadow)"/>
+      <ellipse cx="320" cy="366" rx="150" ry="13" fill="url(#gShadow)" opacity=".8"/>
+      <ellipse cx="446" cy="350" rx="30" ry="7" fill="#ffffff" stroke="#eed7de" stroke-width="1.5"/>
+      <ellipse cx="446" cy="348.5" rx="21" ry="4" fill="#fff9fa"/>
+      <!-- ============ CAKE (premium patisserie) ============ -->
+      <g class="cake-group">
+       <!-- gold pedestal stand -->
+       <ellipse cx="320" cy="356" rx="38" ry="7" fill="url(#gGold)"/>
+       <path d="M308 350 C310 338 314 330 314 324 L326 324 C326 330 330 338 332 350 Z" fill="url(#gGold)"/>
+       <ellipse cx="320" cy="324" rx="66" ry="9" fill="url(#gGold)"/>
+       <ellipse cx="320" cy="321.5" rx="58" ry="7" fill="#f7ead1" opacity=".85"/>
+       <!-- bottom tier body -->
+       <rect x="258" y="276" width="124" height="46" rx="7" fill="url(#gCream)"/>
+       <!-- cut face revealed when the slice leaves -->
+       <g>
+        <rect x="356" y="276" width="26" height="46" fill="#fdf6ee"/>
+        <rect x="356" y="292" width="26" height="7" fill="#f8dfe8"/>
+        <rect x="356" y="307" width="26" height="7" fill="#f8dfe8"/>
+        <rect x="356" y="276" width="1.6" height="46" fill="#e8d8c8" opacity=".7"/>
+       </g>
+       <!-- the slice (covers the cut face until it glides away) -->
+       <g class="scene-slice">
+        <path d="M356 276 H375 a7 7 0 0 1 7 7 V315 a7 7 0 0 1 -7 7 H356 Z" fill="url(#gCream)"/>
+        <path d="M356 276 H376 a6 6 0 0 1 6 6 a6 6 0 0 1 -6 6 H356 Z" fill="#ffffff"/>
+        <circle cx="364" cy="289.5" r="6" fill="#ffffff"/>
+        <circle cx="376" cy="291" r="5.5" fill="#ffffff"/>
+        <rect x="356" y="313" width="22" height="4" rx="2" fill="url(#gGold)"/>
+       </g>
+       <!-- bottom tier icing (left part) + drips -->
+       <path d="M356 276 H264 a6 6 0 0 0 -6 6 a6 6 0 0 0 6 6 H356 Z" fill="#ffffff"/>
+       <circle cx="270" cy="290" r="6" fill="#ffffff"/>
+       <circle cx="286" cy="292" r="7" fill="#ffffff"/>
+       <circle cx="302" cy="289" r="5.5" fill="#ffffff"/>
+       <circle cx="318" cy="292" r="7" fill="#ffffff"/>
+       <circle cx="334" cy="290" r="6" fill="#ffffff"/>
+       <circle cx="350" cy="291.5" r="6.5" fill="#ffffff"/>
+       <rect x="262" y="313" width="94" height="4" rx="2" fill="url(#gGold)"/>
+       <!-- sugar rosettes -->
+       <g>
+        <circle cx="270.5" cy="300" r="3.4" fill="#f4b8c9"/><circle cx="277.5" cy="300" r="3.4" fill="#f4b8c9"/>
+        <circle cx="274" cy="296.5" r="3.4" fill="#f4b8c9"/><circle cx="274" cy="303.5" r="3.4" fill="#f4b8c9"/>
+        <circle cx="274" cy="300" r="1.9" fill="url(#gGold)"/>
+        <circle cx="292.5" cy="305" r="3" fill="#f4b8c9"/><circle cx="298.5" cy="305" r="3" fill="#f4b8c9"/>
+        <circle cx="295.5" cy="301.9" r="3" fill="#f4b8c9"/><circle cx="295.5" cy="308.1" r="3" fill="#f4b8c9"/>
+        <circle cx="295.5" cy="305" r="1.7" fill="url(#gGold)"/>
+       </g>
+       <!-- top tier -->
+       <rect x="286" y="242" width="68" height="34" rx="6" fill="url(#gCream2)"/>
+       <path d="M354 242 H291 a5 5 0 0 0 -5 5 a5 5 0 0 0 5 5 H354 Z" fill="#ffffff"/>
+       <circle cx="296" cy="252.5" r="4.5" fill="#ffffff"/>
+       <circle cx="310" cy="254" r="5.5" fill="#ffffff"/>
+       <circle cx="324" cy="252.5" r="4.5" fill="#ffffff"/>
+       <circle cx="338" cy="254" r="5.5" fill="#ffffff"/>
+       <circle cx="349" cy="252.5" r="4.5" fill="#ffffff"/>
+       <rect x="290" y="268" width="60" height="3.5" rx="1.75" fill="url(#gGold)"/>
+       <!-- slender gold candles -->
+       <rect x="304.25" y="214" width="3.5" height="28" rx="1.75" fill="url(#gGold)"/>
+       <rect x="318.25" y="210" width="3.5" height="32" rx="1.75" fill="url(#gGold)"/>
+       <rect x="332.25" y="214" width="3.5" height="28" rx="1.75" fill="url(#gGold)"/>
+       <!-- flames with warm halo (outer g keeps position; inner g takes the CSS blow-out) -->
+       <g transform="translate(306,214)"><g class="flame-wrap fw-a"><circle class="flame-halo" cx="0" cy="-10" r="13" fill="url(#gHalo)"/><path class="flame-core" d="M0 0 C-5 -6 -5 -15 0 -20 C5 -15 5 -6 0 0 Z" fill="url(#gFlame)"/></g></g>
+       <g transform="translate(320,210)"><g class="flame-wrap fw-b"><circle class="flame-halo" cx="0" cy="-10" r="13" fill="url(#gHalo)"/><path class="flame-core" d="M0 0 C-5 -6 -5 -15 0 -20 C5 -15 5 -6 0 0 Z" fill="url(#gFlame)"/></g></g>
+       <g transform="translate(334,214)"><g class="flame-wrap fw-c"><circle class="flame-halo" cx="0" cy="-10" r="13" fill="url(#gHalo)"/><path class="flame-core" d="M0 0 C-5 -6 -5 -15 0 -20 C5 -15 5 -6 0 0 Z" fill="url(#gFlame)"/></g></g>
+       <!-- soft smoke wisps on blow-out -->
+       <g class="smoke" filter="url(#fSoft)">
+        <circle cx="306" cy="200" r="5" fill="#c9b3bc"/>
+        <circle cx="320" cy="195" r="6" fill="#c9b3bc"/>
+        <circle cx="334" cy="200" r="5" fill="#c9b3bc"/>
+       </g>
+      </g>
+      <!-- ============ CAKE KNIFE (both hands meet on the handle) ============ -->
+      <g class="knife">
+       <path d="M286 230 L322 227" stroke="url(#gGold)" stroke-width="8" stroke-linecap="round" fill="none"/>
+       <circle cx="285.5" cy="230" r="5" fill="#b78d52"/>
+       <rect x="321" y="223.5" width="4.5" height="8.5" fill="#c9a96a"/>
+       <path d="M324 224.5 L382 229.5 L381 235.8 L324 231.5 Z" fill="url(#gBlade)"/>
+       <path d="M327 226 L377 230.4" stroke="#ffffff" stroke-width="1.1" opacity=".8" stroke-linecap="round"/>
+      </g>
+      <!-- ============ WOMAN (left, elegant editorial figure) ============ -->
+      <g class="bob bob-g">
+       <g class="pose pose-g" filter="url(#fDrop)">
+        <g class="arm arm-go">
+         <path d="M146.5 216 C136 238 132.5 258 136.5 276" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+         <circle cx="136.5" cy="279" r="5" fill="url(#gSkin)"/>
+        </g>
+        <ellipse cx="159" cy="177" rx="24.5" ry="27.5" fill="url(#gHairW)"/>
+        <circle cx="140.5" cy="159.5" r="11.5" fill="url(#gHairW)"/>
+        <circle cx="137.5" cy="156" r="3.5" fill="#6d4759" opacity=".55"/>
+        <rect x="155.5" y="196" width="9" height="15" rx="3.5" fill="url(#gSkin)"/>
+        <ellipse cx="161" cy="178" rx="20.5" ry="23.5" fill="url(#gSkin)"/>
+        <path d="M141 175 C141 159 149.5 152 161.5 152 C174 152 182 159.5 182 173 C177 165 169 161.5 161 162.5 C152.5 163.5 145.5 168 141 175 Z" fill="url(#gHairW)"/>
+        <path d="M150 158 C155 155 162 154 168 155.5" stroke="#6d4759" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/>
+        <g class="eyes">
+         <path d="M150.5 170.5 Q153.5 168.3 156.5 169.8" stroke="#63404f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+         <path d="M166 169.8 Q169 168.3 172 170.5" stroke="#63404f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+         <ellipse cx="153.5" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
+         <ellipse cx="169" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
+         <circle cx="154.6" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
+         <circle cx="170.1" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
+         <path d="M150 177.8 L147.2 176.4" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
+         <path d="M172.6 177.8 L175.4 176.4" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="150.5" cy="187.5" rx="4.6" ry="2.7" fill="#ef8eac" opacity=".42"/>
+        <ellipse cx="172" cy="187.5" rx="4.6" ry="2.7" fill="#ef8eac" opacity=".42"/>
+        <path class="mouth-idle" d="M158.5 192.5 Q161.5 195 164.5 192.5" stroke="#bf567a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        <g class="face-happy">
+         <path d="M150.6 181 Q153.5 177.2 156.4 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+         <path d="M166.2 181 Q169.1 177.2 172 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+         <path d="M157.8 191.5 Q161.5 196.2 165.2 191.5 Z" fill="#b0506f"/>
+        </g>
+        <path d="M155 300 L153.5 353" stroke="url(#gSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M167 300 L168.5 353" stroke="url(#gSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M145 213 L176 213 L169 254 L187 307 Q161 315.5 134 307 L152 254 Z" fill="url(#gDress)"/>
+        <path d="M154.5 212.5 Q160.5 221.5 166.5 212.5 Z" fill="url(#gSkin)"/>
+        <path d="M167 213 L176 213 L169 254 L187 307 Q176 311.5 167 313 L160 254 Z" fill="#c9587f" opacity=".13"/>
+        <rect x="151.5" y="250.5" width="17.5" height="4.5" rx="2" fill="url(#gGold)"/>
+        <path d="M151 354.5 h8.5 c2.8 0 4.4 1.6 4 3.8 l-.5 2.7 c-.3 1.5 -1.4 2.3 -3 2.3 h-14.5 c-1.5 0 -2.5 -1 -2.5 -2.4 v-1.6 c0 -1.5 1 -2.4 2.8 -2.4 z" fill="#8f4258"/>
+        <path d="M164 354.5 h8.5 c2.8 0 4.4 1.6 4 3.8 l-.5 2.7 c-.3 1.5 -1.4 2.3 -3 2.3 h-14.5 c-1.5 0 -2.5 -1 -2.5 -2.4 v-1.6 c0 -1.5 1 -2.4 2.8 -2.4 z" fill="#8f4258"/>
+        <g class="arm arm-g">
+         <path d="M174.5 216 C214 226.5 254 241 292 230" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+         <circle cx="293" cy="230" r="5.5" fill="url(#gSkin)"/>
+        </g>
+       </g>
+      </g>
+      <!-- ============ MAN (right, elegant editorial figure) ============ -->
+      <g class="bob bob-b">
+       <g class="pose pose-b" filter="url(#fDrop)">
+        <g class="arm arm-bo">
+         <path d="M503.5 216 C514 238 517.5 258 513.5 276" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+         <circle cx="513.5" cy="279" r="5.5" fill="url(#gSkin)"/>
+        </g>
+        <path d="M459 253 H501 L499.5 354 H483 L480 312 L477 354 H460.5 Z" fill="url(#gTrouser)"/>
+        <path d="M469.5 262 L467.5 347" stroke="#4e2135" stroke-width="1" opacity=".3" fill="none"/>
+        <path d="M490.5 262 L492.5 347" stroke="#4e2135" stroke-width="1" opacity=".3" fill="none"/>
+        <rect x="459" y="250.5" width="42" height="5.5" fill="#7a4a32"/>
+        <rect x="476.5" y="251.5" width="7.5" height="3.8" rx="1" fill="url(#gGold)"/>
+        <path d="M460 354 h16 c3 0 4.8 1.7 4.4 4.1 l-.4 2.2 c-.3 1.5 -1.5 2.3 -3.1 2.3 h-20 c-1.6 0 -2.7 -1 -2.7 -2.5 v-1.6 c0 -1.5 1.1 -2.5 3.2 -2.5 z" fill="#4c2a36"/>
+        <path d="M483 354 h16 c3 0 4.8 1.7 4.4 4.1 l-.4 2.2 c-.3 1.5 -1.5 2.3 -3.1 2.3 h-20 c-1.6 0 -2.7 -1 -2.7 -2.5 v-1.6 c0 -1.5 1.1 -2.5 3.2 -2.5 z" fill="#4c2a36"/>
+        <path d="M456 215 C457.5 231 458.5 243 459 252 H501 C501.5 243 502.5 231 504 215 Z" fill="url(#gShirt)"/>
+        <path d="M493 215 C494 231 495 243 495.5 252 H501 C501.5 243 502.5 231 504 215 Z" fill="#d9c6cf" opacity=".3"/>
+        <path d="M473.5 213 Q479.5 223.5 485.5 213 Z" fill="url(#gSkin)"/>
+        <path d="M472.5 213 L479.5 224.5 L486.5 213" stroke="#e3d2d9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M479.5 225 L479.5 252" stroke="#e7dade" stroke-width="1.2" fill="none"/>
+        <circle cx="479.5" cy="233" r="1.3" fill="#dccad1"/>
+        <circle cx="479.5" cy="243" r="1.3" fill="#dccad1"/>
+        <g class="arm arm-b">
+         <path d="M457 217 C417 227 358 241 304 229.5" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+         <circle cx="303" cy="229.5" r="5.5" fill="url(#gSkin)"/>
+        </g>
+        <ellipse cx="456.5" cy="219" rx="7.5" ry="8.5" fill="url(#gShirt)"/>
+        <ellipse cx="503.5" cy="219" rx="7.5" ry="8.5" fill="url(#gShirt)"/>
+        <rect x="475" y="196" width="9" height="15" rx="3.5" fill="url(#gSkin)"/>
+        <ellipse cx="479" cy="178" rx="20.5" ry="23.5" fill="url(#gSkin)"/>
+        <path d="M458.5 173 C458.5 157.5 466.5 150.5 479 150.5 C492 150.5 500 157.5 500 172 C494 164 486 160.5 477 161.5 C469 162.5 462 166.5 458.5 173 Z" fill="url(#gHairM)"/>
+        <path d="M459 172.5 c-.5 4 -.5 7 .2 10 c1 -3.5 1.6 -6.5 2.4 -9 z" fill="url(#gHairM)"/>
+        <path d="M499.4 172.5 c.5 4 .5 7 -.2 10 c-1 -3.5 -1.6 -6.5 -2.4 -9 z" fill="url(#gHairM)"/>
+        <path d="M466 158.5 C471 155.5 478 154.5 484 155.5" stroke="#5f4550" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/>
+        <g class="eyes eyes-b">
+         <path d="M468.5 170.5 Q471.5 168.5 474.5 170" stroke="#5a3b48" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+         <path d="M479.5 170 Q482.5 168.5 485.5 170.5" stroke="#5a3b48" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+         <ellipse cx="472" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
+         <ellipse cx="486" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
+         <circle cx="473.1" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
+         <circle cx="487.1" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
+         <path d="M468.6 177.8 L466 176.5" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
+         <path d="M489.4 177.8 L492 176.5" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="463.5" cy="187.5" rx="4.4" ry="2.5" fill="#ef8eac" opacity=".34"/>
+        <ellipse cx="494.5" cy="187.5" rx="4.4" ry="2.5" fill="#ef8eac" opacity=".34"/>
+        <path class="mouth-idle" d="M476.5 192.5 Q479.5 195 482.5 192.5" stroke="#bf567a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        <g class="face-happy">
+         <path d="M469.2 181 Q472 177.3 474.8 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+         <path d="M483.2 181 Q486 177.3 488.8 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+         <path d="M476 191.5 Q479.5 196.4 483 191.5 Z" fill="#b0506f"/>
+        </g>
+       </g>
+      </g>
+     </svg>
+     <div class="scene-confetti" id="scene-confetti" aria-hidden="true"></div>
+    </div>
+    <div class="scene-controls">
+     <p class="scene-hint">Tap to cut the cake together ♡</p>
+     <button class="scene-replay" id="scene-replay" type="button">↻ Play again</button>
+    </div>
+    <div class="scene-message" id="scene-message" aria-live="polite"></div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<audio id="background-music" src="background-music.mp3" loop preload="auto"></audio>
+<button class="music-button hidden" id="music-button" aria-label="Play or pause background music">♫</button>
+
+<script>
+/* Personal data lives in config.json — run `npm start` so it is injected.
+   Opening this file directly shows the built-in defaults.
+   birthday.month is 0-indexed: 0 = January ... 11 = December
+*/
+const BIRTHDAY = /*CFG:birthday*/{ name: "Your Special Friend", month: 11, day: 28, year: 2026 }/*CFG-END:birthday*/;
+
+document.documentElement.classList.add("has-js");
+// Split wish words before birthday page ever shows — avoids unstyled text flash
+if(document.readyState==="loading"){
+ document.addEventListener("DOMContentLoaded",()=>prepareWishTypography());
+}else{
+ prepareWishTypography();
+}
+const welcome = document.getElementById("welcome");
+const giftHit = document.getElementById("gift-hit");
+const birthdayPage = document.getElementById("birthday-page");
+const music = document.getElementById("background-music");
+const musicButton = document.getElementById("music-button");
+music.volume=0.5; // low, natural background level
+document.title = `Happy Birthday, ${BIRTHDAY.name}!`;
+
+// Sparse sparkles — left & right edges only, centre stays clean.
+const sparkles=[
+ ["16%","26%","♡",12,"0s","6.5s"],["84%","24%","✦",11,"1.2s","7s"],
+ ["12%","70%","✦",10,"2.4s","6s"],["88%","72%","♡",12,"0.6s","7.5s"],
+ ["8%","48%","✧",10,"2.8s","7.2s"],["92%","50%","✦",10,"0.4s","6.6s"]
+];
+sparkles.forEach(([left,top,sym,size,delay,dur])=>{
+ const node=document.createElement("span");node.className="welcome-sparkle";node.textContent=sym;
+ node.style.left=left;node.style.top=top;node.style.setProperty("--size",size+"px");
+ node.style.setProperty("--delay",delay);node.style.setProperty("--dur",dur);welcome.appendChild(node);
+});
+
+function spawnRevealBurst(){
+ // Soft light burst from inside the gift + a gentle ring of tiny sparks (scene-scoped, fades out)
+ const glow=document.createElement("span");
+ glow.className="reveal-glow";
+ giftHit.appendChild(glow);
+ for(let i=0;i<10;i++){
+  const s=document.createElement("span");
+  s.className="reveal-spark";
+  const a=(i*36+18)*Math.PI/180;
+  const d=80+Math.random()*80;
+  s.style.setProperty("--tx",(Math.cos(a)*d).toFixed(1)+"px");
+  s.style.setProperty("--ty",(Math.sin(a)*d).toFixed(1)+"px");
+  s.style.setProperty("--sd",(0.04+Math.random()*0.2).toFixed(2)+"s");
+  giftHit.appendChild(s);
+ }
+ setTimeout(()=>{
+  glow.remove();
+  giftHit.querySelectorAll(".reveal-spark").forEach(n=>n.remove());
+ },1500);
+}
+function enterBirthday(){
+ if(giftHit.classList.contains("gift-open")) return;
+ giftHit.classList.add("gift-open");
+ giftHit.setAttribute("aria-disabled","true");
+ spawnRevealBurst();
+ // Start music immediately inside the user gesture (autoplay-safe)
+ music.loop=true;
+ let musicStart=null;
+ try{ musicStart=music.play(); }catch(err){ musicStart=null; }
+ if(musicStart&&typeof musicStart.then==="function"){
+  musicStart.then(()=>{musicButton.textContent="♫";})
+   .catch(()=>{musicButton.textContent="♪";});
+ }
+ // Phase 1: gift box opens with the light burst (existing box/bow animation)
+ // Phase 2: welcome recedes (fade + gentle sink) while the birthday page reveals beneath — crossfade
+ setTimeout(()=>{
+  welcome.classList.add("welcome-leave");
+  if(!birthdayPage.classList.contains("page-transition")){
+   birthdayPage.classList.remove("hidden");
+   birthdayPage.classList.add("page-transition");
+   musicButton.classList.remove("hidden");
+   renderCalendar(BIRTHDAY.year,BIRTHDAY.month);
+   window.scrollTo({top:0,behavior:"instant"});
+   requestAnimationFrame(()=>requestAnimationFrame(initBirthdayAnimations));
+  }
+ },620);
+ // Phase 3: welcome fully removed once its fade completes
+ setTimeout(()=>{ welcome.classList.add("hidden"); },1300);
+}
+giftHit.addEventListener("click",enterBirthday,{passive:true});
+giftHit.addEventListener("keydown",e=>{
+ if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){
+  e.preventDefault();
+  e.stopPropagation();
+  enterBirthday();
+ }
+});
+
+// Video takes over: the moment the video plays, background music pauses — and it never
+// auto-resumes when the video pauses or ends. The visitor can start it again with the
+// music button, but never while the video is playing.
+const bdayVideo=document.querySelector("#video-section video");
+if(bdayVideo){
+ bdayVideo.addEventListener("play",()=>{
+  if(!music.paused)music.pause();
+  musicButton.textContent="♪";
+ });
+ // deliberately no resume on "pause"/"ended" — music stays off until the button is used
+}
+musicButton.addEventListener("click",()=>{
+ if(bdayVideo && !bdayVideo.paused)return; // video playing → background music stays off
+ if(music.paused){music.play().then(()=>musicButton.textContent="♫").catch(()=>{});}
+ else{music.pause();musicButton.textContent="♪";}
+});
+// If the audio file ever fails to load, keep the button usable without throwing
+music.addEventListener("error",()=>{musicButton.textContent="♪";});
+
+// Real calendar generated from the selected birthday month/year.
+let visibleYear=BIRTHDAY.year, visibleMonth=BIRTHDAY.month;
+const calendarGrid=document.getElementById("calendar-grid");
+const monthName=document.getElementById("month-name");
+function renderCalendar(year,month){
+ visibleYear=year;visibleMonth=month;
+ monthName.textContent=new Date(year,month,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
+ calendarGrid.innerHTML="";
+ ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{
+  const el=document.createElement("div");el.className="weekday";el.textContent=day;calendarGrid.appendChild(el);
+ });
+ const start=new Date(year,month,1).getDay();
+ const count=new Date(year,month+1,0).getDate();
+ for(let i=0;i<start;i++){const blank=document.createElement("div");calendarGrid.appendChild(blank);}
+ for(let day=1;day<=count;day++){
+  const el=document.createElement("div");el.className="calendar-day";el.textContent=day;
+  if(day===BIRTHDAY.day&&month===BIRTHDAY.month&&year===BIRTHDAY.year)el.classList.add("today-birthday");
+  calendarGrid.appendChild(el);
+ }
+}
+document.getElementById("previous-month").addEventListener("click",()=>{
+ const date=new Date(visibleYear,visibleMonth-1,1);renderCalendar(date.getFullYear(),date.getMonth());
+});
+document.getElementById("following-month").addEventListener("click",()=>{
+ const date=new Date(visibleYear,visibleMonth+1,1);renderCalendar(date.getFullYear(),date.getMonth());
+});
+
+// Interactive couple birthday scene — click → cut → celebrate → replay (effects stay inside the scene)
+const sceneStage=document.getElementById("scene-stage");
+const sceneReplay=document.getElementById("scene-replay");
+const sceneMessage=document.getElementById("scene-message");
+const sceneConfetti=document.getElementById("scene-confetti");
+let sceneState="idle"; // idle | cutting | celebrating
+function sceneCelebrate(){
+ sceneState="celebrating";
+ sceneStage.classList.add("celebrate");
+ sceneMessage.textContent="Happy Birthday! 🎉";
+ // Scene-scoped confetti (bounded by .scene-confetti overflow — never falls down the page)
+ sceneConfetti.innerHTML="";
+ const colors=["#e77e9f","#c69a60","#b84e70","#f6b2c7","#fff1e0","#d8b078"];
+ const fall=(sceneConfetti.offsetHeight||320)+30;
+ for(let i=0;i<20;i++){
+  const s=document.createElement("span");
+  const dot=i%4===0;
+  if(dot)s.classList.add("dot");
+  s.style.width=(dot?6+Math.random()*3:5+Math.random()*3)+"px";
+  if(!dot)s.style.height=(12+Math.random()*7)+"px";
+  s.style.background=colors[i%colors.length];
+  s.style.left=(2+Math.random()*94)+"%";
+  s.style.borderRadius=dot?"50%":(Math.random()<.5?"3px":"2px");
+  s.style.setProperty("--fall",fall+"px");
+  s.style.setProperty("--drift",((Math.random()*80)-40).toFixed(0)+"px");
+  s.style.setProperty("--spin",((Math.random()<.5?-1:1)*(180+Math.random()*360)).toFixed(0)+"deg");
+  s.style.animationDuration=(2.4+Math.random()*1.6)+"s";
+  s.style.animationDelay=(Math.random()*.6)+"s";
+  sceneConfetti.appendChild(s);
+ }
+ setTimeout(()=>{if(sceneState==="celebrating")sceneConfetti.innerHTML="";},4800);
+ sceneReplay.classList.add("show");
+}
+function sceneAction(){
+ if(sceneState!=="idle")return;
+ sceneState="cutting";
+ sceneStage.classList.add("cutting");
+ setTimeout(sceneCelebrate,1700);
+}
+function sceneReset(){
+ sceneState="idle";
+ sceneStage.classList.remove("cutting","celebrate");
+ sceneMessage.textContent="";
+ sceneConfetti.innerHTML="";
+ sceneReplay.classList.remove("show");
+}
+sceneStage.addEventListener("click",sceneAction);
+sceneReplay.addEventListener("click",e=>{e.stopPropagation();sceneReset();});
+sceneStage.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sceneAction();}});
+
+// ——— Wish typography + scroll reveal + subtle box float ———
+let bdayAnimReady=false;
+function splitWishWords(el){
+ if(!el||el.dataset.split==="1")return;
+ el.dataset.split="1";
+ const walk=(node)=>{
+  Array.from(node.childNodes).forEach(child=>{
+   if(child.nodeType===3){
+    const text=child.textContent;
+    if(!text||!text.trim()){return;}
+    const frag=document.createDocumentFragment();
+    let wi=0;
+    text.split(/(\s+)/).forEach(part=>{
+     if(!part)return;
+     if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+     const span=document.createElement("span");
+     span.className="tw";
+     span.textContent=part;
+     span.style.setProperty("--wi",String(wi++));
+     frag.appendChild(span);
+    });
+    node.replaceChild(frag,child);
+   }else if(child.nodeType===1&&!child.classList.contains("tw")){
+    walk(child);
+   }
+  });
+ };
+ walk(el);
+}
+function prepareWishTypography(){
+ const blocks=[
+  document.querySelector(".wish-headline"),
+  document.querySelector(".wish-returns"),
+  document.querySelector(".wish-dedication"),
+  document.querySelector(".wish-body"),
+  document.querySelector(".wish-wisher")
+ ].filter(Boolean);
+ blocks.forEach(el=>{
+  el.classList.add("wish-type");
+  splitWishWords(el);
+ });
+ // Second body paragraph gets a short offset so lines don't all pop together
+ const bodyPs=document.querySelectorAll(".wish-body p");
+ bodyPs.forEach((p,i)=>{
+  splitWishWords(p);
+  if(i>0)p.style.setProperty("--pd",(i*160)+"ms");
+ });
+}
+function setupScrollReveal(){
+ const targets=[];
+ const add=(sel,cls,delay)=>{
+  document.querySelectorAll(sel).forEach(el=>{
+   if(el.dataset.reveal==="1")return;
+   el.dataset.reveal="1";
+   el.classList.add(cls);
+   el.style.setProperty("--rd",delay+"ms");
+   targets.push(el);
+  });
+ };
+ // Calendar
+ add("#calendar-section .main-script","reveal-up",0);
+ add("#calendar-section .subheading","reveal-up",70);
+ add(".calendar-card","reveal-up",120);
+ // Wish — parent triggers word typography (not generic rise)
+ add(".wish-content","wish-host",0);
+ // Signature: only word type-play (triggered with wish-host) — no separate reveal-up
+ // Video
+ add("#video-section .media-heading","reveal-up",0);
+ add(".video-shell","reveal-up",90);
+ // Album
+ add("#album-section .media-heading","reveal-up",0);
+ add(".album-footer","reveal-up",80);
+ document.querySelectorAll(".polaroid").forEach((el,i)=>{
+  if(el.dataset.reveal==="1")return;
+  el.dataset.reveal="1";
+  el.classList.add("reveal-fade");
+  el.style.setProperty("--rd",((i%3)*90)+"ms");
+  targets.push(el);
+ });
+ // Couple birthday scene
+ add("#scene-section .media-heading","reveal-up",0);
+ add(".scene-stage","reveal-up",80);
+ add(".scene-controls","reveal-up",140);
+ // Subtle scroll float on major boxes
+ document.querySelectorAll(".calendar-card,.video-shell,.album-panel,.scene-card,.wish-content")
+  .forEach(el=>el.classList.add("scroll-float"));
+ if(!("IntersectionObserver" in window)){
+  targets.forEach(el=>{
+   el.classList.add("is-visible");
+   if(el.classList.contains("wish-host")){
+    el.querySelectorAll(".wish-type").forEach(t=>t.classList.add("type-play"));
+    const wisher=document.querySelector(".wish-wisher");
+    if(wisher)wisher.classList.add("type-play");
+   }
+  });
+  return;
+ }
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+   if(!en.isIntersecting)return;
+   const t=en.target;
+   t.classList.add("is-visible");
+   if(t.classList.contains("wish-host")){
+    // Stagger block starts: headline → returns → dedication → body → signature
+    const order=[".wish-headline",".wish-returns",".wish-dedication",".wish-body"];
+    order.forEach((sel,i)=>{
+     const node=t.querySelector(sel);
+     if(!node)return;
+     setTimeout(()=>node.classList.add("type-play"),i*180);
+    });
+    // Signature is a sibling of .wish-content, not a child
+    const wisher=document.querySelector(".wish-wisher");
+    if(wisher)setTimeout(()=>wisher.classList.add("type-play"),order.length*180);
+   }
+   io.unobserve(t);
+  });
+ },{threshold:0.15,rootMargin:"0px 0px -8% 0px"});
+ targets.forEach(el=>io.observe(el));
+}
+function setupScrollFloat(){
+ const boxes=Array.from(document.querySelectorAll(".scroll-float"));
+ if(!boxes.length)return;
+ let ticking=false;
+ const update=()=>{
+  ticking=false;
+  const vh=window.innerHeight||1;
+  for(let i=0;i<boxes.length;i++){
+   const b=boxes[i];
+   const r=b.getBoundingClientRect();
+   if(r.bottom<-40||r.top>vh+40)continue;
+   const center=r.top+r.height*0.5;
+   const p=(center-vh*0.5)/(vh*0.5);
+   const clamped=p<-1?-1:p>1?1:p;
+   // max ±6px — subtle, no parallax noise
+   const y=(-clamped*6).toFixed(1);
+   b.style.setProperty("--fy",y+"px");
+  }
+ };
+ const onScroll=()=>{
+  if(ticking)return;
+  ticking=true;
+  requestAnimationFrame(update);
+ };
+ window.addEventListener("scroll",onScroll,{passive:true});
+ window.addEventListener("resize",onScroll,{passive:true});
+ update();
+}
+function initBirthdayAnimations(){
+ if(bdayAnimReady)return;
+ bdayAnimReady=true;
+ prepareWishTypography();
+ setupScrollReveal();
+ setupScrollFloat();
+}
+</script>
+</body>
+</html>

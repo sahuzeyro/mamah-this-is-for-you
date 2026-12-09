@@ -1,0 +1,50 @@
+{
+  "birthday": {
+    "name": "Your Special Friend",
+    "month": 11,
+    "day": 28,
+    "year": 2026
+  },
+  "wishHeadline": "Happy Birthday, Mamah!",
+  "wishReturns": "Many Many Happy Returns of the Day!",
+  "wishDedication": "My Dear Sister + Friend",
+  "wishMessage": [
+    "আজকের দিনটা তোর জন্য খুবই স্পেশাল। এই স্পেশাল দিনে আল্লাহর কাছে একটাই দোয়া করি—পৃথিবীর সব সুখ যেন তোকে দেন, তোর জীবনের সব দুঃখ-কষ্ট যেন দূরে সরে যায়। তোর জীবনের প্রতিটি দিন যেন হাসি, আনন্দ আর ভালোবাসায় ভরে ওঠে।",
+    "জীবনের প্রতিটি দিন আরও ভালো কাটুক, আমাদের Friendship যেন এমনি থাকে। সবসময় হাসিখুশি থাকিস থাকিস। ❤️"
+  ],
+  "signature": "Your Favorite Sahu",
+  "videoUrl": "https://i.imgur.com/gH0iw88.mp4",
+  "wishPhoto": "image-1.jpeg",
+  "album": [
+    {
+      "src": "https://i.ibb.co.com/Tdr0tz2/1796620000357.jpg",
+      "alt": "Photo memory one",
+      "caption": "Sweet Memory ♡"
+    },
+    {
+      "src": "https://i.ibb.co.com/rKKWH7j6/1796619926693.jpg",
+      "alt": "Photo memory two",
+      "caption": "Beautiful Day"
+    },
+    {
+      "src": "https://i.ibb.co.com/hFMTv0GJ/Messenger-creation-0-D850681-A59-B-4-EBF-902-C-A74-C364-D9839.jpg",
+      "alt": "Photo memory three",
+      "caption": "Always Special"
+    },
+    {
+      "src": "https://i.ibb.co.com/JWHM3GB7/Messenger-creation-C3282483-3-D0-D-42-E3-969-B-F6430-C935-A18.jpg",
+      "alt": "Photo memory four",
+      "caption": "Good Times ♡"
+    },
+    {
+      "src": "https://i.ibb.co.com/dwwTgCQW/Messenger-creation-0-E389112-2-D3-B-464-D-A1-F6-4-F8-B95-F4-D653.jpg",
+      "alt": "Photo memory five",
+      "caption": "Forever Friend ♡"
+    },
+    {
+      "src": "https://i.ibb.co.com/GvCgnTxV/Messenger-creation-72629-D30-323-D-472-F-B3-F8-B47-E61-E8479-B.jpg",
+      "alt": "Photo memory six",
+      "caption": "True Friendship"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "birthday-surprise",
+  "version": "1.0.0",
+  "description": "Reusable, deploy-ready Birthday Surprise website — personal content lives in config.json",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "birthday",
+    "surprise",
+    "website",
+    "gift"
+  ],
+  "license": "UNLICENSED",
+  "private": true
+}
