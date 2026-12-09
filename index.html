@@ -90,19 +90,31 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
  background-image:radial-gradient(#df9ab0 .8px,transparent .8px);background-size:22px 22px}
 .page-shell{width:min(100% - 20px,560px);margin:0 auto;padding:22px 0 52px;position:relative;z-index:1}
 .section{margin:0 0 42px;text-align:center;position:relative}
-#calendar-section{min-height:calc(100svh - 24px);display:flex;flex-direction:column;justify-content:flex-start;
- align-items:stretch;width:100%;padding:clamp(28px,7vh,64px) 0 24px}
+/* Calendar: natural content height — no forced viewport height (removes the big empty gap below the card) */
+#calendar-section{display:flex;flex-direction:column;justify-content:flex-start;
+ align-items:stretch;width:100%;padding:clamp(8px,2vh,20px) 0 6px}
 #calendar-section .main-script,#calendar-section .subheading{width:100%;text-align:center}
+/* Wish card: text anchored to the TOP of the photo so it sits on sky/foliage — never over the
+   person's face. Height hugs content but stays tall enough (max) that the subject stays below
+   the text on every screen. */
 #wish-section{
- min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ min-height:max(92svh,800px);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
  position:relative;width:100%;border-radius:26px;overflow:hidden;isolation:isolate;
- padding:clamp(36px,8vw,64px) clamp(16px,5vw,40px);
- /* Reference photo IS the section background — color grading + lighting overlays blended in */
+ padding:clamp(28px,7vw,56px) clamp(16px,5vw,40px) clamp(30px,7vw,56px);
+ /* Reference photo IS the section background — color grading + lighting overlays blended in.
+   Photo framing: slightly zoomed (140% of card height, capped) and top-anchored so the person
+   always sits BELOW the text block — the text never lands on the face. First background line is
+   a plain `cover` fallback for engines that can't parse CSS min()/max() in background-size. */
  background:
  linear-gradient(180deg,rgba(28,38,72,.62) 0%,rgba(70,48,42,.38) 28%,rgba(48,28,24,.42) 58%,rgba(22,16,28,.72) 100%),
  radial-gradient(ellipse 90% 75% at 50% 42%,rgba(255,180,90,.12) 0%,transparent 55%),
  radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(18,10,22,.5) 100%),
- url("image-1.jpeg") center 28%/cover no-repeat;
+ url("image-1.jpeg") center top / cover no-repeat;
+ background:
+ linear-gradient(180deg,rgba(28,38,72,.62) 0%,rgba(70,48,42,.38) 28%,rgba(48,28,24,.42) 58%,rgba(22,16,28,.72) 100%),
+ radial-gradient(ellipse 90% 75% at 50% 42%,rgba(255,180,90,.12) 0%,transparent 55%),
+ radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(18,10,22,.5) 100%),
+ url("image-1.jpeg") 45% top / auto min(140%,max(100%,1400px)) no-repeat;
  box-shadow:0 28px 70px rgba(70,35,18,.32),0 0 0 1px rgba(255,205,145,.28)}
 #wish-section:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
  background:
@@ -116,11 +128,11 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
  background:rgba(40,24,18,.28);border:1px solid rgba(255,215,150,.45);
  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
  box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.wish-headline{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0 0 12px;
+.wish-headline{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0 0 10px;
  font-size:clamp(1.55rem,5.5vw,2.15rem);line-height:1.35;color:#fff6e8;
  text-shadow:0 2px 4px rgba(20,10,5,.55),0 8px 28px rgba(255,170,70,.4),0 1px 0 rgba(0,0,0,.25)}
 .wish-emoji{font-style:normal}
-.wish-returns{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;margin:0 0 8px;
+.wish-returns{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;margin:0 0 6px;
  font-size:clamp(1.02rem,3.8vw,1.25rem);color:#ffd98f;letter-spacing:.02em;
  text-shadow:0 2px 6px rgba(20,10,5,.6),0 4px 22px rgba(255,170,60,.45)}
 .wish-dedication{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(.92rem,3.4vw,1.05rem);
@@ -132,17 +144,17 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 .wish-divider span{width:7px;height:7px;border-radius:50%;background:#ffd98a;
  box-shadow:0 0 14px rgba(255,200,100,.9),0 0 4px rgba(255,255,255,.6)}
 .wish-body{font-family:"Noto Serif Bengali","Playfair Display",serif;color:#fff4e4;
- font-size:clamp(1rem,4.2vw,1.14rem);line-height:2.05;text-align:center;
+ font-size:clamp(1rem,4.2vw,1.14rem);line-height:1.8;text-align:center;margin-top:16px;
  text-shadow:0 1px 3px rgba(15,8,4,.7),0 4px 18px rgba(15,8,4,.45)}
-.wish-body p{margin:0 0 16px}
+.wish-body p{margin:0 0 14px}
 .wish-body p:last-child{margin-bottom:0}
 .wish-wisher{position:relative;z-index:1;width:100%;text-align:center;font-family:"Sacramento",cursive;
  font-size:clamp(2.1rem,7vw,2.7rem);color:#ffe2a8;
- margin:28px 0 0;text-align:center;letter-spacing:.03em;
+ margin:24px 0 0;text-align:center;letter-spacing:.03em;
  text-shadow:0 2px 6px rgba(10,6,4,.75),0 6px 28px rgba(255,180,70,.45)}
-#video-section{min-height:88svh;display:flex;flex-direction:column;justify-content:center}
-#album-section{min-height:92svh}
-#scene-section{min-height:90svh;display:flex;flex-direction:column;justify-content:center}
+/* Sections size themselves from their content — no forced viewport heights (no empty padding gaps) */
+#video-section{display:flex;flex-direction:column;justify-content:center}
+#scene-section{display:flex;flex-direction:column;justify-content:center}
 .main-script{font-family:"Sacramento",cursive;color:#8f3656;font-size:clamp(3.8rem,14vw,5.4rem);
  line-height:1;margin:0;padding:0 .1em;letter-spacing:.01em}
 .subheading{font-family:"Playfair Display",Georgia,serif;font-size:14px;font-style:italic;color:#986b7b;
@@ -181,7 +193,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 .panel-title{font-family:"Sacramento",cursive;font-size:42px;color:#963d5e;line-height:1;margin:0 0 10px}
 .ribbon-label{display:inline-block;background:linear-gradient(90deg,#f7dce5,#fcebf0);color:#8c4560;padding:8px 18px;border-radius:4px;
  font-family:"Playfair Display",serif;font-size:14px;font-style:italic;margin:4px 0 15px}
-.media-heading{font-family:"Sacramento",cursive;font-size:39px;color:#963d5e;margin:0 0 12px}
+.media-heading{font-family:"Sacramento",cursive;font-size:39px;color:#963d5e;margin:0 0 14px}
 .video-shell{padding:7px;background:#fff;border:1px solid #e9b6c8;border-radius:18px;box-shadow:var(--shadow);max-width:536px;margin:0 auto}
 .video-shell video{display:block;width:100%;max-height:520px;aspect-ratio:1/1;object-fit:cover;background:#f3d7e1;border-radius:12px}
 .album-panel{padding:22px 14px}
@@ -344,21 +356,21 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
  transition-delay:calc(var(--wi,0) * 42ms)}
 .has-js .wish-type.type-play .tw{opacity:1;transform:translateY(0)}
 /* Heading: slightly stronger rise + settle */
-.has-js .wish-headline.wish-type .tw{transform:translateY(0.7em);transition-duration:.6s,.75s}
+.has-js .wish-headline.wish-type .tw{transform:translateY(0.55em);transition-duration:.6s,.75s}
 .has-js .wish-headline.wish-type.type-play .tw{transform:translateY(0)}
 /* Returns line: soft fade with tiny tracking settle */
-.has-js .wish-returns.wish-type .tw{transform:translateY(0.4em);letter-spacing:.06em;transition:opacity .6s ease,transform .7s ease,letter-spacing .7s ease}
+.has-js .wish-returns.wish-type .tw{transform:translateY(0.28em);letter-spacing:.06em;transition:opacity .6s ease,transform .7s ease,letter-spacing .7s ease}
 .has-js .wish-returns.wish-type.type-play .tw{transform:translateY(0);letter-spacing:.02em}
 /* Dedication: gentle rise */
-.has-js .wish-dedication.wish-type .tw{transform:translateY(0.45em)}
+.has-js .wish-dedication.wish-type .tw{transform:translateY(0.3em)}
 .has-js .wish-dedication.wish-type.type-play .tw{transform:translateY(0)}
 /* Body paragraphs: calmer, longer stagger for reading comfort */
 .has-js .wish-body.wish-type .tw{
- transform:translateY(0.35em);
+ transform:translateY(0.2em);
  transition-delay:calc(var(--wi,0) * 28ms + var(--pd,0ms))}
 .has-js .wish-body.wish-type.type-play .tw{transform:translateY(0)}
 /* Signature name: elegant fade-rise */
-.has-js .wish-wisher.wish-type .tw{transform:translateY(0.5em);transition-duration:.7s,.8s;transition-delay:calc(var(--wi,0) * 55ms + 200ms)}
+.has-js .wish-wisher.wish-type .tw{transform:translateY(0.38em);transition-duration:.7s,.8s;transition-delay:calc(var(--wi,0) * 55ms + 200ms)}
 .has-js .wish-wisher.wish-type.type-play .tw{transform:translateY(0)}
 .wish-emoji{display:inline-block}
 @media(min-width:600px){.page-shell{padding-top:48px}.calendar-day{min-height:45px}.album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -370,6 +382,27 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 }
 /* Consistent content-box sizing across all main sections */
 .video-shell,.scene-card,.album-panel,.calendar-card{box-sizing:border-box}
+/* ——— Dynamic text auto-fit support ———
+   While measuring text height/lines, reveal transforms & letter-spacing must be neutralised so
+   mid-animation states don't distort the measurement. Applied and removed synchronously (no
+   repaint happens in between), so nothing flickers. */
+.fit-measuring .tw{transform:none!important;letter-spacing:inherit!important}
+/* Long English words / URLs / continuous text may break inside a word rather than
+   overflowing or stretching any box (Bengali wraps normally at spaces). */
+.tw{overflow-wrap:anywhere}
+.wish-headline,.wish-returns,.wish-dedication,.wish-body,.wish-wisher,.main-script,.subheading,
+.month-name,.calendar-caption,.media-heading,.album-footer,.polaroid figcaption,.scene-hint,.scene-message{
+ overflow-wrap:break-word;
+}
+/* ——— Photo album fallback ———
+   If an image fails to load, show a soft polaroid placeholder instead of a broken-image icon
+   (the img keeps its aspect-ratio box, so the grid never shifts). */
+.polaroid.img-fail img{visibility:hidden}
+.polaroid.img-fail::before{content:"♡";position:absolute;left:7px;right:7px;top:7px;aspect-ratio:1/1.08;
+ display:grid;place-items:center;font-size:32px;color:#dd90ab;
+ background:linear-gradient(160deg,#fdeef4,#f9dce6);border-radius:2px}
+/* ——— Cake scene: pause idle animations while off-screen (pure perf, no visual change) ——— */
+.scene-stage.offscreen *{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -441,7 +474,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    <h2 class="media-heading">Cutting the Cake Together ♡</h2>
    <div class="scene-wrap">
     <div class="scene-stage" id="scene-stage" role="button" tabindex="0" aria-label="Tap to cut the birthday cake together">
-     <svg class="scene-svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+     <svg class="scene-svg" viewBox="46 38 556 348" aria-hidden="true" focusable="false">
       <defs>
        <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdfb"/><stop offset="1" stop-color="#fdeff4"/></linearGradient>
        <radialGradient id="gWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7ee" stop-opacity=".9"/><stop offset="1" stop-color="#fff7ee" stop-opacity="0"/></radialGradient>
@@ -462,7 +495,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
        <filter id="fDrop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#8c3e5b" flood-opacity=".14"/></filter>
       </defs>
       <!-- backdrop -->
-      <rect x="0" y="0" width="640" height="400" fill="url(#gBg)"/>
+      <rect x="46" y="38" width="556" height="348" fill="url(#gBg)"/>
       <ellipse cx="320" cy="292" rx="152" ry="112" fill="url(#gWarm)"/>
       <g filter="url(#fSoft)">
        <circle cx="84" cy="80" r="16" fill="#ffffff" opacity=".6"/>
@@ -682,6 +715,29 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 */
 const BIRTHDAY = /*CFG:birthday*/{ name: "Your Special Friend", month: 11, day: 28, year: 2026 }/*CFG-END:birthday*/;
 
+/* Validate/normalise the birthday date from config.json — month is 0-indexed
+   (0 = January … 11 = December). Invalid values are reported and clamped so the
+   calendar can never render broken. */
+(function validateBirthday(){
+ if(!BIRTHDAY||typeof BIRTHDAY!=="object"){
+  console.warn("[config] birthday is not an object — calendar will use built-in defaults");
+  return;
+ }
+ if(!Number.isFinite(BIRTHDAY.month)||BIRTHDAY.month<0||BIRTHDAY.month>11||!Number.isInteger(Math.round(BIRTHDAY.month))){
+  console.warn('[config] birthday.month must be an integer 0–11 (0=January, 11=December); got "'+BIRTHDAY.month+'" — clamped');
+  BIRTHDAY.month=Math.min(11,Math.max(0,Math.round(Number(BIRTHDAY.month)||0)));
+ }
+ if(!Number.isFinite(BIRTHDAY.day)||BIRTHDAY.day<1||BIRTHDAY.day>31){
+  console.warn('[config] birthday.day must be 1–31; got "'+BIRTHDAY.day+'" — clamped');
+  BIRTHDAY.day=Math.min(31,Math.max(1,Math.round(Number(BIRTHDAY.day)||1)));
+ }
+ if(!Number.isFinite(BIRTHDAY.year)||BIRTHDAY.year<1900||BIRTHDAY.year>2100){
+  console.warn('[config] birthday.year must be 1900–2100; got "'+BIRTHDAY.year+'" — using current year');
+  BIRTHDAY.year=new Date().getFullYear();
+ }
+ if(typeof BIRTHDAY.name!=="string"||!BIRTHDAY.name)BIRTHDAY.name="Your Special Friend";
+})();
+
 document.documentElement.classList.add("has-js");
 // Split wish words before birthday page ever shows — avoids unstyled text flash
 if(document.readyState==="loading"){
@@ -780,8 +836,13 @@ if(bdayVideo){
 }
 musicButton.addEventListener("click",()=>{
  if(bdayVideo && !bdayVideo.paused)return; // video playing → background music stays off
- if(music.paused){music.play().then(()=>musicButton.textContent="♫").catch(()=>{});}
- else{music.pause();musicButton.textContent="♪";}
+ if(music.paused){
+  try{
+   const p=music.play();
+   if(p&&typeof p.then==="function"){p.then(()=>musicButton.textContent="♫").catch(()=>{});}
+   else{musicButton.textContent="♫";} // some engines return nothing — still flip the icon
+  }catch(err){/* autoplay blocked → user can tap again */}
+ }else{music.pause();musicButton.textContent="♪";}
 });
 // If the audio file ever fails to load, keep the button usable without throwing
 music.addEventListener("error",()=>{musicButton.textContent="♪";});
@@ -805,6 +866,7 @@ function renderCalendar(year,month){
   if(day===BIRTHDAY.day&&month===BIRTHDAY.month&&year===BIRTHDAY.year)el.classList.add("today-birthday");
   calendarGrid.appendChild(el);
  }
+ scheduleFit(); // month label may need re-fitting after a text change
 }
 document.getElementById("previous-month").addEventListener("click",()=>{
  const date=new Date(visibleYear,visibleMonth-1,1);renderCalendar(date.getFullYear(),date.getMonth());
@@ -819,10 +881,12 @@ const sceneReplay=document.getElementById("scene-replay");
 const sceneMessage=document.getElementById("scene-message");
 const sceneConfetti=document.getElementById("scene-confetti");
 let sceneState="idle"; // idle | cutting | celebrating
+let sceneCelebrateTimer=null, sceneConfettiTimer=null;
 function sceneCelebrate(){
  sceneState="celebrating";
  sceneStage.classList.add("celebrate");
  sceneMessage.textContent="Happy Birthday! 🎉";
+ scheduleFit(); // keep the celebration message inside its box
  // Scene-scoped confetti (bounded by .scene-confetti overflow — never falls down the page)
  sceneConfetti.innerHTML="";
  const colors=["#e77e9f","#c69a60","#b84e70","#f6b2c7","#fff1e0","#d8b078"];
@@ -843,25 +907,190 @@ function sceneCelebrate(){
   s.style.animationDelay=(Math.random()*.6)+"s";
   sceneConfetti.appendChild(s);
  }
- setTimeout(()=>{if(sceneState==="celebrating")sceneConfetti.innerHTML="";},4800);
+ clearTimeout(sceneConfettiTimer);
+ sceneConfettiTimer=setTimeout(()=>{if(sceneState==="celebrating")sceneConfetti.innerHTML="";},4800);
  sceneReplay.classList.add("show");
 }
 function sceneAction(){
  if(sceneState!=="idle")return;
  sceneState="cutting";
  sceneStage.classList.add("cutting");
- setTimeout(sceneCelebrate,1700);
+ clearTimeout(sceneCelebrateTimer);
+ sceneCelebrateTimer=setTimeout(sceneCelebrate,1700);
 }
 function sceneReset(){
+ clearTimeout(sceneCelebrateTimer);sceneCelebrateTimer=null;
+ clearTimeout(sceneConfettiTimer);sceneConfettiTimer=null;
  sceneState="idle";
  sceneStage.classList.remove("cutting","celebrate");
  sceneMessage.textContent="";
  sceneConfetti.innerHTML="";
  sceneReplay.classList.remove("show");
+ scheduleFit();
 }
 sceneStage.addEventListener("click",sceneAction);
 sceneReplay.addEventListener("click",e=>{e.stopPropagation();sceneReset();});
 sceneStage.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sceneAction();}});
+
+// ——— Dynamic text auto-fit ———
+/* Every important text box is fitted to its container:
+   - short text grows up to that element's own maximum size (box stays the same line count),
+   - long text shrinks down to that element's own minimum size,
+   - if even the minimum needs more lines than allowed, the container grows naturally —
+     text is never clipped, hidden or ellipsised.
+   Fitting re-runs on: page reveal, font load, viewport resize/orientation change,
+   element width changes (ResizeObserver) and after any text change (calendar month, cake message). */
+const FIT_SPECS=[
+ // Birthday wish section
+ {sel:".wish-headline",   min:1.3, max:2.2, maxLines:1},
+ {sel:".wish-returns",    min:0.95,max:1.3, maxLines:1},
+ {sel:".wish-dedication", min:0.85,max:1.0, maxLines:1},
+ {sel:".wish-body",       min:1,   max:1.14,vw:4.2,byLength:[400,950]}, // shrinks only for very long messages
+ {sel:".wish-wisher",     min:1.7, max:2.4, maxLines:1},
+ // Calendar
+ {sel:".main-script",       min:3,   max:5.4, maxLines:1},
+ {sel:".subheading",        min:0.8, max:1,   maxLines:1},
+ {sel:".month-name",        min:1,   max:1.3, maxLines:1},
+ {sel:".calendar-caption",  min:1.15,max:1.6, maxLines:1},
+ // Media sections
+ {sel:".media-heading",     min:1.9, max:2.6, maxLines:1},
+ {sel:".album-footer",      min:1.3, max:1.9, maxLines:1},
+ {sel:".polaroid figcaption",min:1.15,max:1.9,maxLines:1},
+ // Cake scene
+ {sel:".scene-hint",        min:0.72,max:0.85,maxLines:1},
+ {sel:".scene-message",     min:1.7, max:2.3, maxLines:1}
+];
+let fitTargets=[];
+let fitRaf=0;
+function collectFitTargets(){
+ fitTargets=[];
+ FIT_SPECS.forEach(spec=>{
+  document.querySelectorAll(spec.sel).forEach(el=>{
+   fitTargets.push({el,spec}); // rebuilt every pass so re-fits always have their targets
+   if(el.dataset.fitReady==="1")return;
+   el.dataset.fitReady="1";
+   if("ResizeObserver" in window){
+    const ro=new ResizeObserver(()=>scheduleFit());
+    ro.observe(el);
+   }
+  });
+ });
+}
+/* Count rendered line boxes of an element. Range rects can return several fragments per
+   line (emoji, mixed fonts), so tops within 0.6×font-size are clustered into one line. */
+function countTextLines(el,px){
+ try{
+  const range=document.createRange();
+  range.selectNodeContents(el);
+  if(typeof range.getClientRects!=="function")return 0;
+  const rects=range.getClientRects();
+  const tops=[];
+  for(let i=0;i<rects.length;i++){
+   const r=rects[i];
+   if(r.width<0.5&&r.height<0.5)continue;
+   tops.push(r.top);
+  }
+  if(!tops.length)return 0;
+  tops.sort((a,b)=>a-b);
+  const tol=px*0.6;
+  let lines=1,base=tops[0];
+  for(let i=1;i<tops.length;i++){
+   if(tops[i]-base>tol){lines++;base=tops[i];}
+  }
+  return lines;
+ }catch(err){
+  return 0; // no layout available → treat as fitting (size stays at the ceiling)
+ }
+}
+function fitOne(el,spec){
+ try{
+  if(!el||!el.isConnected)return;
+  const text=(el.textContent||"").replace(/\s+/g," ").trim();
+  if(!text){el.style.fontSize="";return;}
+  const rootPx=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
+  const min=spec.min*rootPx, max=spec.max*rootPx;
+  let hi=max;
+  // optional responsive ceiling (mirrors the original clamp() behaviour)
+  if(spec.vw)hi=Math.min(max,Math.max(min,spec.vw*(window.innerWidth/100)));
+  // very long text is scaled down gradually before the hard minimum is reached
+  if(spec.byLength){
+   const a=spec.byLength[0],b=spec.byLength[1];
+   const t=Math.min(1,Math.max(0,(text.length-a)/(b-a)));
+   hi=Math.max(min,hi-(hi-min)*t);
+  }
+  document.documentElement.classList.add("fit-measuring");
+  try{
+   const setPx=(px)=>{
+    const s=Math.round(px*100)/100+"px";
+    if(el.style.fontSize!==s)el.style.fontSize=s;
+   };
+   let best;
+   if(!spec.maxLines){
+    best=hi;
+   }else{
+    const fits=(px)=>{
+     setPx(px);
+     return countTextLines(el,px)<=spec.maxLines;
+    };
+    if(fits(hi)){
+     best=hi;
+    }else if(!fits(min)){
+     best=min; // even the minimum wraps to more lines → let the box grow naturally
+    }else{
+     let a=min,b=hi;
+     for(let i=0;i<8&&b-a>0.5;i++){
+      const mid=(a+b)/2;
+      if(fits(mid))a=mid;else b=mid;
+     }
+     best=a;
+    }
+   }
+   setPx(best);
+  }finally{
+   document.documentElement.classList.remove("fit-measuring");
+  }
+ }catch(err){
+  console.error("[autofit] fit failed for",spec.sel,err);
+  document.documentElement.classList.remove("fit-measuring");
+ }
+}
+function scheduleFit(){
+ if(fitRaf)return;
+ fitRaf=requestAnimationFrame(()=>{
+  fitRaf=0;
+  collectFitTargets();
+  for(let i=0;i<fitTargets.length;i++)fitOne(fitTargets[i].el,fitTargets[i].spec);
+ });
+}
+window.addEventListener("resize",scheduleFit,{passive:true});
+window.addEventListener("orientationchange",scheduleFit,{passive:true});
+if(document.fonts){
+ if(document.fonts.ready)document.fonts.ready.then(()=>{
+  if(birthdayPage&&!birthdayPage.classList.contains("hidden"))scheduleFit();
+ });
+ if(document.fonts.addEventListener){
+  // web fonts arriving late (or swapping) change metrics → re-fit
+  document.fonts.addEventListener("loadingdone",()=>{
+   if(birthdayPage&&!birthdayPage.classList.contains("hidden"))scheduleFit();
+  });
+ }
+}
+
+// ——— Photo album image fallback ———
+/* A failed image shows a soft ♡ placeholder inside the polaroid (same box size → no layout
+   shift). Alt text stays on the <img> for accessibility. */
+document.querySelectorAll(".polaroid img").forEach(img=>{
+ const fail=()=>{const fig=img.closest(".polaroid");if(fig)fig.classList.add("img-fail");};
+ if(img.complete&&img.naturalWidth===0)fail();
+ else img.addEventListener("error",fail,{once:true});
+});
+
+// ——— Cake scene: pause idle SVG animations while the scene is off-screen ———
+if("IntersectionObserver" in window&&sceneStage){
+ new IntersectionObserver(entries=>{
+  entries.forEach(en=>sceneStage.classList.toggle("offscreen",!en.isIntersecting));
+ },{rootMargin:"120px"}).observe(sceneStage);
+}
 
 // ——— Wish typography + scroll reveal + subtle box float ———
 let bdayAnimReady=false;
@@ -949,38 +1178,57 @@ function setupScrollReveal(){
  // Subtle scroll float on major boxes
  document.querySelectorAll(".calendar-card,.video-shell,.album-panel,.scene-card,.wish-content")
   .forEach(el=>el.classList.add("scroll-float"));
+ let io=null;
+ const pending=new Set(targets);
+ const revealTarget=(t)=>{
+  if(!t||!t.isConnected||t.classList.contains("is-visible"))return;
+  t.classList.add("is-visible");
+  pending.delete(t);
+  if(t.classList.contains("wish-host")){
+   // Stagger block starts: headline → returns → dedication → body → signature
+   const order=[".wish-headline",".wish-returns",".wish-dedication",".wish-body"];
+   order.forEach((sel,i)=>{
+    const node=t.querySelector(sel);
+    if(!node)return;
+    setTimeout(()=>node.classList.add("type-play"),i*180);
+   });
+   // Signature is a sibling of .wish-content, not a child
+   const wisher=document.querySelector(".wish-wisher");
+   if(wisher)setTimeout(()=>wisher.classList.add("type-play"),order.length*180);
+  }
+  if(io)io.unobserve(t);
+ };
  if(!("IntersectionObserver" in window)){
-  targets.forEach(el=>{
-   el.classList.add("is-visible");
-   if(el.classList.contains("wish-host")){
-    el.querySelectorAll(".wish-type").forEach(t=>t.classList.add("type-play"));
-    const wisher=document.querySelector(".wish-wisher");
-    if(wisher)wisher.classList.add("type-play");
-   }
-  });
+  targets.forEach(revealTarget);
   return;
  }
- const io=new IntersectionObserver(entries=>{
+ io=new IntersectionObserver(entries=>{
   entries.forEach(en=>{
-   if(!en.isIntersecting)return;
-   const t=en.target;
-   t.classList.add("is-visible");
-   if(t.classList.contains("wish-host")){
-    // Stagger block starts: headline → returns → dedication → body → signature
-    const order=[".wish-headline",".wish-returns",".wish-dedication",".wish-body"];
-    order.forEach((sel,i)=>{
-     const node=t.querySelector(sel);
-     if(!node)return;
-     setTimeout(()=>node.classList.add("type-play"),i*180);
-    });
-    // Signature is a sibling of .wish-content, not a child
-    const wisher=document.querySelector(".wish-wisher");
-    if(wisher)setTimeout(()=>wisher.classList.add("type-play"),order.length*180);
-   }
-   io.unobserve(t);
+   if(en.isIntersecting){revealTarget(en.target);return;}
+   // Scrolled fully past without ever intersecting (fast flick / anchor jump) → reveal anyway,
+   // so nothing is left invisible when its animation should have played.
+   if(en.boundingClientRect.bottom<0)revealTarget(en.target);
   });
  },{threshold:0.15,rootMargin:"0px 0px -8% 0px"});
  targets.forEach(el=>io.observe(el));
+ // Backstop sweep: on scroll (and once after 3s) reveal anything already passed or sitting
+ // inside the viewport — no element can stay hidden if the observer misses a fast frame.
+ let sweepRaf=0;
+ const sweep=()=>{
+  sweepRaf=0;
+  if(!pending.size)return;
+  const vh=window.innerHeight||0;
+  Array.from(pending).forEach(t=>{
+   if(!t.isConnected){pending.delete(t);return;}
+   const r=t.getBoundingClientRect();
+   if(r.bottom<0||(r.top<vh*0.92&&r.bottom>0))revealTarget(t);
+  });
+ };
+ window.addEventListener("scroll",()=>{
+  if(sweepRaf||!pending.size)return;
+  sweepRaf=requestAnimationFrame(sweep);
+ },{passive:true});
+ setTimeout(sweep,3000);
 }
 function setupScrollFloat(){
  const boxes=Array.from(document.querySelectorAll(".scroll-float"));
@@ -1014,6 +1262,7 @@ function initBirthdayAnimations(){
  if(bdayAnimReady)return;
  bdayAnimReady=true;
  prepareWishTypography();
+ scheduleFit();       // size every text box to its content before anything is revealed
  setupScrollReveal();
  setupScrollFloat();
 }

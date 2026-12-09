@@ -44,6 +44,12 @@ const MIME = {
 
 const MEDIA_EXT = new Set([".mp3", ".m4a", ".wav", ".ogg", ".mp4", ".webm"]);
 
+// Source/config documents are never served as static files (the site is HTML + media only).
+const BLOCKED_EXT = new Set([
+  ".html", ".htm", ".json", ".js", ".mjs", ".cjs", ".md", ".map",
+  ".yml", ".yaml", ".toml", ".lock", ".log", ".sh", ".bat"
+]);
+
 /* ------------------------------------------------------------------ config */
 
 function readConfig() {
@@ -158,11 +164,17 @@ function resolveStatic(urlPath) {
   if (!rel) return null;
   const abs = path.normalize(path.join(ROOT, rel));
   if (abs !== ROOT && !abs.startsWith(ROOT + path.sep)) return null; // no traversal
+  // hidden files/folders (.git, .env, dotfiles …) are never served
+  const parts = abs === ROOT ? [] : abs.slice(ROOT.length + 1).split(path.sep);
+  if (parts.some((p) => p.startsWith("."))) return null;
+  // source/config documents are never served as static files
+  if (BLOCKED_EXT.has(path.extname(abs).toLowerCase())) return null;
   return abs;
 }
 
 function sendFile(req, res, file) {
-  fs.stat(file, (err, st) => {
+  // lstat (not stat): symbolic links are rejected, so nothing can point outside the project
+  fs.lstat(file, (err, st) => {
     if (err || !st.isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       res.end("404 Not Found");
@@ -175,8 +187,24 @@ function sendFile(req, res, file) {
     if (range) {
       const m = /^bytes=(\d*)-(\d*)$/.exec(String(range).trim());
       if (m) {
-        let start = m[1] === "" ? 0 : Number(m[1]);
-        let end = m[2] === "" ? st.size - 1 : Number(m[2]);
+        let start, end;
+        if (m[1] === "" && m[2] === "") {
+          start = 0;
+          end = st.size - 1;
+        } else if (m[1] === "") {
+          // suffix form: bytes=-500 → last 500 bytes
+          const suffix = Number(m[2]);
+          if (!Number.isFinite(suffix) || suffix <= 0) {
+            res.writeHead(416, { "Content-Range": "bytes */" + st.size });
+            res.end();
+            return;
+          }
+          start = Math.max(0, st.size - suffix);
+          end = st.size - 1;
+        } else {
+          start = Number(m[1]);
+          end = m[2] === "" ? st.size - 1 : Number(m[2]);
+        }
         if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= st.size) {
           res.writeHead(416, { "Content-Range": "bytes */" + st.size });
           res.end();
@@ -188,7 +216,8 @@ function sendFile(req, res, file) {
           "Content-Length": end - start + 1,
           "Content-Range": "bytes " + start + "-" + end + "/" + st.size,
           "Accept-Ranges": "bytes",
-          "Cache-Control": "public, max-age=3600"
+          "Cache-Control": "public, max-age=3600",
+          "X-Content-Type-Options": "nosniff"
         });
         if (req.method === "HEAD") { res.end(); return; }
         fs.createReadStream(file, { start, end }).pipe(res);
@@ -200,7 +229,8 @@ function sendFile(req, res, file) {
       "Content-Type": type,
       "Content-Length": st.size,
       "Accept-Ranges": "bytes",
-      "Cache-Control": "public, max-age=3600"
+      "Cache-Control": "public, max-age=3600",
+      "X-Content-Type-Options": "nosniff"
     });
     if (req.method === "HEAD") { res.end(); return; }
     fs.createReadStream(file).pipe(res);
@@ -217,9 +247,11 @@ const server = http.createServer((req, res) => {
   }
 
   const urlPath = req.url || "/";
+  // pathname without query string / fragment: "/", "/?utm=1", "/index.html?v=2" all serve the page
+  const pathname = urlPath.split("?")[0].split("#")[0];
 
   // The page itself is always rendered fresh from index.html + config.json
-  if (urlPath === "/" || urlPath.startsWith("/index.html")) {
+  if (pathname === "/" || pathname === "/index.html") {
     try {
       const html = buildIndexHtml();
       res.writeHead(200, {
@@ -236,17 +268,17 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // source/config files are not part of the site — only the page + media assets are public
+  const base = path.basename(pathname);
+  if (base === "config.json" || base === "index.js" || base === "package.json" || base === "README.md") {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("404 Not Found");
+    return;
+  }
   const file = resolveStatic(urlPath);
   if (!file) {
     res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("403 Forbidden");
-    return;
-  }
-  // source/config files are not part of the site — only index.html + assets are public
-  const base = path.basename(file);
-  if (base === "config.json" || base === "index.js" || base === "package.json") {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("404 Not Found");
     return;
   }
   sendFile(req, res, file);
