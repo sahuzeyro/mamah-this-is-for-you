@@ -402,13 +402,13 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
   <!-- 2. Birthday wish message — reference photo as full section background -->
   <section class="section" id="wish-section" aria-label="Birthday wish">
    <div class="wish-content">
-    <h2 class="wish-headline"><!--CFG:wishHeadline-->Happy Birthday, Mamah!<!--/CFG:wishHeadline--> <span class="wish-emoji">🎂❤️</span></h2>
-    <p class="wish-returns"><!--CFG:wishReturns-->Many Many Happy Returns of the Day!<!--/CFG:wishReturns--></p>
-    <p class="wish-dedication"><!--CFG:wishDedication-->My Dear Sister + Friend<!--/CFG:wishDedication--> <span class="wish-emoji">💖</span></p>
-    <div class="wish-body"><!--CFG:wishBody--><p>আজকের দিনটা তোর জন্য খুবই স্পেশাল। এই স্পেশাল দিনে আল্লাহর কাছে একটাই দোয়া করি—পৃথিবীর সব সুখ যেন তোকে দেন, তোর জীবনের সব দুঃখ-কষ্ট যেন দূরে সরে যায়। তোর জীবনের প্রতিটি দিন যেন হাসি, আনন্দ আর ভালোবাসায় ভরে ওঠে।</p>
-     <p>জীবনের প্রতিটি দিন আরও ভালো কাটুক, আমাদের Friendship যেন এমনি থাকে। সবসময় হাসিখুশি থাকিস থাকিস। ❤️</p><!--/CFG:wishBody--></div>
+    <h2 class="wish-headline">Happy Birthday, Mamah! <span class="wish-emoji">🎂❤️</span></h2>
+    <p class="wish-returns">Many Many Happy Returns of the Day!</p>
+    <p class="wish-dedication">My Dear Sister + Friend <span class="wish-emoji">💖</span></p>
+    <div class="wish-body"><p>আজকের দিনটা তোর জন্য খুবই স্পেশাল। এই স্পেশাল দিনে আল্লাহর কাছে একটাই দোয়া করি—পৃথিবীর সব সুখ যেন তোকে দেন, তোর জীবনের সব দুঃখ-কষ্ট যেন দূরে সরে যায়। তোর জীবনের প্রতিটি দিন যেন হাসি, আনন্দ আর ভালোবাসায় ভরে ওঠে।</p>
+     <p>জীবনের প্রতিটি দিন আরও ভালো কাটুক, আমাদের Friendship যেন এমনি থাকে। সবসময় হাসিখুশি থাকিস থাকিস। ❤️</p></div>
    </div>
-   <p class="wish-wisher"><!--CFG:signature-->Your Favorite Sahu<!--/CFG:signature--></p>
+   <p class="wish-wisher">Your Favorite Sahu</p>
   </section>
 
   <!-- 3. Birthday video -->
@@ -426,13 +426,12 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
   <section class="section panel album-panel" id="album-section">
    <h2 class="media-heading">My Special Album ♡</h2>
    <div class="album-grid">
-    <!--CFG:album--><figure class="polaroid" style="--tilt:-2deg"><img src="https://i.ibb.co.com/Tdr0tz2/1796620000357.jpg" alt="Photo memory one" loading="lazy"><figcaption>Sweet Memory ♡</figcaption></figure>
+        <figure class="polaroid" style="--tilt:-2deg"><img src="https://i.ibb.co.com/Tdr0tz2/1796620000357.jpg" alt="Photo memory one" loading="lazy"><figcaption>Sweet Memory ♡</figcaption></figure>
     <figure class="polaroid" style="--tilt:2deg"><img src="https://i.ibb.co.com/rKKWH7j6/1796619926693.jpg" alt="Photo memory two" loading="lazy"><figcaption>Beautiful Day</figcaption></figure>
     <figure class="polaroid" style="--tilt:1.5deg"><img src="https://i.ibb.co.com/hFMTv0GJ/Messenger-creation-0-D850681-A59-B-4-EBF-902-C-A74-C364-D9839.jpg" alt="Photo memory three" loading="lazy"><figcaption>Always Special</figcaption></figure>
     <figure class="polaroid" style="--tilt:-2deg"><img src="https://i.ibb.co.com/JWHM3GB7/Messenger-creation-C3282483-3-D0-D-42-E3-969-B-F6430-C935-A18.jpg" alt="Photo memory four" loading="lazy"><figcaption>Good Times ♡</figcaption></figure>
     <figure class="polaroid" style="--tilt:-1deg"><img src="https://i.ibb.co.com/dwwTgCQW/Messenger-creation-0-E389112-2-D3-B-464-D-A1-F6-4-F8-B95-F4-D653.jpg" alt="Photo memory five" loading="lazy"><figcaption>Forever Friend ♡</figcaption></figure>
-    <figure class="polaroid" style="--tilt:2deg"><img src="https://i.ibb.co.com/GvCgnTxV/Messenger-creation-72629-D30-323-D-472-F-B3-F8-B47-E61-E8479-B.jpg" alt="Photo memory six" loading="lazy"><figcaption>True Friendship</figcaption></figure>
-   <!--/CFG:album--></div>
+    <figure class="polaroid" style="--tilt:2deg"><img src="https://i.ibb.co.com/GvCgnTxV/Messenger-creation-72629-D30-323-D-472-F-B3-F8-B47-E61-E8479-B.jpg" alt="Photo memory six" loading="lazy"><figcaption>True Friendship</figcaption></figure></div>
    <p class="album-footer">Thanks for being a part of my life ♡</p>
   </section>
 
@@ -680,7 +679,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    Opening this file directly shows the built-in defaults.
    birthday.month is 0-indexed: 0 = January ... 11 = December
 */
-const BIRTHDAY = /*CFG:birthday*/{ name: "Your Special Friend", month: 11, day: 28, year: 2026 }/*CFG-END:birthday*/;
+const BIRTHDAY = {"name":"Your Special Friend","month":11,"day":28,"year":2026};
 
 document.documentElement.classList.add("has-js");
 // Split wish words before birthday page ever shows — avoids unstyled text flash
