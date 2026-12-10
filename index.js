@@ -73,7 +73,7 @@ const DEFAULT_VIDEO_URL = "https://i.imgur.com/gH0iw88.mp4";
  * Anchors are invisible to the browser, so the raw file stays fully working:
  *   - HTML text/blocks : <!--CFG:key-->default<!--/CFG:key-->
  *   - BIRTHDAY object  : /*CFG:birthday*\/default/*CFG-END:birthday*\/
- *   - videoUrl/wishPhoto: the built-in default string is swapped for config
+ *   - videoUrl: the built-in default string is swapped for config
  */
 function applyConfig(html, cfg) {
   const putHtml = (key, value) => {
