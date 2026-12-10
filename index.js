@@ -67,7 +67,6 @@ function escapeHtml(value) {
    Keeping them as plain text/valid JS means index.html also works when it is
    opened directly (file://) with the built-in defaults. */
 const DEFAULT_VIDEO_URL = "https://i.imgur.com/gH0iw88.mp4";
-const DEFAULT_WISH_PHOTO_CSS = 'url("image-1.jpeg")';
 
 /**
  * Injects config.json into index.html.
@@ -96,11 +95,6 @@ function applyConfig(html, cfg) {
     if (typeof cfg.signature === "string") putHtml("signature", escapeHtml(cfg.signature));
     if (typeof cfg.videoUrl === "string" && cfg.videoUrl) {
       html = html.split(DEFAULT_VIDEO_URL).join(escapeHtml(cfg.videoUrl));
-    }
-    if (typeof cfg.wishPhoto === "string" && cfg.wishPhoto) {
-      // inside url("...") — a double quote would break out of the CSS string
-      const photo = cfg.wishPhoto.replace(/["\\]/g, "");
-      html = html.split(DEFAULT_WISH_PHOTO_CSS).join('url("' + photo + '")');
     }
     if (Array.isArray(cfg.wishMessage) && cfg.wishMessage.length) {
       const body = cfg.wishMessage
