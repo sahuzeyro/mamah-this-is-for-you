@@ -58,5 +58,17 @@
     "confettiCount": 20,
     "confettiMinDurationSeconds": 2.4,
     "confettiMaxDurationSeconds": 4
-  }
+  },
+  "welcomeAria": "Birthday welcome",
+  "calendarHeading": "Happy Birthday",
+  "calendarSubheading": "May all your dreams come true... ♡",
+  "calendarCaption": "Your special day ♡",
+  "wishFriendshipHeading": "Friendship",
+  "wishFriendshipText": "can make life more beautiful...<br>And you are one of the most special friends in my life. ♡",
+  "videoHeading": "A Little Birthday Surprise ♡",
+  "albumHeading": "My Special Album ♡",
+  "albumFooter": "Thanks for being a part of my life ♡",
+  "cakeHeading": "Cutting the Cake Together",
+  "musicUrl": "background-music.mp3",
+  "musicVolume": 0.5
 }
