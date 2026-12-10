@@ -83,6 +83,12 @@ function applyConfig(html, cfg) {
   };
 
   if (cfg && typeof cfg === "object") {
+    if (cfg.cakeAnimation && typeof cfg.cakeAnimation === "object") {
+      html = html.replace(
+        /\/\*CFG:cakeAnimation\*\/[\\s\\S]*?\/\*CFG-END:cakeAnimation\*\//g,
+        () => JSON.stringify(cfg.cakeAnimation)
+      );
+    }
     if (cfg.birthday && typeof cfg.birthday === "object") {
       html = html.replace(
         /\/\*CFG:birthday\*\/[\s\S]*?\/\*CFG-END:birthday\*\//g,
