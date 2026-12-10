@@ -93,89 +93,66 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 #calendar-section{min-height:calc(100svh - 24px);display:flex;flex-direction:column;justify-content:flex-start;
  align-items:stretch;width:100%;padding:clamp(28px,7vh,64px) 0 24px}
 #calendar-section .main-script,#calendar-section .subheading{width:100%;text-align:center}
-/* Birthday wish card — strict pink floral reference layout */
-#wish-section{
- position:relative;isolation:isolate;display:block;width:100%;min-height:0;
- padding:0;overflow:hidden;border-radius:28px;
- background:
-  radial-gradient(ellipse at 50% 34%,rgba(255,255,255,.7),transparent 62%),
-  linear-gradient(155deg,#fff0f6 0%,#fbddeb 42%,#f7cce0 100%);
- border:1px solid rgba(190,119,157,.38);
- box-shadow:0 18px 46px rgba(124,43,91,.14),inset 0 0 28px rgba(255,255,255,.72)}
-#wish-section:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.32;
- background-image:radial-gradient(rgba(179,91,139,.38) .75px,transparent .85px);
- background-size:19px 19px}
+/* Premium birthday wish card */
+#wish-section{position:relative;isolation:isolate;display:block;width:100%;overflow:hidden;
+ border:1px solid rgba(176,113,145,.28);border-radius:30px;
+ background:radial-gradient(ellipse at 50% 18%,#fffafd 0%,transparent 52%),
+ linear-gradient(155deg,#fff8fb 0%,#fceaf2 52%,#f6e3f0 100%);
+ box-shadow:0 22px 58px rgba(86,37,70,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+#wish-section:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22;
+ background-image:radial-gradient(rgba(159,91,132,.34) .65px,transparent .8px);background-size:23px 23px}
 #wish-section:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(255,255,255,.22) 100%)}
-.wish-content{position:relative;z-index:2;width:100%;max-width:100%;text-align:center;padding:0 24px}
-.wish-hero{position:relative;display:flex;align-items:flex-start;justify-content:flex-end;min-height:clamp(245px,54vw,355px);padding:clamp(32px,6vw,52px) 22px 10px 0}
-.wish-bouquet{position:absolute;left:-10px;top:0;width:48%;height:100%;z-index:1;pointer-events:none}
-.wish-bouquet svg{width:100%;height:100%;display:block;overflow:visible}
-.wish-top-copy{position:relative;z-index:2;width:66%;text-align:center;padding-top:8px}
-.wish-headline{font-family:"Sacramento",cursive;font-weight:400;margin:0 0 12px;
- font-size:clamp(3.3rem,10.6vw,5.35rem);line-height:.9;color:#451044;
- text-shadow:0 1px 0 rgba(255,255,255,.9),0 7px 18px rgba(111,20,83,.12)}
-.wish-returns{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;margin:16px 0 13px;
- font-size:clamp(.9rem,3.25vw,1.2rem);line-height:1.4;color:#53134e}
-.wish-dedication{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(.8rem,3vw,.98rem);
- color:#4e174b;margin:0;font-weight:600;letter-spacing:.025em}
-.wish-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 0;color:#71105c}
-.wish-divider:before,.wish-divider:after{content:"";height:1px;width:clamp(30px,10vw,78px);background:#71105c}
-.wish-body{position:relative;z-index:2;max-width:510px;margin:0 auto;
- font-family:"Noto Serif Bengali","Playfair Display",serif;color:#40103f;
- font-size:clamp(.98rem,3.9vw,1.18rem);font-weight:600;line-height:1.78;text-align:center;
- text-shadow:0 1px 0 rgba(255,255,255,.52)}
-.wish-body p{margin:0 0 12px}
-.wish-body p:last-child{margin-bottom:0}
-.wish-friendship{position:relative;z-index:2;font-family:"Playfair Display",Georgia,serif;
- font-style:italic;color:#451044;font-size:clamp(.9rem,3.45vw,1.08rem);
- line-height:1.5;margin:20px auto 16px;max-width:490px}
-.wish-friendship strong{display:block;font-family:"Sacramento",cursive;
- font-size:clamp(2.6rem,8vw,3.55rem);font-weight:400;font-style:normal;line-height:1.02}
+ background:linear-gradient(90deg,rgba(255,255,255,.24),transparent 22%,transparent 78%,rgba(255,255,255,.24))}
+.wish-content{position:relative;z-index:2;padding:clamp(20px,5vw,34px) clamp(18px,5vw,30px) 0;text-align:center}
+.wish-hero{position:relative;min-height:clamp(285px,76vw,390px);display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);align-items:center;gap:8px}
+.wish-bouquet{position:relative;align-self:stretch;min-width:0;display:flex;align-items:center;justify-content:center}
+.wish-bouquet svg{display:block;width:100%;height:100%;max-height:365px;overflow:visible;filter:drop-shadow(0 12px 13px rgba(96,35,78,.13))}
+.wish-top-copy{position:relative;z-index:2;min-width:0;text-align:center;padding:4px 0 8px}
+.wish-headline{font-family:"Sacramento",cursive;font-weight:400;font-size:clamp(2.85rem,9.2vw,4.55rem);line-height:.98;
+ color:#4d1648;margin:0 0 12px;text-wrap:balance;text-shadow:0 2px 0 #fff,0 8px 18px rgba(88,24,76,.09)}
+.wish-returns{font-family:"Playfair Display",Georgia,serif;font-size:clamp(.9rem,3vw,1.12rem);font-style:italic;
+ line-height:1.45;color:#652653;margin:14px 0 12px;text-wrap:balance}
+.wish-dedication{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(.78rem,2.8vw,.94rem);
+ font-weight:600;letter-spacing:.02em;color:#5b2854;margin:0}
+.wish-divider{display:flex;align-items:center;justify-content:center;gap:12px;color:#8c2868;margin:15px 0 0}
+.wish-divider:before,.wish-divider:after{content:"";width:clamp(28px,8vw,65px);height:1px;background:#b8799e}
+.wish-body{position:relative;z-index:2;max-width:500px;margin:clamp(12px,3vw,22px) auto 0;
+ color:#41183e;font-family:"Noto Serif Bengali",serif;font-size:clamp(.96rem,3.75vw,1.13rem);
+ font-weight:500;line-height:1.88;text-align:center;text-wrap:pretty}
+.wish-body p{margin:0 0 13px}.wish-body p:last-child{margin-bottom:0}
+.wish-friendship{position:relative;z-index:2;max-width:500px;margin:clamp(19px,4vw,28px) auto 17px;
+ color:#4e1947;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(.88rem,3.2vw,1.05rem);line-height:1.58}
+.wish-friendship strong{display:block;font-family:"Sacramento",cursive;font-style:normal;font-weight:400;
+ font-size:clamp(2.8rem,8vw,3.65rem);line-height:1.12;color:#7d2864;margin-bottom:2px}
 .wish-wisher{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:12px;
- width:max-content;max-width:100%;padding:7px 24px;margin:0 auto 12px;
- border-radius:999px;background:linear-gradient(100deg,#681347 0%,#7e1c60 48%,#5d1048 100%);
- border:1px solid rgba(255,221,180,.82);font-family:"Sacramento",cursive;
- font-size:clamp(2rem,6.8vw,2.8rem);color:#ffe6b7;letter-spacing:.02em;
- text-shadow:0 1px 3px rgba(0,0,0,.25);box-shadow:0 7px 20px rgba(88,18,69,.2)}
-.wish-wisher:before,.wish-wisher:after{content:"♥";font-family:Arial,sans-serif;font-size:15px;color:#ffd4d7}
-.wish-bottom-art{position:relative;z-index:1;width:100%;height:clamp(205px,49vw,310px);margin:0 auto -1px;overflow:hidden}
-.wish-bottom-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wish-petal{position:absolute;z-index:1;width:10px;height:15px;border-radius:80% 10% 80% 10%;
- background:linear-gradient(145deg,#ffb5d6,#c82c8b);opacity:.78;filter:drop-shadow(0 2px 3px rgba(151,35,100,.18));
- animation:wishPetalDrift 7s ease-in-out infinite}
-.wish-petal.p1{left:8%;top:53%;animation-delay:-2s}
-.wish-petal.p2{right:8%;top:35%;transform:rotate(38deg);animation-delay:-4s}
-.wish-petal.p3{right:17%;top:70%;animation-delay:-1s}
-.wish-petal.p4{left:23%;top:78%;animation-delay:-5s}
-@keyframes wishPetalDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:8px -13px;rotate:35deg}}
-.wish-rose-bloom{transform-box:fill-box;transform-origin:center;animation:wishBloom 5s ease-in-out infinite}
-@keyframes wishBloom{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-.wish-candle-flame{transform-box:fill-box;transform-origin:50% 100%;animation:wishFlame .55s ease-in-out infinite alternate}
+ max-width:100%;margin:0 auto 14px;padding:7px clamp(18px,5vw,28px);
+ border:1px solid rgba(255,225,183,.9);border-radius:999px;
+ background:linear-gradient(110deg,#50113f 0%,#74215d 52%,#4d103d 100%);
+ color:#ffedc9;font-family:"Sacramento",cursive;font-size:clamp(2rem,6.7vw,2.7rem);line-height:1.15;
+ box-shadow:0 9px 22px rgba(78,20,62,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.wish-wisher:before,.wish-wisher:after{content:"♥";font-family:Georgia,serif;font-size:.72em;color:#f6c8c9}
+.wish-bottom-art{position:relative;z-index:1;width:100%;height:clamp(255px,70vw,365px);margin:0 auto;overflow:hidden}
+.wish-bottom-art svg{display:block;width:100%;height:100%}
+.wish-bottom-art .wish-candle-flame{transform-box:fill-box;transform-origin:50% 100%;animation:wishFlame .58s ease-in-out infinite alternate}
 @keyframes wishFlame{from{transform:scale(.94) rotate(-3deg)}to{transform:scale(1.08) rotate(3deg)}}
-.wish-lantern-glow{animation:wishGlow 2.8s ease-in-out infinite}
-@keyframes wishGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.wish-bottom-art .wish-light{animation:wishLight 3s ease-in-out infinite}
+@keyframes wishLight{0%,100%{opacity:.55}50%{opacity:1}}
+.wish-bottom-art .wish-rose-bloom{transform-box:fill-box;transform-origin:center;animation:wishBloom 5s ease-in-out infinite}
+@keyframes wishBloom{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 @media(max-width:420px){
- .wish-content{padding:0 16px}
- .wish-hero{min-height:clamp(230px,62vw,290px);padding:25px 8px 8px 0}
- .wish-bouquet{left:-17px;width:49%}
- .wish-top-copy{width:67%;padding-top:6px}
- .wish-headline{font-size:clamp(2.8rem,10.8vw,3.8rem);line-height:.88}
- .wish-returns{font-size:clamp(.78rem,3.1vw,.95rem);margin:13px 0 10px}
- .wish-dedication{font-size:.78rem}
- .wish-body{font-size:clamp(.91rem,3.85vw,1.03rem);line-height:1.72}
- .wish-friendship{font-size:clamp(.84rem,3.35vw,.98rem)}
- .wish-wisher{padding:6px 17px}
- .wish-bottom-art{height:clamp(190px,54vw,235px)}
+ .wish-content{padding:16px 14px 0}
+ .wish-hero{min-height:clamp(245px,70vw,300px);grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:3px}
+ .wish-bouquet svg{max-height:285px}
+ .wish-headline{font-size:clamp(2.45rem,9.4vw,3.15rem);line-height:1.02}
+ .wish-returns{font-size:clamp(.78rem,3.1vw,.9rem);margin:11px 0 9px}
+ .wish-dedication{font-size:.74rem}
+ .wish-body{font-size:clamp(.9rem,3.65vw,1rem);line-height:1.82}
+ .wish-friendship{font-size:clamp(.82rem,3.2vw,.94rem)}
+ .wish-wisher{font-size:clamp(1.9rem,6.6vw,2.25rem);padding:6px 16px}
+ .wish-bottom-art{height:clamp(225px,68vw,280px)}
 }
-@media(min-width:600px){
- .wish-hero{min-height:340px}
- .wish-bouquet{width:46%}
- .wish-top-copy{width:68%}
-}
-@media(prefers-reduced-motion:reduce){
- .wish-petal,.wish-rose-bloom,.wish-candle-flame,.wish-lantern-glow{animation:none!important}
-}
+@media(min-width:600px){.wish-hero{min-height:380px}.wish-bouquet svg{max-height:370px}}
+@media(prefers-reduced-motion:reduce){.wish-bottom-art *{animation:none!important}}
 #video-section{min-height:88svh;display:flex;flex-direction:column;justify-content:center}
 #album-section{min-height:92svh}
 #scene-section{min-height:90svh;display:flex;flex-direction:column;justify-content:center}
@@ -258,104 +235,45 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 }
 .polaroid figcaption{font-family:"Sacramento",cursive;color:#82415a;font-size:23px;padding-top:6px}
 .album-footer{font-family:"Sacramento",cursive;font-size:26px;color:#a14b6a;margin:22px 0 0}
-/* Interactive couple birthday scene — premium editorial illustration; effects stay inside the scene */
-.scene-card{width:100%;padding:22px 14px;background:linear-gradient(145deg,#fff,#fff0f5);border:1px solid #f0d4df;border-radius:20px;box-shadow:var(--shadow)}
-.scene-wrap{position:relative;max-width:660px;margin:0 auto}
-.scene-stage{position:relative;overflow:hidden;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#fffdfb 0%,#fff8fa 58%,#fdeff4 100%);-webkit-tap-highlight-color:transparent}
-.scene-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 64px rgba(184,78,112,.09)}
-.scene-svg{display:block;width:100%;height:auto;position:relative;z-index:1}
-.scene-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+/* Premium cake-cutting scene — complete composition, no crop */
+#scene-section{min-height:0;display:block;margin-top:42px}
+.scene-card{width:100%;padding:clamp(18px,4vw,28px);background:linear-gradient(150deg,#fffafd,#fbedf4 55%,#f8e8f1);
+ border:1px solid rgba(181,121,154,.28);border-radius:28px;box-shadow:0 18px 48px rgba(89,40,73,.11)}
+.scene-wrap{max-width:560px;margin:0 auto}
+.scene-title{font-family:"Sacramento",cursive;font-weight:400;font-size:clamp(2.5rem,8vw,3.65rem);
+ line-height:1.12;color:#8b245f;margin:0 auto 12px;text-align:center;text-wrap:balance}
+.scene-title span{font-family:Georgia,serif;font-size:.78em}
+.scene-stage{position:relative;width:100%;overflow:hidden;aspect-ratio:1/1.06;border-radius:22px;
+ cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(ellipse at 50% 47%,#fff 0%,#fff8fb 55%,#f9e8f1 100%);
+ box-shadow:inset 0 0 0 1px rgba(183,122,156,.22),0 12px 28px rgba(112,52,87,.08)}
+.scene-svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.scene-stage:focus-visible{outline:3px solid #b85d91;outline-offset:4px}
+.scene-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
 .scene-confetti span{position:absolute;top:-24px;width:7px;height:16px;border-radius:3px;opacity:0;animation:scene-fall linear forwards;will-change:transform,opacity}
 .scene-confetti span.dot{border-radius:50%}
-@keyframes scene-fall{
- 0%{transform:translate3d(0,-24px,0) rotate(0deg);opacity:0}
- 10%{opacity:1}
- 50%{transform:translate3d(calc(var(--drift,12px) * -.5),calc(var(--fall,420px) * .55),0) rotate(calc(var(--spin,300deg) * .5));opacity:1}
- 100%{transform:translate3d(var(--drift,12px),var(--fall,420px),0) rotate(var(--spin,300deg));opacity:.2}
-}
-.scene-controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;min-height:40px;margin-top:14px}
-.scene-hint{font-size:12px;letter-spacing:.05em;color:#a16c80;margin:0}
-.scene-message{font-family:"Sacramento",cursive;font-size:33px;color:#a13c63;min-height:38px;margin-top:8px}
-.scene-replay{padding:9px 24px;border:1.5px solid #dd90ab;border-radius:999px;background:rgba(255,255,255,.7);color:#a14867;font-size:12.5px;font-weight:600;letter-spacing:.08em;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .45s ease,transform .45s ease,background .25s ease;box-shadow:0 6px 18px rgba(184,78,112,.14)}
+@keyframes scene-fall{0%{transform:translate3d(0,-24px,0) rotate(0);opacity:0}10%{opacity:1}
+ 50%{transform:translate3d(calc(var(--drift,12px)*-.5),calc(var(--fall,420px)*.55),0) rotate(calc(var(--spin,300deg)*.5));opacity:1}
+ 100%{transform:translate3d(var(--drift,12px),var(--fall,420px),0) rotate(var(--spin,300deg));opacity:.15}}
+.scene-controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;min-height:40px;margin-top:16px}
+.scene-hint{font-size:clamp(.78rem,2.8vw,.9rem);letter-spacing:.015em;color:#8c5874;margin:0}
+.scene-message{font-family:"Sacramento",cursive;font-size:clamp(1.8rem,6vw,2.3rem);color:#982c69;min-height:34px;margin-top:8px}
+.scene-replay{padding:9px 24px;border:1px solid #d69ab8;border-radius:999px;background:#fff9fc;color:#87315f;
+ font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;opacity:0;transform:translateY(8px);
+ pointer-events:none;transition:opacity .4s ease,transform .4s ease,background .2s ease;box-shadow:0 5px 15px rgba(126,53,95,.1)}
 .scene-replay.show{opacity:1;transform:translateY(0);pointer-events:auto}
-.scene-replay:hover{background:#fff}
-.scene-replay:active{transform:scale(.96)}
-/* Idle life: soft breathing bob, slow blink, warm flame glow, gentle sway */
-.bob{transform-box:fill-box;transform-origin:center;animation:bob 4.2s ease-in-out infinite}
-.bob-b{animation-duration:4.7s;animation-delay:.7s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
-.cake-group{transform-box:fill-box;transform-origin:50% 100%;animation:cakeSway 6.5s ease-in-out infinite}
-@keyframes cakeSway{0%,100%{transform:rotate(0)}50%{transform:rotate(.5deg)}}
-.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
-.eyes-b{animation-delay:2.1s}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}97.5%{transform:scaleY(1)}}
-.sparkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.4s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.8;transform:scale(1.05)}}
-.flame-core{transform-box:fill-box;transform-origin:50% 100%;animation:sceneFlicker .5s ease-in-out infinite alternate}
-@keyframes sceneFlicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(.93) rotate(2.5deg)}}
-.flame-halo{transform-box:fill-box;transform-origin:center;animation:haloPulse 1.6s ease-in-out infinite alternate}
-@keyframes haloPulse{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
-/* Click sequence: knife press → slice glide → blow out → celebrate (delays on .cutting so replay resets clean) */
-.knife{transform-box:fill-box;transform-origin:center}
-.scene-stage.cutting .knife{animation:knifePress 1s cubic-bezier(.5,.05,.35,1) .1s forwards}
-@keyframes knifePress{
- 0%{transform:translateY(0)}
- 20%{transform:translateY(-7px)}
- 100%{transform:translateY(45px)}
-}
-.flame-wrap{transition:opacity .35s ease,transform .35s ease;transform-box:fill-box;transform-origin:50% 100%}
-.scene-stage.cutting .flame-wrap{opacity:0;transform:scale(.2)}
-.scene-stage.cutting .fw-a{transition-delay:.92s}
-.scene-stage.cutting .fw-b{transition-delay:1.02s}
-.scene-stage.cutting .fw-c{transition-delay:1.12s}
-.smoke circle{opacity:0;transform-box:fill-box;transform-origin:center}
-.scene-stage.cutting .smoke circle{animation:puff 1.5s ease-out .95s forwards}
-.scene-stage.cutting .smoke circle:nth-child(2){animation-delay:1.06s}
-.scene-stage.cutting .smoke circle:nth-child(3){animation-delay:1.17s}
-@keyframes puff{0%{opacity:0;transform:translateY(6px) scale(.4)}25%{opacity:.5}100%{opacity:0;transform:translateY(-36px) scale(1.9)}}
+.scene-replay:active{transform:scale(.97)}
+.cake-candle-flame{transform-box:fill-box;transform-origin:50% 100%;animation:cakeFlame .55s ease-in-out infinite alternate}
+@keyframes cakeFlame{from{transform:scale(.92) rotate(-3deg)}to{transform:scale(1.08) rotate(3deg)}}
+.cake-light{animation:cakeGlow 2.8s ease-in-out infinite}
+@keyframes cakeGlow{0%,100%{opacity:.55}50%{opacity:.95}}
 .scene-slice{transform-box:fill-box;transform-origin:center}
-.scene-stage.cutting .scene-slice{animation:sliceAway 1s cubic-bezier(.5,0,.2,1) .55s forwards}
-@keyframes sliceAway{
- 0%{transform:translate(0,0) rotate(0)}
- 22%{transform:translate(7px,-13px) rotate(-5deg)}
- 100%{transform:translate(77px,20px) rotate(13deg)}
-}
-.pose{transition:transform .8s cubic-bezier(.25,.8,.3,1);transform-box:fill-box}
-.pose-g{transform-origin:18% 100%}
-.pose-b{transform-origin:82% 100%}
-.scene-stage.cutting .pose-g{transform:translateX(8px) rotate(2.5deg)}
-.scene-stage.cutting .pose-b{transform:translateX(-8px) rotate(-2.5deg)}
-.arm{transition:transform .8s cubic-bezier(.25,.8,.3,1);transform-box:fill-box}
-.arm-g{transform-origin:0% 6%}
-.arm-b{transform-origin:100% 6%}
-.arm-go{transform-origin:100% 0%}
-.arm-bo{transform-origin:0% 0%}
-.scene-stage.cutting .arm-g{transform:rotate(20deg);transition-delay:.12s}
-.scene-stage.cutting .arm-b{transform:rotate(-18deg);transition-delay:.12s}
-.scene-stage.cutting .arm-go{transform:rotate(6deg)}
-.scene-stage.cutting .arm-bo{transform:rotate(-6deg)}
-/* Celebration: graceful rise + joyful sway, arms open upward (no game-style hop) */
-.scene-stage.celebrate .pose-g{animation:joyG 1.5s ease-in-out 2 forwards}
-.scene-stage.celebrate .pose-b{animation:joyB 1.5s ease-in-out 2 .15s forwards}
-@keyframes joyG{
- 0%{transform:translateX(8px) rotate(2.5deg)}
- 30%{transform:translateX(4px) translateY(-7px) rotate(-1.6deg)}
- 65%{transform:translateX(0) translateY(-4px) rotate(1.4deg)}
- 100%{transform:translateX(0) translateY(-5px) rotate(0)}
-}
-@keyframes joyB{
- 0%{transform:translateX(-8px) rotate(-2.5deg)}
- 30%{transform:translateX(-4px) translateY(-7px) rotate(1.6deg)}
- 65%{transform:translateX(0) translateY(-4px) rotate(-1.4deg)}
- 100%{transform:translateX(0) translateY(-5px) rotate(0)}
-}
-.scene-stage.celebrate .arm-g{transform:rotate(-75deg);transition-delay:.06s}
-.scene-stage.celebrate .arm-b{transform:rotate(75deg);transition-delay:.06s}
-.scene-stage.celebrate .arm-go{transform:rotate(150deg);transition-delay:.14s}
-.scene-stage.celebrate .arm-bo{transform:rotate(-150deg);transition-delay:.14s}
-.face-happy{opacity:0;transition:opacity .35s ease}
-.scene-stage.celebrate .eyes,.scene-stage.celebrate .mouth-idle{opacity:0;transition:opacity .35s ease}
-.scene-stage.celebrate .face-happy{opacity:1}
+.scene-stage.cutting .scene-slice{animation:cakeSlice 1.15s cubic-bezier(.2,.75,.25,1) .28s forwards}
+@keyframes cakeSlice{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(7px,-10px) rotate(-4deg);opacity:1}100%{transform:translate(78px,34px) rotate(12deg);opacity:.96}}
+.scene-stage.cutting .cake-candle-flame{animation:none;opacity:0;transition:opacity .35s ease .7s}
+.scene-stage.celebrate .cake-light{animation:cakeGlow .8s ease-in-out 3}
+@media(max-width:420px){.scene-card{padding:14px}.scene-stage{aspect-ratio:1/1.1;border-radius:17px}.scene-title{font-size:clamp(2.2rem,8vw,2.8rem)}}
+@media(prefers-reduced-motion:reduce){.cake-candle-flame,.cake-light{animation:none!important}.scene-stage.cutting .scene-slice{animation:none!important}}
 .music-button{position:fixed;right:16px;bottom:16px;z-index:20;width:44px;height:44px;border:1px solid #fff;
  border-radius:50%;background:rgba(174,75,108,.92);color:#fff;font-size:18px;box-shadow:0 7px 20px #76354c35;cursor:pointer}
 .music-button.hidden{display:none}
@@ -462,64 +380,52 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    </div>
   </section>
 
-  <!-- 2. Birthday wish message — exact pink floral reference composition -->
+  <!-- 2. Premium birthday wish card -->
   <section class="section" id="wish-section" aria-label="Birthday wish">
    <div class="wish-content">
     <div class="wish-hero">
      <div class="wish-bouquet" aria-hidden="true">
-      <svg viewBox="0 0 360 470" role="presentation">
+      <svg viewBox="0 0 300 390" role="img" aria-label="Pink and lavender rose bouquet">
        <defs>
-        <linearGradient id="bouquetPaper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8b9d7"/><stop offset=".5" stop-color="#e66ab6"/><stop offset="1" stop-color="#a82b8b"/></linearGradient>
-        <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d4ff"/><stop offset=".22" stop-color="#c45be7"/><stop offset=".48" stop-color="#7c1aa8"/><stop offset=".72" stop-color="#e4a0fa"/><stop offset="1" stop-color="#8d2eb6"/></linearGradient>
-        <radialGradient id="rosePetal"><stop stop-color="#ffe1ed"/><stop offset=".48" stop-color="#f47db5"/><stop offset="1" stop-color="#a71970"/></radialGradient>
-        <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ebd79"/><stop offset="1" stop-color="#315c43"/></linearGradient>
-        <filter id="softFlowerShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        <linearGradient id="bouquetWrap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d8e9"/><stop offset=".48" stop-color="#d58ab6"/><stop offset="1" stop-color="#8d477f"/></linearGradient>
+        <linearGradient id="bouquetSatin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e5ff"/><stop offset=".28" stop-color="#c68bd8"/><stop offset=".58" stop-color="#74427f"/><stop offset=".82" stop-color="#e7c4f2"/><stop offset="1" stop-color="#8b5598"/></linearGradient>
+        <radialGradient id="rosePink"><stop stop-color="#fff1f7"/><stop offset=".48" stop-color="#e987b3"/><stop offset="1" stop-color="#9e3d78"/></radialGradient>
+        <radialGradient id="roseLav"><stop stop-color="#fff1ff"/><stop offset=".5" stop-color="#bd8acb"/><stop offset="1" stop-color="#694178"/></radialGradient>
+        <linearGradient id="bouquetLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9db18a"/><stop offset="1" stop-color="#425e4c"/></linearGradient>
+        <filter id="bouquetDepth" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+        <g id="roseBloom"><g fill="url(#rosePink)">
+         <ellipse cy="-15" rx="12" ry="20"/><ellipse cy="-15" rx="12" ry="20" transform="rotate(45)"/><ellipse cy="-15" rx="12" ry="20" transform="rotate(90)"/><ellipse cy="-15" rx="12" ry="20" transform="rotate(135)"/>
+         <ellipse cy="-9" rx="8" ry="13" fill="#f6b1ce" transform="rotate(22)"/><path d="M-4 2 Q-8 -9 1 -12 Q10 -8 5 1 Q1 6 -4 2" fill="#a9437e"/>
+        </g></g>
+        <g id="lavBloom"><g fill="url(#roseLav)">
+         <ellipse cy="-14" rx="11" ry="18"/><ellipse cy="-14" rx="11" ry="18" transform="rotate(45)"/><ellipse cy="-14" rx="11" ry="18" transform="rotate(90)"/><ellipse cy="-14" rx="11" ry="18" transform="rotate(135)"/><circle r="5" fill="#f7e8fb"/>
+        </g></g>
        </defs>
-       <ellipse cx="146" cy="430" rx="125" ry="18" fill="#a63d83" opacity=".12" filter="url(#softFlowerShadow)"/>
-       <g stroke="#557a51" stroke-width="3" fill="none" stroke-linecap="round">
-        <path d="M145 402 Q118 270 66 104 M160 405 Q160 250 190 65 M176 406 Q230 248 292 118 M134 402 Q84 275 28 190 M185 400 Q238 295 340 210"/>
+       <ellipse cx="144" cy="350" rx="115" ry="20" fill="#63345d" opacity=".13" filter="url(#bouquetDepth)"/>
+       <g stroke="#647c5c" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path d="M140 340 Q105 210 42 70 M151 342 Q145 210 147 38 M164 342 Q203 215 250 86 M130 338 Q77 245 17 164 M175 340 Q231 244 282 166 M150 340 Q150 222 93 106"/>
        </g>
-       <g fill="url(#leaf)">
-        <path d="M92 282 Q45 236 35 268 Q52 302 92 282Z"/><path d="M119 325 Q160 278 174 311 Q157 342 119 325Z"/>
-        <path d="M205 282 Q245 231 263 264 Q250 300 205 282Z"/><path d="M77 192 Q28 154 19 185 Q35 216 77 192Z"/>
-        <path d="M235 194 Q276 151 293 180 Q281 215 235 194Z"/><path d="M139 230 Q96 186 85 217 Q101 249 139 230Z"/>
+       <g fill="url(#bouquetLeaf)">
+        <path d="M79 258 Q27 219 22 253 Q46 286 79 258Z"/><path d="M111 286 Q153 245 168 278 Q145 309 111 286Z"/>
+        <path d="M196 269 Q240 222 257 252 Q240 285 196 269Z"/><path d="M68 183 Q24 145 13 174 Q32 206 68 183Z"/>
+        <path d="M217 191 Q263 151 278 181 Q260 214 217 191Z"/><path d="M119 210 Q76 174 68 204 Q89 231 119 210Z"/>
        </g>
-       <g class="wish-rose-bloom" transform="translate(72 112)">
-        <g fill="url(#rosePetal)" stroke="#d84b91" stroke-width="1">
-         <ellipse cy="-24" rx="22" ry="31"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(45)"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(90)"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(135)"/>
-         <ellipse cy="-13" rx="14" ry="22" fill="#f9a6ca" transform="rotate(22)"/><ellipse cy="-10" rx="10" ry="17" fill="#c52a7b" transform="rotate(72)"/>
-        </g><path d="M-5 -3 Q-12 -20 2 -25 Q16 -23 11 -8 Q6 0 0 2" fill="none" stroke="#fff0f5" stroke-width="3" opacity=".8"/>
+       <g class="wish-rose-bloom"><use href="#roseBloom" transform="translate(64 100) scale(1.16)"/><use href="#roseBloom" transform="translate(145 62) scale(1.25)"/><use href="#roseBloom" transform="translate(238 116) scale(1.08)"/><use href="#lavBloom" transform="translate(25 164) scale(.75)"/><use href="#lavBloom" transform="translate(187 156) scale(.78)"/><use href="#lavBloom" transform="translate(278 191) scale(.68)"/></g>
+       <g fill="#fff8fc" stroke="#e8a8c8" stroke-width="1">
+        <g transform="translate(102 38) scale(.36)"><use href="#lavBloom"/></g><g transform="translate(205 48) scale(.32)"><use href="#lavBloom"/></g><g transform="translate(38 216) scale(.32)"><use href="#lavBloom"/></g>
        </g>
-       <g class="wish-rose-bloom" transform="translate(188 72) scale(.82)">
-        <g fill="url(#rosePetal)" stroke="#d84b91" stroke-width="1"><ellipse cy="-24" rx="22" ry="31"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(45)"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(90)"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(135)"/><ellipse cy="-13" rx="14" ry="22" fill="#f9a6ca"/></g><path d="M-5 -3 Q-12 -20 2 -25 Q16 -23 11 -8" fill="none" stroke="#fff0f5" stroke-width="3"/>
-       </g>
-       <g class="wish-rose-bloom" transform="translate(286 126) scale(.72)">
-        <g fill="url(#rosePetal)" stroke="#d84b91" stroke-width="1"><ellipse cy="-24" rx="22" ry="31"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(45)"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(90)"/><ellipse cy="-24" rx="22" ry="31" transform="rotate(135)"/><ellipse cy="-13" rx="14" ry="22" fill="#f9a6ca"/></g>
-       </g>
-       <g fill="#fff4fa" stroke="#df87b7" stroke-width="1">
-        <g transform="translate(30 155) scale(.5)"><circle r="8"/><ellipse cy="-15" rx="6" ry="13"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(45)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(90)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(135)"/></g>
-        <g transform="translate(124 45) scale(.48)"><circle r="8"/><ellipse cy="-15" rx="6" ry="13"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(45)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(90)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(135)"/></g>
-        <g transform="translate(235 42) scale(.42)"><circle r="8"/><ellipse cy="-15" rx="6" ry="13"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(45)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(90)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(135)"/></g>
-        <g transform="translate(322 170) scale(.48)"><circle r="8"/><ellipse cy="-15" rx="6" ry="13"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(45)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(90)"/><ellipse cy="-15" rx="6" ry="13" transform="rotate(135)"/></g>
-       </g>
-       <g fill="#f9d5e7" opacity=".95"><circle cx="18" cy="80" r="4"/><circle cx="104" cy="22" r="3"/><circle cx="260" cy="24" r="4"/><circle cx="330" cy="94" r="3"/><circle cx="40" cy="226" r="3"/></g>
-       <!-- folded bouquet wrap -->
-       <path d="M18 185 Q83 218 163 195 Q240 183 334 206 L279 422 Q174 460 69 404Z" fill="url(#bouquetPaper)" opacity=".82" stroke="#d65aa6" stroke-width="2"/>
-       <path d="M19 185 Q83 218 163 195 Q240 183 334 206" fill="none" stroke="#ffe4f3" stroke-width="6" opacity=".8"/>
-       <!-- satin ribbon loops and tails -->
-       <path d="M115 258 C32 196 22 270 105 292 C42 353 102 373 151 300 C208 371 260 323 176 285 C253 234 196 203 151 263Z" fill="url(#satin)" stroke="#f4c5ff" stroke-width="3"/>
-       <path d="M139 290 Q74 382 86 465 Q136 421 157 312Z" fill="url(#satin)" stroke="#e8b4fb" stroke-width="2"/>
-       <path d="M166 292 Q222 364 250 430 Q192 402 151 310Z" fill="url(#satin)" stroke="#e8b4fb" stroke-width="2"/>
-       <path d="M140 278 Q156 265 175 281 L171 307 Q151 319 133 302Z" fill="url(#satin)" stroke="#f3d4ff" stroke-width="2"/>
-       <path d="M146 282 Q154 275 163 282" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
-       <!-- hanging gift tag -->
-       <path d="M158 309 L238 321 L226 421 Q222 435 207 428 L146 398Z" fill="#fff0e8" stroke="#d8a8c0" stroke-width="2"/>
-       <path d="M160 310 L238 321" stroke="#fff" stroke-width="3"/>
-       <circle cx="171" cy="319" r="4" fill="#8e1e78"/>
-       <path d="M171 319 Q164 300 151 297" fill="none" stroke="#d8a8c0" stroke-width="2"/>
-       <text x="190" y="366" font-family="Georgia,serif" font-size="16" font-style="italic" text-anchor="middle" fill="#581451">Stay Happy</text>
-       <text x="190" y="387" font-family="Georgia,serif" font-size="16" font-style="italic" text-anchor="middle" fill="#581451">Always</text>
-       <text x="190" y="411" font-size="23" text-anchor="middle" fill="#7c1b67">♡</text>
+       <g fill="#e8b5cc"><circle cx="25" cy="84" r="3"/><circle cx="91" cy="25" r="2.5"/><circle cx="268" cy="61" r="3"/><circle cx="289" cy="135" r="2.5"/></g>
+       <path d="M16 192 Q105 221 284 187 L238 365 Q149 390 63 354Z" fill="url(#bouquetWrap)" opacity=".72" stroke="#b67a9e" stroke-width="1.5"/>
+       <path d="M16 192 Q105 221 284 187" fill="none" stroke="#fff2fa" stroke-width="5" opacity=".8"/>
+       <path d="M128 231 C48 172 31 241 111 258 C55 318 119 339 151 268 C197 340 268 292 174 249 C244 198 185 180 151 226Z" fill="url(#bouquetSatin)" stroke="#f5e1fb" stroke-width="2.5"/>
+       <path d="M138 259 Q82 332 88 383 Q136 351 157 272Z" fill="url(#bouquetSatin)" stroke="#e8c8f0" stroke-width="1.5"/>
+       <path d="M165 260 Q220 326 241 368 Q194 350 151 272Z" fill="url(#bouquetSatin)" stroke="#e8c8f0" stroke-width="1.5"/>
+       <path d="M136 228 Q151 216 169 229 L170 254 Q151 270 132 251Z" fill="url(#bouquetSatin)" stroke="#f8e8ff" stroke-width="2"/>
+       <path d="M144 230 Q154 224 163 231" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/>
+       <path d="M165 262 L225 270 L215 341 Q212 350 201 345 L153 325Z" fill="#fff8f2" stroke="#d9b4c8" stroke-width="1.5"/>
+       <circle cx="174" cy="266" r="3" fill="#774a7d"/><path d="M174 266 Q169 252 157 250" fill="none" stroke="#c8a1bb" stroke-width="1.5"/>
+       <text x="188" y="298" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle" fill="#5b3159">Stay Happy</text>
+       <text x="185" y="315" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle" fill="#5b3159">Always ♡</text>
       </svg>
      </div>
      <div class="wish-top-copy">
@@ -535,63 +441,66 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
     <p class="wish-wisher">Your Favorite Sahu</p>
    </div>
    <div class="wish-bottom-art" aria-hidden="true">
-    <span class="wish-petal p1"></span><span class="wish-petal p2"></span><span class="wish-petal p3"></span><span class="wish-petal p4"></span>
-    <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMax meet">
+    <svg viewBox="0 0 560 330" preserveAspectRatio="xMidYMid meet">
      <defs>
-      <linearGradient id="cakeSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf5"/><stop offset=".55" stop-color="#ffe4e9"/><stop offset="1" stop-color="#eeb7cb"/></linearGradient>
-      <linearGradient id="cakeTop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f8d4e1"/></linearGradient>
-      <linearGradient id="giftBoxPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc1dc"/><stop offset=".55" stop-color="#ec78b5"/><stop offset="1" stop-color="#bd3d8c"/></linearGradient>
-      <radialGradient id="lanternLight"><stop stop-color="#fffde0"/><stop offset=".45" stop-color="#ffeaa1" stop-opacity=".85"/><stop offset="1" stop-color="#ffca6b" stop-opacity="0"/></radialGradient>
-      <radialGradient id="bottomRose"><stop stop-color="#fff0f7"/><stop offset=".5" stop-color="#ed77ad"/><stop offset="1" stop-color="#a91c70"/></radialGradient>
-      <filter id="cakeShadow"><feGaussianBlur stdDeviation="7"/></filter>
+      <linearGradient id="cakeFrost" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".55" stop-color="#fff0f1"/><stop offset="1" stop-color="#eec5d2"/></linearGradient>
+      <linearGradient id="cakeTopCream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" /><stop offset="1" stop-color="#f6dbe4"/></linearGradient>
+      <linearGradient id="cakeGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7e3b5"/><stop offset=".5" stop-color="#c99a5d"/><stop offset="1" stop-color="#f7e1ad"/></linearGradient>
+      <linearGradient id="cakeGift" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd8e9"/><stop offset=".55" stop-color="#e98dbb"/><stop offset="1" stop-color="#b74f8c"/></linearGradient>
+      <radialGradient id="cakeWarmGlow"><stop stop-color="#fff4c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe4b2" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cakeRose"><stop stop-color="#fff1f7"/><stop offset=".48" stop-color="#e879a9"/><stop offset="1" stop-color="#96366e"/></radialGradient>
+      <filter id="cakeSoftShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+      <g id="cakeRoseBloom"><g fill="url(#cakeRose)"><ellipse cy="-11" rx="9" ry="14"/><ellipse cy="-11" rx="9" ry="14" transform="rotate(45)"/><ellipse cy="-11" rx="9" ry="14" transform="rotate(90)"/><ellipse cy="-11" rx="9" ry="14" transform="rotate(135)"/><circle r="4" fill="#b9417d"/></g></g>
      </defs>
-     <ellipse cx="282" cy="281" rx="248" ry="13" fill="#a43d7b" opacity=".14" filter="url(#cakeShadow)"/>
-     <!-- glowing lantern on left -->
-     <g transform="translate(38 116)">
-      <ellipse class="wish-lantern-glow" cx="55" cy="105" rx="57" ry="75" fill="url(#lanternLight)"/>
-      <path d="M30 40 Q55 8 80 40 L85 60 L78 128 Q55 144 32 128 L25 60Z" fill="#e7a4bd" stroke="#ad6486" stroke-width="3"/>
-      <path d="M32 59 Q55 46 78 59 L75 120 Q55 134 35 120Z" fill="#fff0b8" opacity=".8"/>
-      <path d="M29 43 Q55 31 81 43 M25 59 Q55 70 85 59 M33 126 Q55 139 78 126" fill="none" stroke="#d6a1b5" stroke-width="5"/>
-      <path d="M39 39 Q55 19 71 39" fill="none" stroke="#a66a82" stroke-width="4"/>
-      <path d="M40 34 Q55 12 70 34" fill="none" stroke="#b77b91" stroke-width="3"/>
-      <g fill="#fff8d7" class="wish-lantern-glow"><circle cx="43" cy="79" r="3"/><circle cx="65" cy="91" r="3"/><circle cx="51" cy="111" r="2.5"/><circle cx="68" cy="64" r="2"/></g>
+     <ellipse cx="280" cy="303" rx="245" ry="15" fill="#773f6b" opacity=".13" filter="url(#cakeSoftShadow)"/>
+     <!-- warm light pools -->
+     <ellipse class="wish-light" cx="75" cy="210" rx="78" ry="105" fill="url(#cakeWarmGlow)"/>
+     <ellipse class="wish-light" cx="492" cy="218" rx="78" ry="105" fill="url(#cakeWarmGlow)"/>
+     <!-- left glass lantern -->
+     <g transform="translate(30 158)">
+      <path d="M20 35 Q55 6 90 35 L84 45 L78 124 Q55 141 32 124 L26 45Z" fill="#f4d8d8" stroke="#b88798" stroke-width="2"/>
+      <path d="M30 47 Q55 34 80 47 L74 118 Q55 130 36 118Z" fill="#fff0bb" opacity=".78"/>
+      <path d="M17 39 Q55 22 93 39 M24 48 Q55 62 86 48 M31 125 Q55 140 79 125" fill="none" stroke="#c494a5" stroke-width="4"/>
+      <path d="M34 30 Q55 4 76 30 M39 23 Q55 0 71 23" fill="none" stroke="#b17c91" stroke-width="3"/>
+      <g class="wish-light" fill="#fff7d5"><circle cx="42" cy="73" r="3"/><circle cx="65" cy="90" r="3"/><circle cx="51" cy="108" r="2.5"/><circle cx="69" cy="61" r="2"/></g>
      </g>
-     <!-- cake stand -->
-     <path d="M224 237 Q280 250 336 237 L325 262 Q280 272 235 262Z" fill="#d58a9f" stroke="#a95679" stroke-width="2"/>
-     <path d="M270 259 L290 259 L300 279 Q280 286 260 279Z" fill="#d69aab"/>
-     <ellipse cx="280" cy="280" rx="63" ry="8" fill="#dca6b5" stroke="#a95d7b" stroke-width="2"/>
-     <!-- cake body -->
-     <g class="wish-cake-body">
-      <path d="M166 150 Q280 130 394 150 L384 231 Q280 253 176 231Z" fill="url(#cakeSide)" stroke="#d998b2" stroke-width="2"/>
-      <ellipse cx="280" cy="151" rx="114" ry="31" fill="url(#cakeTop)" stroke="#e7afc4" stroke-width="2"/>
-      <path d="M166 157 Q180 183 192 159 Q205 184 218 160 Q232 184 245 159 Q260 184 275 159 Q290 183 304 159 Q319 183 334 159 Q350 182 363 158 Q380 181 394 155" fill="none" stroke="#fff9f5" stroke-width="8" stroke-linecap="round"/>
-      <path d="M176 185 Q181 205 188 185 M216 188 Q221 209 228 188 M345 187 Q350 207 357 186 M373 183 Q378 202 384 182" fill="none" stroke="#e9a8c1" stroke-width="4" stroke-linecap="round"/>
-      <g class="wish-rose-bloom" transform="translate(238 126) scale(.55)"><g fill="url(#bottomRose)"><ellipse cy="-20" rx="17" ry="25"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(45)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(90)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(135)"/><circle r="8" fill="#c22b7e"/></g></g>
-      <g class="wish-rose-bloom" transform="translate(280 115) scale(.7)"><g fill="url(#bottomRose)"><ellipse cy="-20" rx="17" ry="25"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(45)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(90)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(135)"/><circle r="8" fill="#c22b7e"/></g></g>
-      <g class="wish-rose-bloom" transform="translate(322 127) scale(.55)"><g fill="url(#bottomRose)"><ellipse cy="-20" rx="17" ry="25"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(45)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(90)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(135)"/><circle r="8" fill="#c22b7e"/></g></g>
-      <g><rect x="273" y="63" width="8" height="44" rx="3" fill="#f4a3c8"/><path d="M277 65 Q262 48 277 29 Q292 48 277 65Z" fill="#ffc84f" class="wish-candle-flame"/><path d="M277 64 Q272 51 277 43" fill="none" stroke="#fff4c5" stroke-width="2"/></g>
+     <!-- elegant cake stand, fully within viewBox -->
+     <ellipse cx="280" cy="283" rx="118" ry="12" fill="url(#cakeGold)"/>
+     <ellipse cx="280" cy="279" rx="108" ry="7" fill="#fff9ef"/>
+     <path d="M265 283 L295 283 L308 306 Q280 316 252 306Z" fill="url(#cakeGold)"/>
+     <ellipse cx="280" cy="308" rx="62" ry="9" fill="url(#cakeGold)"/>
+     <ellipse cx="280" cy="304" rx="54" ry="5" fill="#fff8eb"/>
+     <!-- cake silhouette -->
+     <g class="cake-main">
+      <path d="M166 165 Q280 142 394 165 L384 251 Q280 272 176 251Z" fill="url(#cakeFrost)" stroke="#d9a8bb" stroke-width="2"/>
+      <ellipse cx="280" cy="165" rx="114" ry="28" fill="url(#cakeTopCream)" stroke="#e8bdcd" stroke-width="2"/>
+      <path d="M166 167 Q180 189 194 168 Q209 191 224 169 Q239 190 252 169 Q267 190 280 169 Q296 190 309 169 Q326 190 340 168 Q357 189 371 167 Q383 182 394 164" fill="none" stroke="#fffdf8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M180 195 Q184 215 191 195 M218 197 Q223 219 230 198 M340 198 Q345 219 352 197 M374 192 Q379 210 385 190" fill="none" stroke="#e4a9bf" stroke-width="4" stroke-linecap="round"/>
+      <!-- cake top rose cluster -->
+      <g class="wish-rose-bloom"><use href="#cakeRoseBloom" transform="translate(237 140) scale(.82)"/><use href="#cakeRoseBloom" transform="translate(280 130) scale(1.02)"/><use href="#cakeRoseBloom" transform="translate(323 141) scale(.82)"/></g>
+      <g fill="#81956d"><path d="M220 150 Q204 128 195 145 Q208 162 220 150Z"/><path d="M341 151 Q359 130 367 147 Q354 164 341 151Z"/></g>
+      <!-- four candles -->
+      <g fill="#f0a8c8" stroke="#d889ae" stroke-width="1.2"><rect x="239" y="91" width="9" height="43" rx="4"/><rect x="265" y="79" width="9" height="54" rx="4"/><rect x="291" y="79" width="9" height="54" rx="4"/><rect x="317" y="91" width="9" height="43" rx="4"/></g>
+      <g stroke="#fff" stroke-width="3"><path d="M240 100 l7 8 M240 116 l7 8 M266 90 l7 8 M266 108 l7 8 M292 90 l7 8 M292 108 l7 8 M318 100 l7 8 M318 116 l7 8"/></g>
+      <g fill="#ffc75c" class="cake-candle-flame"><path d="M243 93 Q227 75 243 57 Q259 75 243 93Z"/><path d="M269 81 Q253 62 269 43 Q285 62 269 81Z"/><path d="M295 81 Q279 62 295 43 Q311 62 295 81Z"/><path d="M321 93 Q305 75 321 57 Q337 75 321 93Z"/></g>
+      <g fill="#fff4c8" opacity=".75"><path d="M243 89 Q237 77 243 68 Q249 79 243 89Z"/><path d="M269 77 Q263 64 269 54 Q275 66 269 77Z"/><path d="M295 77 Q289 64 295 54 Q301 66 295 77Z"/><path d="M321 89 Q315 77 321 68 Q327 79 321 89Z"/></g>
      </g>
-     <!-- right gift box -->
-     <g transform="translate(414 174)">
-      <rect x="0" y="34" width="104" height="80" rx="7" fill="url(#giftBoxPink)" stroke="#b84d8a" stroke-width="2"/>
-      <rect x="-7" y="25" width="118" height="17" rx="5" fill="#f5a6cf" stroke="#d76aa8" stroke-width="2"/>
-      <rect x="47" y="27" width="13" height="87" fill="#f9d0e7"/>
-      <path d="M54 27 C3 -5 16 -19 45 6 Q53 13 54 27 M54 27 C102 -7 94 -20 63 6 Q56 13 54 27" fill="none" stroke="#f9d8ed" stroke-width="9" stroke-linecap="round"/>
-      <path d="M53 40 Q33 57 24 70 M54 40 Q76 58 87 70" fill="none" stroke="#ffd9ee" stroke-width="2" opacity=".8"/>
-      <path d="M68 77 Q84 70 97 80 L93 107 Q80 114 68 104Z" fill="#fff0f7" stroke="#d58bb1" stroke-width="1.5"/>
-      <text x="82" y="91" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#8a235f">Be Happy</text>
-      <text x="82" y="102" text-anchor="middle" font-size="12" fill="#8a235f">♡</text>
+     <!-- side gift boxes -->
+     <g transform="translate(412 212)">
+      <rect x="0" y="28" width="112" height="64" rx="6" fill="url(#cakeGift)" stroke="#c36d9b" stroke-width="1.5"/>
+      <rect x="-6" y="20" width="124" height="15" rx="4" fill="#f3b4d0"/>
+      <rect x="50" y="21" width="12" height="71" fill="#ffe8f2"/>
+      <path d="M56 22 C13 -8 22 -17 51 9 C65 -14 95 -9 62 22" fill="none" stroke="#fff0f7" stroke-width="8" stroke-linecap="round"/>
+      <path d="M77 52 Q91 45 101 55 L98 82 Q87 89 77 79Z" fill="#fff5f8" stroke="#d8a3bd"/>
+      <text x="89" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#71385e">Be Happy</text>
+      <text x="89" y="78" text-anchor="middle" font-size="11" fill="#71385e">♡</text>
      </g>
-     <!-- rose stems and flower clusters at the lower corners -->
-     <g stroke="#65845b" stroke-width="2.5" fill="none"><path d="M10 278 Q45 215 85 240 M20 285 Q54 246 112 251 M460 280 Q480 221 535 234 M450 286 Q493 255 548 265"/></g>
-     <g fill="#6d965f"><ellipse cx="53" cy="250" rx="18" ry="7" transform="rotate(-35 53 250)"/><ellipse cx="90" cy="254" rx="19" ry="7" transform="rotate(25 90 254)"/><ellipse cx="488" cy="251" rx="18" ry="7" transform="rotate(-25 488 251)"/></g>
-     <g class="wish-rose-bloom" fill="url(#bottomRose)">
-      <g transform="translate(37 250) scale(.28)"><ellipse cy="-20" rx="17" ry="25"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(45)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(90)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(135)"/></g>
-      <g transform="translate(78 236) scale(.34)"><ellipse cy="-20" rx="17" ry="25"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(45)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(90)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(135)"/></g>
-      <g transform="translate(516 245) scale(.32)"><ellipse cy="-20" rx="17" ry="25"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(45)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(90)"/><ellipse cy="-20" rx="17" ry="25" transform="rotate(135)"/></g>
-     </g>
-     <!-- scattered rose petals -->
-     <g fill="#d83d96" opacity=".8"><path d="M136 278 Q149 264 158 281 Q150 296 136 278Z"/><path d="M365 278 Q378 263 388 279 Q379 294 365 278Z"/><path d="M197 287 Q209 274 219 289 Q207 301 197 287Z"/></g>
+     <g transform="translate(22 247) scale(.72)"><rect x="0" y="28" width="95" height="54" rx="5" fill="url(#cakeGift)"/><rect x="-5" y="20" width="105" height="13" rx="4" fill="#f4b5d1"/><rect x="42" y="21" width="11" height="61" fill="#fff0f7"/><path d="M47 21 C13 -5 20 -12 44 9 C58 -10 81 -7 53 21" fill="none" stroke="#fff1f8" stroke-width="7"/></g>
+     <!-- delicate floral sprigs and petals at the base -->
+     <g stroke="#758e6b" stroke-width="2" fill="none"><path d="M4 300 Q38 244 91 266 M12 309 Q55 260 111 276 M459 303 Q495 248 552 270 M448 309 Q502 264 557 284"/></g>
+     <g fill="#8ca47c"><ellipse cx="51" cy="274" rx="17" ry="6" transform="rotate(-32 51 274)"/><ellipse cx="87" cy="277" rx="17" ry="6" transform="rotate(24 87 277)"/><ellipse cx="493" cy="276" rx="17" ry="6" transform="rotate(-25 493 276)"/></g>
+     <g class="wish-rose-bloom"><use href="#cakeRoseBloom" transform="translate(36 279) scale(.52)"/><use href="#cakeRoseBloom" transform="translate(82 264) scale(.6)"/><use href="#cakeRoseBloom" transform="translate(516 274) scale(.55)"/></g>
+     <g fill="#d96a9d" opacity=".8"><path d="M135 297 Q147 281 158 297 Q147 310 135 297Z"/><path d="M365 299 Q377 284 388 300 Q376 312 365 299Z"/><path d="M193 307 Q205 294 216 308 Q204 319 193 307Z"/><path d="M417 308 Q429 295 440 309 Q428 320 417 308Z"/></g>
     </svg>
    </div>
   </section>
@@ -620,104 +529,77 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    <p class="album-footer">Thanks for being a part of my life ♡</p>
   </section>
 
-  <!-- 5. Interactive cake-cutting scene — recreated from the supplied pink reference -->
+  <!-- 5. Premium interactive cake-cutting experience -->
   <section class="section scene-card" id="scene-section" aria-label="Cutting the cake together">
    <div class="scene-wrap">
     <h2 class="scene-title">Cutting the Cake Together <span>♡</span></h2>
     <div class="scene-stage" id="scene-stage" role="button" tabindex="0" aria-label="Tap to cut the birthday cake together">
-     <svg class="scene-svg reference-cake-art" viewBox="0 0 640 960" role="img" aria-label="Pink birthday cake with candles, balloons, flowers and gifts">
+     <svg class="scene-svg" viewBox="0 0 600 635" role="img" aria-label="A fully visible pink and cream birthday cake on a gold stand, with four candles, flowers and gifts">
       <defs>
-       <linearGradient id="refBg" x2="0" y2="1"><stop stop-color="#fffafd"/><stop offset=".65" stop-color="#fff0f6"/><stop offset="1" stop-color="#fce8f1"/></linearGradient>
-       <linearGradient id="refCake" x2="0" y2="1"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#f6d7df"/></linearGradient>
-       <linearGradient id="refPink" x2="1" y2="1"><stop stop-color="#ffb9d4"/><stop offset=".55" stop-color="#ee78b0"/><stop offset="1" stop-color="#c64d91"/></linearGradient>
-       <linearGradient id="refPurple" x2="1" y2="1"><stop stop-color="#f5b8df"/><stop offset=".5" stop-color="#b34e9a"/><stop offset="1" stop-color="#762d79"/></linearGradient>
-       <linearGradient id="refGold" x2="0" y2="1"><stop stop-color="#f8dfaa"/><stop offset="1" stop-color="#bf8950"/></linearGradient>
-       <radialGradient id="refGlow"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-       <filter id="refShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#9c4c77" flood-opacity=".13"/></filter>
-       <g id="refFlower">
-        <ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7"/><ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7" transform="rotate(45)"/><ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7" transform="rotate(90)"/><ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7" transform="rotate(135)"/><circle r="8" fill="#f8d38a"/>
-       </g>
+       <linearGradient id="sceneCake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".6" stop-color="#fff0f1"/><stop offset="1" stop-color="#eac4d3"/></linearGradient>
+       <linearGradient id="sceneCakeTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f8e3e9"/></linearGradient>
+       <linearGradient id="sceneGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8e5bb"/><stop offset=".5" stop-color="#c39456"/><stop offset="1" stop-color="#f4dca8"/></linearGradient>
+       <linearGradient id="sceneGift" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd9e9"/><stop offset=".55" stop-color="#e88ab8"/><stop offset="1" stop-color="#ad4c86"/></linearGradient>
+       <radialGradient id="sceneWarm"><stop stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#ffe5b9" stop-opacity="0"/></radialGradient>
+       <radialGradient id="sceneRose"><stop stop-color="#fff3f8"/><stop offset=".48" stop-color="#e77eac"/><stop offset="1" stop-color="#91356d"/></radialGradient>
+       <filter id="sceneShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#87496f" flood-opacity=".16"/></filter>
+       <g id="sceneRoseBloom"><g fill="url(#sceneRose)"><ellipse cy="-12" rx="9" ry="15"/><ellipse cy="-12" rx="9" ry="15" transform="rotate(45)"/><ellipse cy="-12" rx="9" ry="15" transform="rotate(90)"/><ellipse cy="-12" rx="9" ry="15" transform="rotate(135)"/><circle r="4" fill="#b83d7e"/></g></g>
       </defs>
-      <rect width="640" height="960" rx="28" fill="url(#refBg)"/>
-      <ellipse cx="320" cy="480" rx="280" ry="300" fill="url(#refGlow)" opacity=".75"/>
-      <rect x="10" y="10" width="620" height="940" rx="28" fill="none" stroke="#e9c6d6" stroke-width="2"/>
-      <text x="320" y="115" text-anchor="middle" font-family="Sacramento,cursive" font-size="54" fill="#9b145f">Cutting the Cake Together ♡</text>
-      <path d="M128 590 V410 A192 192 0 0 1 512 410 V590" fill="none" stroke="#e7bfd1" stroke-width="2" opacity=".55"/>
-      <!-- left balloons -->
-      <g class="ref-balloon ref-balloon-left">
-       <path d="M125 420 Q120 520 150 660 M170 420 Q155 530 150 660 M205 455 Q180 550 150 660" fill="none" stroke="#d99bb9" stroke-width="2"/>
-       <ellipse cx="125" cy="355" rx="38" ry="49" fill="url(#refPink)"/><path d="M125 403 l-7 12 14 0z" fill="#d85a9a"/>
-       <ellipse cx="178" cy="390" rx="37" ry="47" fill="#fff5f8" stroke="#f4c8da" stroke-width="2"/>
-       <ellipse cx="205" cy="345" rx="40" ry="50" fill="url(#refPink)"/><path d="M205 395 l-7 12 14 0z" fill="#d85a9a"/>
-       <path d="M106 337 Q117 319 137 337" fill="none" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/>
-      </g>
-      <!-- right balloons -->
-      <g class="ref-balloon ref-balloon-right">
-       <path d="M515 420 Q520 520 490 660 M470 420 Q485 530 490 660 M435 455 Q460 550 490 660" fill="none" stroke="#d99bb9" stroke-width="2"/>
-       <ellipse cx="515" cy="355" rx="38" ry="49" fill="url(#refPink)"/><path d="M515 403 l-7 12 14 0z" fill="#d85a9a"/>
-       <ellipse cx="462" cy="390" rx="37" ry="47" fill="#fff5f8" stroke="#f4c8da" stroke-width="2"/>
-       <ellipse cx="435" cy="345" rx="40" ry="50" fill="url(#refPink)"/><path d="M435 395 l-7 12 14 0z" fill="#d85a9a"/>
-       <path d="M496 337 Q507 319 527 337" fill="none" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/>
-      </g>
-      <!-- floating hearts and confetti -->
-      <g fill="#d65c9e" opacity=".7"><path d="M275 315 C255 295 235 322 275 350 C315 322 295 295 275 315Z"/><path d="M370 350 C354 334 337 355 370 378 C403 355 386 334 370 350Z"/><path d="M95 540 C84 529 72 544 95 561 C118 544 106 529 95 540Z"/><path d="M545 545 C534 534 522 549 545 566 C568 549 556 534 545 545Z"/></g>
-      <g fill="#e7b66d"><path d="M90 460 l8 -8 8 8 -8 8z"/><path d="M550 460 l8 -8 8 8 -8 8z"/><path d="M235 420 l6 -6 6 6 -6 6z"/><path d="M400 425 l6 -6 6 6 -6 6z"/><path d="M110 650 l7 -7 7 7 -7 7z"/><path d="M520 650 l7 -7 7 7 -7 7z"/></g>
-      <!-- cake table shadow and stand -->
-      <ellipse cx="320" cy="760" rx="210" ry="25" fill="#d99db8" opacity=".18"/>
-      <g filter="url(#refShadow)">
-       <path d="M300 730 L340 730 L354 824 Q320 839 286 824Z" fill="url(#refGold)"/>
-       <ellipse cx="320" cy="824" rx="78" ry="15" fill="url(#refGold)"/>
-       <ellipse cx="320" cy="818" rx="70" ry="10" fill="#fff1db"/>
-       <ellipse cx="320" cy="710" rx="145" ry="22" fill="url(#refGold)"/>
-       <ellipse cx="320" cy="704" rx="137" ry="17" fill="#fff8ef"/>
+      <rect width="600" height="635" fill="transparent"/>
+      <ellipse cx="300" cy="338" rx="260" ry="250" fill="url(#sceneWarm)" opacity=".55"/>
+      <!-- delicate balloon accents -->
+      <g fill="none" stroke="#d7a5bc" stroke-width="1.7" opacity=".7"><path d="M96 164 Q92 245 150 340 M132 176 Q126 248 150 340 M468 164 Q472 245 450 340 M432 176 Q438 248 450 340"/></g>
+      <g><ellipse cx="95" cy="130" rx="31" ry="41" fill="url(#sceneGift)" opacity=".8"/><path d="M95 171 l-6 10 12 0Z" fill="#c56d9b"/><ellipse cx="132" cy="165" rx="28" ry="35" fill="#fff8fb" stroke="#e8c5d5" stroke-width="2"/><ellipse cx="469" cy="130" rx="31" ry="41" fill="url(#sceneGift)" opacity=".8"/><path d="M469 171 l-6 10 12 0Z" fill="#c56d9b"/><ellipse cx="432" cy="165" rx="28" ry="35" fill="#fff8fb" stroke="#e8c5d5" stroke-width="2"/></g>
+      <g fill="#d98db3" opacity=".65"><path d="M205 190 C191 177 177 194 205 214 C233 194 219 177 205 190Z"/><path d="M395 190 C381 177 367 194 395 214 C423 194 409 177 395 190Z"/></g>
+      <!-- soft base shadow -->
+      <ellipse cx="300" cy="557" rx="236" ry="20" fill="#8e5079" opacity=".12"/>
+      <!-- cake stand -->
+      <g filter="url(#sceneShadow)">
+       <ellipse cx="300" cy="520" rx="152" ry="18" fill="url(#sceneGold)"/>
+       <ellipse cx="300" cy="514" rx="140" ry="11" fill="#fff9ef"/>
+       <path d="M282 520 L318 520 L332 572 Q300 584 268 572Z" fill="url(#sceneGold)"/>
+       <ellipse cx="300" cy="575" rx="86" ry="12" fill="url(#sceneGold)"/>
+       <ellipse cx="300" cy="570" rx="74" ry="6" fill="#fff8ed"/>
        <!-- cake body -->
-       <g class="ref-cake-body">
-        <path d="M190 590 Q320 565 450 590 L438 710 Q320 740 202 710Z" fill="url(#refCake)" stroke="#e6b8ca" stroke-width="2"/>
-        <ellipse cx="320" cy="590" rx="130" ry="30" fill="#fffdf9" stroke="#edc5d3" stroke-width="2"/>
-        <path d="M190 592 Q208 612 224 594 Q241 622 260 595 Q279 618 296 595 Q319 623 337 595 Q355 619 374 594 Q394 618 410 594 Q431 612 450 592" fill="none" stroke="#f5b8d0" stroke-width="10" stroke-linecap="round"/>
-        <path d="M203 704 Q320 731 437 704" fill="none" stroke="#fff" stroke-width="5" opacity=".85"/>
-        <g class="ref-cake-slice">
-         <path d="M320 590 L444 595 L432 710 Q374 726 320 716Z" fill="#fff7f5" stroke="#e5b6c8" stroke-width="2"/>
-         <path d="M321 621 L440 624" stroke="#f2c2d2" stroke-width="8"/>
-         <path d="M321 665 L436 668" stroke="#f2c2d2" stroke-width="8"/>
-         <path d="M320 590 L444 595" stroke="#fff" stroke-width="6"/>
-        </g>
-       </g>
-       <!-- flowers on cake -->
-       <g class="ref-top-flowers">
-        <g transform="translate(267 560) scale(.75)"><use href="#refFlower"/></g>
-        <g transform="translate(320 548) scale(.95)"><use href="#refFlower"/></g>
-        <g transform="translate(373 560) scale(.75)"><use href="#refFlower"/></g>
-        <path d="M267 580 Q290 545 320 565 Q350 540 373 580" fill="none" stroke="#7d9b68" stroke-width="3"/>
-       </g>
-       <!-- candles -->
-       <g class="ref-candles">
-        <g fill="#f7b4ce" stroke="#dc83ac" stroke-width="1"><rect x="273" y="490" width="12" height="65" rx="5"/><rect x="314" y="475" width="12" height="80" rx="5"/><rect x="355" y="490" width="12" height="65" rx="5"/></g>
-        <g stroke="#fff" stroke-width="4"><path d="M276 500 l7 12 M276 520 l7 12 M317 488 l7 12 M317 512 l7 12 M358 500 l7 12 M358 520 l7 12"/></g>
-        <g class="ref-flames" fill="#ffc45a"><path d="M279 486 Q258 464 279 441 Q300 464 279 486Z"/><path d="M320 471 Q299 448 320 425 Q341 448 320 471Z"/><path d="M361 486 Q340 464 361 441 Q382 464 361 486Z"/></g>
-       </g>
+       <path d="M170 340 Q300 316 430 340 L418 493 Q300 523 182 493Z" fill="url(#sceneCake)" stroke="#dbaabd" stroke-width="2"/>
+       <ellipse cx="300" cy="340" rx="130" ry="32" fill="url(#sceneCakeTop)" stroke="#e7bfce" stroke-width="2"/>
+       <path d="M170 342 Q185 366 201 343 Q218 371 235 343 Q251 370 268 343 Q285 371 301 343 Q319 370 336 343 Q353 369 370 343 Q390 368 405 343 Q419 359 430 339" fill="none" stroke="#fffdfa" stroke-width="10" stroke-linecap="round"/>
+       <path d="M185 390 Q190 417 198 390 M224 392 Q230 421 238 392 M362 392 Q369 420 376 392 M402 386 Q407 412 415 386" fill="none" stroke="#e8b3c6" stroke-width="4" stroke-linecap="round"/>
+       <path d="M185 486 Q300 512 415 486" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
       </g>
-      <!-- presents -->
-      <g class="ref-gifts" filter="url(#refShadow)">
-       <g transform="translate(80 665)"><rect x="0" y="42" width="118" height="90" rx="7" fill="url(#refPink)"/><rect x="-5" y="30" width="128" height="20" rx="5" fill="#f5b3d1"/><rect x="52" y="30" width="14" height="102" fill="#ffe0ef"/><path d="M59 31 C10 -4 26 -16 53 15 C65 -10 99 -9 65 31" fill="none" stroke="#fff0f7" stroke-width="11" stroke-linecap="round"/></g>
-       <g transform="translate(430 700)"><rect x="0" y="30" width="120" height="90" rx="7" fill="url(#refPurple)"/><rect x="-5" y="18" width="130" height="20" rx="5" fill="#e6a3d1"/><rect x="54" y="18" width="14" height="102" fill="#ffe0ef"/><path d="M61 18 C15 -12 28 -25 55 4 C68 -20 100 -14 67 18" fill="none" stroke="#fff0f7" stroke-width="11" stroke-linecap="round"/></g>
+      <!-- cuttable slice overlays the front-right portion of the cake -->
+      <g class="scene-slice" filter="url(#sceneShadow)">
+       <path d="M300 342 L429 345 L418 491 Q359 507 300 495Z" fill="#fff9f5" stroke="#d9aabd" stroke-width="2"/>
+       <path d="M301 385 L424 389 M301 432 L421 436" stroke="#efc3d0" stroke-width="8" opacity=".9"/>
+       <path d="M300 342 L429 345" stroke="#fff" stroke-width="7"/>
       </g>
-      <!-- bouquets at the foot -->
-      <g fill="none" stroke="#72916c" stroke-width="3"><path d="M60 870 Q100 810 145 825 M65 870 Q120 800 170 820 M480 870 Q520 800 570 825 M490 870 Q530 810 585 845"/></g>
-      <g><g transform="translate(95 830) scale(.9)"><use href="#refFlower"/></g><g transform="translate(135 810) scale(.75)"><use href="#refFlower"/></g><g transform="translate(165 842) scale(.7)"><use href="#refFlower"/></g><g transform="translate(500 835) scale(.85)"><use href="#refFlower"/></g><g transform="translate(545 810) scale(.8)"><use href="#refFlower"/></g><g transform="translate(570 846) scale(.65)"><use href="#refFlower"/></g></g>
-      <g fill="#e77eb0" opacity=".6"><ellipse cx="150" cy="900" rx="9" ry="4" transform="rotate(-25 150 900)"/><ellipse cx="220" cy="915" rx="9" ry="4" transform="rotate(25 220 915)"/><ellipse cx="400" cy="910" rx="9" ry="4" transform="rotate(-20 400 910)"/><ellipse cx="470" cy="895" rx="9" ry="4" transform="rotate(25 470 895)"/></g>
+      <!-- rose cluster and foliage on cake -->
+      <g fill="#81976e"><path d="M225 328 Q203 300 191 319 Q204 344 225 328Z"/><path d="M371 329 Q394 300 407 319 Q390 345 371 329Z"/><path d="M263 318 Q245 293 235 312 Q247 333 263 318Z"/></g>
+      <g><use href="#sceneRoseBloom" transform="translate(235 309) scale(.9)"/><use href="#sceneRoseBloom" transform="translate(280 294) scale(1.08)"/><use href="#sceneRoseBloom" transform="translate(325 294) scale(1.08)"/><use href="#sceneRoseBloom" transform="translate(370 309) scale(.9)"/></g>
+      <!-- four striped candles with flame glow -->
+      <g fill="#f3b0cc" stroke="#d88aac" stroke-width="1"><rect x="239" y="234" width="10" height="60" rx="4"/><rect x="278" y="217" width="10" height="78" rx="4"/><rect x="317" y="217" width="10" height="78" rx="4"/><rect x="356" y="234" width="10" height="60" rx="4"/></g>
+      <g stroke="#fff" stroke-width="3"><path d="M240 245 l8 9 M240 264 l8 9 M279 230 l8 9 M279 251 l8 9 M318 230 l8 9 M318 251 l8 9 M357 245 l8 9 M357 264 l8 9"/></g>
+      <g class="cake-light" fill="url(#sceneWarm)"><ellipse cx="244" cy="218" rx="28" ry="35"/><ellipse cx="283" cy="201" rx="30" ry="38"/><ellipse cx="322" cy="201" rx="30" ry="38"/><ellipse cx="361" cy="218" rx="28" ry="35"/></g>
+      <g class="cake-candle-flame" fill="#ffc45b"><path d="M244 234 Q225 212 244 190 Q263 212 244 234Z"/><path d="M283 217 Q264 194 283 170 Q302 194 283 217Z"/><path d="M322 217 Q303 194 322 170 Q341 194 322 217Z"/><path d="M361 234 Q342 212 361 190 Q380 212 361 234Z"/></g>
+      <g fill="#fff2c6" opacity=".85"><path d="M244 228 Q238 213 244 202 Q250 214 244 228Z"/><path d="M283 211 Q277 195 283 183 Q289 197 283 211Z"/><path d="M322 211 Q316 195 322 183 Q328 197 322 211Z"/><path d="M361 228 Q355 213 361 202 Q367 214 361 228Z"/></g>
+      <!-- two gift boxes -->
+      <g transform="translate(40 411)" filter="url(#sceneShadow)"><rect x="0" y="25" width="100" height="85" rx="7" fill="url(#sceneGift)"/><rect x="-5" y="17" width="110" height="16" rx="4" fill="#f4b4d0"/><rect x="44" y="18" width="12" height="92" fill="#fff0f7"/><path d="M50 18 C10 -12 20 -20 46 6 C61 -16 86 -11 55 18" fill="none" stroke="#fff1f8" stroke-width="8" stroke-linecap="round"/></g>
+      <g transform="translate(461 416)" filter="url(#sceneShadow)"><rect x="0" y="25" width="100" height="85" rx="7" fill="url(#sceneGift)"/><rect x="-5" y="17" width="110" height="16" rx="4" fill="#d7a0ce"/><rect x="44" y="18" width="12" height="92" fill="#fff0f7"/><path d="M50 18 C10 -12 20 -20 46 6 C61 -16 86 -11 55 18" fill="none" stroke="#fff1f8" stroke-width="8" stroke-linecap="round"/></g>
+      <!-- small side blooms and scattered petals -->
+      <g fill="none" stroke="#718c68" stroke-width="2.5"><path d="M12 584 Q40 520 82 540 M520 584 Q555 520 590 542"/></g>
+      <g><use href="#sceneRoseBloom" transform="translate(38 558) scale(.68)"/><use href="#sceneRoseBloom" transform="translate(75 542) scale(.52)"/><use href="#sceneRoseBloom" transform="translate(561 560) scale(.66)"/></g>
+      <g fill="#d66c9f" opacity=".75"><path d="M165 594 Q178 578 189 595 Q177 610 165 594Z"/><path d="M411 596 Q424 579 435 596 Q423 610 411 596Z"/><path d="M218 610 Q230 596 241 611 Q229 624 218 610Z"/><path d="M360 609 Q372 595 383 610 Q371 623 360 609Z"/></g>
      </svg>
      <div class="scene-confetti" id="scene-confetti" aria-hidden="true"></div>
     </div>
     <div class="scene-controls">
-     <p class="scene-hint">Tap to cut the cake together ♡</p>
+     <p class="scene-hint">Tap the cake to cut it together ♡</p>
      <button class="scene-replay" id="scene-replay" type="button">↻ Play again</button>
     </div>
     <div class="scene-message" id="scene-message" aria-live="polite"></div>
    </div>
   </section>
- </div>
-</main>
+ </main>
 
 <audio id="background-music" src="background-music.mp3" loop preload="auto"></audio>
 <button class="music-button hidden" id="music-button" aria-label="Play or pause background music">♫</button>
