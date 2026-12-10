@@ -151,6 +151,23 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
  .wish-wisher{font-size:clamp(1.9rem,6.6vw,2.25rem);padding:6px 16px}
  .wish-bottom-art{height:clamp(225px,68vw,280px)}
 }
+/* Compact mobile wish card — keeps every element visible with less vertical height */
+@media(max-width:480px){
+ .wish-content{padding:12px 12px 0}
+ .wish-hero{min-height:clamp(175px,48vw,205px);grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:2px}
+ .wish-bouquet svg{max-height:205px}
+ .wish-top-copy{padding:0}
+ .wish-headline{font-size:clamp(2.15rem,8.4vw,2.65rem);line-height:.96;margin-bottom:5px}
+ .wish-returns{font-size:clamp(.74rem,2.9vw,.84rem);line-height:1.25;margin:6px 0 5px}
+ .wish-dedication{font-size:clamp(.68rem,2.55vw,.76rem)}
+ .wish-divider{margin-top:6px;gap:7px}
+ .wish-body{font-size:clamp(.86rem,3.35vw,.92rem);line-height:1.48;margin:8px auto 0}
+ .wish-body p{margin-bottom:6px}
+ .wish-friendship{font-size:clamp(.76rem,2.95vw,.84rem);line-height:1.32;margin:9px auto 9px}
+ .wish-friendship strong{font-size:2.35rem;line-height:1;margin-bottom:0}
+ .wish-wisher{font-size:clamp(1.65rem,6vw,1.95rem);line-height:1.05;padding:5px 14px;margin-bottom:8px;gap:8px}
+ .wish-bottom-art{height:clamp(155px,43vw,180px)}
+}
 @media(min-width:600px){.wish-hero{min-height:380px}.wish-bouquet svg{max-height:370px}}
 @media(prefers-reduced-motion:reduce){.wish-bottom-art *{animation:none!important}}
 #video-section{min-height:88svh;display:flex;flex-direction:column;justify-content:center}
