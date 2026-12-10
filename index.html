@@ -371,6 +371,33 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 }
 /* Consistent content-box sizing across all main sections */
 .video-shell,.scene-card,.album-panel,.calendar-card{box-sizing:border-box}
+
+/* Reference-inspired pink cake scene — responsive portrait card with interactive slice */
+.scene-card{padding:18px 12px 22px;background:linear-gradient(145deg,#fffafd,#ffeff6);border:1px solid #efccda;border-radius:24px;box-shadow:0 16px 42px rgba(140,55,99,.12)}
+.scene-wrap{max-width:520px}
+.scene-title{font-family:"Sacramento",cursive;font-weight:400;font-size:clamp(2.65rem,9vw,4.2rem);line-height:1.05;color:#98145e;margin:8px 0 18px;text-align:center}
+.scene-title span{font-family:serif}
+.scene-stage{aspect-ratio:2/3;border-radius:20px;background:#fff0f6;box-shadow:0 4px 20px rgba(150,67,110,.08);touch-action:manipulation}
+.scene-svg.reference-cake-art{width:100%;height:100%;object-fit:cover;display:block}
+.ref-balloon{transform-box:fill-box;transform-origin:50% 100%;animation:refBalloonSway 4s ease-in-out infinite}
+.ref-balloon-right{animation-delay:1.1s}
+@keyframes refBalloonSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.6deg)}}
+.ref-flames{transform-box:fill-box;transform-origin:50% 100%;animation:refFlame 650ms ease-in-out infinite alternate}
+@keyframes refFlame{from{transform:scale(.94) rotate(-2deg);opacity:.9}to{transform:scale(1.05) rotate(2deg);opacity:1}}
+.ref-cake-body{transform-box:fill-box;transform-origin:50% 100%;animation:refCakeIdle 5s ease-in-out infinite}
+@keyframes refCakeIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.ref-cake-slice{transform-box:fill-box;transform-origin:80% 60%}
+.scene-stage.cutting .ref-cake-slice{animation:refSliceCut 1.15s cubic-bezier(.3,.7,.25,1) .25s forwards}
+@keyframes refSliceCut{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(8px,-12px) rotate(-4deg)}100%{transform:translate(105px,24px) rotate(18deg);opacity:0}}
+.scene-stage.cutting .ref-flames{animation:refBlowOut .5s ease .55s forwards}
+@keyframes refBlowOut{to{opacity:0;transform:scale(.1)}}
+.scene-stage.cutting .ref-top-flowers{animation:refFlowerBounce .8s ease .75s}
+@keyframes refFlowerBounce{35%{transform:translateY(-9px)}100%{transform:translateY(0)}}
+.scene-stage.celebrate .ref-cake-body{animation:refCakeCelebrate .75s ease-in-out 2}
+@keyframes refCakeCelebrate{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-8px) rotate(-1deg)}70%{transform:translateY(-3px) rotate(1deg)}}
+.scene-hint{font-size:clamp(1rem,3.8vw,1.2rem);color:#8e245d;letter-spacing:0;margin:14px 0 4px}
+.scene-message{font-size:38px;color:#97165e}
+@media(prefers-reduced-motion:reduce){.ref-balloon,.ref-flames,.ref-cake-body{animation:none!important}}
 </style>
 </head>
 <body>
@@ -473,229 +500,92 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    <p class="album-footer">Thanks for being a part of my life ♡</p>
   </section>
 
-  <!-- 5. Interactive couple birthday scene -->
-  <section class="section scene-card" id="scene-section">
-   <h2 class="media-heading">Cutting the Cake Together ♡</h2>
+  <!-- 5. Interactive cake-cutting scene — recreated from the supplied pink reference -->
+  <section class="section scene-card" id="scene-section" aria-label="Cutting the cake together">
    <div class="scene-wrap">
+    <h2 class="scene-title">Cutting the Cake Together <span>♡</span></h2>
     <div class="scene-stage" id="scene-stage" role="button" tabindex="0" aria-label="Tap to cut the birthday cake together">
-     <svg class="scene-svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+     <svg class="scene-svg reference-cake-art" viewBox="0 0 640 960" role="img" aria-label="Pink birthday cake with candles, balloons, flowers and gifts">
       <defs>
-       <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdfb"/><stop offset="1" stop-color="#fdeff4"/></linearGradient>
-       <radialGradient id="gWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7ee" stop-opacity=".9"/><stop offset="1" stop-color="#fff7ee" stop-opacity="0"/></radialGradient>
-       <radialGradient id="gShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#96465f" stop-opacity=".2"/><stop offset="1" stop-color="#96465f" stop-opacity="0"/></radialGradient>
-       <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeadd"/><stop offset="1" stop-color="#f8d5bf"/></linearGradient>
-       <linearGradient id="gDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9bcd0"/><stop offset="1" stop-color="#e57fa2"/></linearGradient>
-       <linearGradient id="gShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#f3e7ed"/></linearGradient>
-       <linearGradient id="gTrouser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83405a"/><stop offset="1" stop-color="#5e2b40"/></linearGradient>
-       <linearGradient id="gHairW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#523244"/><stop offset="1" stop-color="#3a2330"/></linearGradient>
-       <linearGradient id="gHairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a333d"/><stop offset="1" stop-color="#33222b"/></linearGradient>
-       <linearGradient id="gCream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5e9dc"/><stop offset=".32" stop-color="#fffefb"/><stop offset=".68" stop-color="#fdf7f0"/><stop offset="1" stop-color="#f1e3d4"/></linearGradient>
-       <linearGradient id="gCream2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8efe4"/><stop offset=".35" stop-color="#fffdf9"/><stop offset=".7" stop-color="#fef9f3"/><stop offset="1" stop-color="#f4e8db"/></linearGradient>
-       <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd9ad"/><stop offset="1" stop-color="#c1955a"/></linearGradient>
-       <linearGradient id="gBlade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfeff"/><stop offset=".5" stop-color="#eef4f9"/><stop offset="1" stop-color="#d7e1ec"/></linearGradient>
-       <radialGradient id="gFlame" cx=".5" cy=".7" r=".65"><stop offset="0" stop-color="#fffbdc"/><stop offset="1" stop-color="#f6b13e"/></radialGradient>
-       <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdc96" stop-opacity=".6"/><stop offset="1" stop-color="#ffc878" stop-opacity="0"/></radialGradient>
-       <filter id="fSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
-       <filter id="fDrop" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#8c3e5b" flood-opacity=".14"/></filter>
+       <linearGradient id="refBg" x2="0" y2="1"><stop stop-color="#fffafd"/><stop offset=".65" stop-color="#fff0f6"/><stop offset="1" stop-color="#fce8f1"/></linearGradient>
+       <linearGradient id="refCake" x2="0" y2="1"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#f6d7df"/></linearGradient>
+       <linearGradient id="refPink" x2="1" y2="1"><stop stop-color="#ffb9d4"/><stop offset=".55" stop-color="#ee78b0"/><stop offset="1" stop-color="#c64d91"/></linearGradient>
+       <linearGradient id="refPurple" x2="1" y2="1"><stop stop-color="#f5b8df"/><stop offset=".5" stop-color="#b34e9a"/><stop offset="1" stop-color="#762d79"/></linearGradient>
+       <linearGradient id="refGold" x2="0" y2="1"><stop stop-color="#f8dfaa"/><stop offset="1" stop-color="#bf8950"/></linearGradient>
+       <radialGradient id="refGlow"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+       <filter id="refShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#9c4c77" flood-opacity=".13"/></filter>
+       <g id="refFlower">
+        <ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7"/><ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7" transform="rotate(45)"/><ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7" transform="rotate(90)"/><ellipse cy="-16" rx="10" ry="18" fill="#f7a6c7" transform="rotate(135)"/><circle r="8" fill="#f8d38a"/>
+       </g>
       </defs>
-      <!-- backdrop -->
-      <rect x="0" y="0" width="640" height="400" fill="url(#gBg)"/>
-      <ellipse cx="320" cy="292" rx="152" ry="112" fill="url(#gWarm)"/>
-      <g filter="url(#fSoft)">
-       <circle cx="84" cy="80" r="16" fill="#ffffff" opacity=".6"/>
-       <circle cx="566" cy="104" r="13" fill="#ffffff" opacity=".5"/>
-       <circle cx="598" cy="54" r="9" fill="#fdf0d9" opacity=".55"/>
-       <circle cx="58" cy="196" r="9" fill="#ffffff" opacity=".4"/>
-       <circle cx="548" cy="56" r="7" fill="#fdf0d9" opacity=".5"/>
+      <rect width="640" height="960" rx="28" fill="url(#refBg)"/>
+      <ellipse cx="320" cy="480" rx="280" ry="300" fill="url(#refGlow)" opacity=".75"/>
+      <rect x="10" y="10" width="620" height="940" rx="28" fill="none" stroke="#e9c6d6" stroke-width="2"/>
+      <text x="320" y="115" text-anchor="middle" font-family="Sacramento,cursive" font-size="54" fill="#9b145f">Cutting the Cake Together ♡</text>
+      <path d="M128 590 V410 A192 192 0 0 1 512 410 V590" fill="none" stroke="#e7bfd1" stroke-width="2" opacity=".55"/>
+      <!-- left balloons -->
+      <g class="ref-balloon ref-balloon-left">
+       <path d="M125 420 Q120 520 150 660 M170 420 Q155 530 150 660 M205 455 Q180 550 150 660" fill="none" stroke="#d99bb9" stroke-width="2"/>
+       <ellipse cx="125" cy="355" rx="38" ry="49" fill="url(#refPink)"/><path d="M125 403 l-7 12 14 0z" fill="#d85a9a"/>
+       <ellipse cx="178" cy="390" rx="37" ry="47" fill="#fff5f8" stroke="#f4c8da" stroke-width="2"/>
+       <ellipse cx="205" cy="345" rx="40" ry="50" fill="url(#refPink)"/><path d="M205 395 l-7 12 14 0z" fill="#d85a9a"/>
+       <path d="M106 337 Q117 319 137 337" fill="none" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/>
       </g>
-      <!-- elegant arch -->
-      <path d="M152 366 V236 A168 168 0 0 1 488 236 V366" fill="none" stroke="#c69a60" stroke-width="1.6" opacity=".32"/>
-      <!-- delicate twinkles -->
-      <g>
-       <path class="sparkle" style="animation-delay:0s" fill="#d8b078" d="M96 100 C97 105.5 98.5 107 104 108 C98.5 109 97 110.5 96 116 C95 110.5 93.5 109 88 108 C93.5 107 95 105.5 96 100 Z"/>
-       <path class="sparkle" style="animation-delay:1.1s" fill="#e79ab5" d="M548 85.5 C548.8 89.8 549.7 90.9 554 91.7 C549.7 92.5 548.8 93.6 548 98 C547.2 93.6 546.3 92.5 542 91.7 C546.3 90.9 547.2 89.8 548 85.5 Z"/>
-       <path class="sparkle" style="animation-delay:1.9s" fill="#d8b078" d="M588 204.5 C588.7 208.1 589.4 209 593 209.7 C589.4 210.4 588.7 211.3 588 215 C587.3 211.3 586.6 210.4 583 209.7 C586.6 209 587.3 208.1 588 204.5 Z"/>
-       <path class="sparkle" style="animation-delay:2.6s" fill="#e79ab5" d="M72 220.5 C72.7 224.1 73.4 225 77 225.7 C73.4 226.4 72.7 227.3 72 231 C71.3 227.3 70.6 226.4 67 225.7 C70.6 225 71.3 224.1 72 220.5 Z"/>
+      <!-- right balloons -->
+      <g class="ref-balloon ref-balloon-right">
+       <path d="M515 420 Q520 520 490 660 M470 420 Q485 530 490 660 M435 455 Q460 550 490 660" fill="none" stroke="#d99bb9" stroke-width="2"/>
+       <ellipse cx="515" cy="355" rx="38" ry="49" fill="url(#refPink)"/><path d="M515 403 l-7 12 14 0z" fill="#d85a9a"/>
+       <ellipse cx="462" cy="390" rx="37" ry="47" fill="#fff5f8" stroke="#f4c8da" stroke-width="2"/>
+       <ellipse cx="435" cy="345" rx="40" ry="50" fill="url(#refPink)"/><path d="M435 395 l-7 12 14 0z" fill="#d85a9a"/>
+       <path d="M496 337 Q507 319 527 337" fill="none" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/>
       </g>
-      <!-- ground shadows + slice plate -->
-      <ellipse cx="160" cy="364" rx="46" ry="8" fill="url(#gShadow)"/>
-      <ellipse cx="480" cy="364" rx="46" ry="8" fill="url(#gShadow)"/>
-      <ellipse cx="320" cy="366" rx="150" ry="13" fill="url(#gShadow)" opacity=".8"/>
-      <ellipse cx="446" cy="350" rx="30" ry="7" fill="#ffffff" stroke="#eed7de" stroke-width="1.5"/>
-      <ellipse cx="446" cy="348.5" rx="21" ry="4" fill="#fff9fa"/>
-      <!-- ============ CAKE (premium patisserie) ============ -->
-      <g class="cake-group">
-       <!-- gold pedestal stand -->
-       <ellipse cx="320" cy="356" rx="38" ry="7" fill="url(#gGold)"/>
-       <path d="M308 350 C310 338 314 330 314 324 L326 324 C326 330 330 338 332 350 Z" fill="url(#gGold)"/>
-       <ellipse cx="320" cy="324" rx="66" ry="9" fill="url(#gGold)"/>
-       <ellipse cx="320" cy="321.5" rx="58" ry="7" fill="#f7ead1" opacity=".85"/>
-       <!-- bottom tier body -->
-       <rect x="258" y="276" width="124" height="46" rx="7" fill="url(#gCream)"/>
-       <!-- cut face revealed when the slice leaves -->
-       <g>
-        <rect x="356" y="276" width="26" height="46" fill="#fdf6ee"/>
-        <rect x="356" y="292" width="26" height="7" fill="#f8dfe8"/>
-        <rect x="356" y="307" width="26" height="7" fill="#f8dfe8"/>
-        <rect x="356" y="276" width="1.6" height="46" fill="#e8d8c8" opacity=".7"/>
-       </g>
-       <!-- the slice (covers the cut face until it glides away) -->
-       <g class="scene-slice">
-        <path d="M356 276 H375 a7 7 0 0 1 7 7 V315 a7 7 0 0 1 -7 7 H356 Z" fill="url(#gCream)"/>
-        <path d="M356 276 H376 a6 6 0 0 1 6 6 a6 6 0 0 1 -6 6 H356 Z" fill="#ffffff"/>
-        <circle cx="364" cy="289.5" r="6" fill="#ffffff"/>
-        <circle cx="376" cy="291" r="5.5" fill="#ffffff"/>
-        <rect x="356" y="313" width="22" height="4" rx="2" fill="url(#gGold)"/>
-       </g>
-       <!-- bottom tier icing (left part) + drips -->
-       <path d="M356 276 H264 a6 6 0 0 0 -6 6 a6 6 0 0 0 6 6 H356 Z" fill="#ffffff"/>
-       <circle cx="270" cy="290" r="6" fill="#ffffff"/>
-       <circle cx="286" cy="292" r="7" fill="#ffffff"/>
-       <circle cx="302" cy="289" r="5.5" fill="#ffffff"/>
-       <circle cx="318" cy="292" r="7" fill="#ffffff"/>
-       <circle cx="334" cy="290" r="6" fill="#ffffff"/>
-       <circle cx="350" cy="291.5" r="6.5" fill="#ffffff"/>
-       <rect x="262" y="313" width="94" height="4" rx="2" fill="url(#gGold)"/>
-       <!-- sugar rosettes -->
-       <g>
-        <circle cx="270.5" cy="300" r="3.4" fill="#f4b8c9"/><circle cx="277.5" cy="300" r="3.4" fill="#f4b8c9"/>
-        <circle cx="274" cy="296.5" r="3.4" fill="#f4b8c9"/><circle cx="274" cy="303.5" r="3.4" fill="#f4b8c9"/>
-        <circle cx="274" cy="300" r="1.9" fill="url(#gGold)"/>
-        <circle cx="292.5" cy="305" r="3" fill="#f4b8c9"/><circle cx="298.5" cy="305" r="3" fill="#f4b8c9"/>
-        <circle cx="295.5" cy="301.9" r="3" fill="#f4b8c9"/><circle cx="295.5" cy="308.1" r="3" fill="#f4b8c9"/>
-        <circle cx="295.5" cy="305" r="1.7" fill="url(#gGold)"/>
-       </g>
-       <!-- top tier -->
-       <rect x="286" y="242" width="68" height="34" rx="6" fill="url(#gCream2)"/>
-       <path d="M354 242 H291 a5 5 0 0 0 -5 5 a5 5 0 0 0 5 5 H354 Z" fill="#ffffff"/>
-       <circle cx="296" cy="252.5" r="4.5" fill="#ffffff"/>
-       <circle cx="310" cy="254" r="5.5" fill="#ffffff"/>
-       <circle cx="324" cy="252.5" r="4.5" fill="#ffffff"/>
-       <circle cx="338" cy="254" r="5.5" fill="#ffffff"/>
-       <circle cx="349" cy="252.5" r="4.5" fill="#ffffff"/>
-       <rect x="290" y="268" width="60" height="3.5" rx="1.75" fill="url(#gGold)"/>
-       <!-- slender gold candles -->
-       <rect x="304.25" y="214" width="3.5" height="28" rx="1.75" fill="url(#gGold)"/>
-       <rect x="318.25" y="210" width="3.5" height="32" rx="1.75" fill="url(#gGold)"/>
-       <rect x="332.25" y="214" width="3.5" height="28" rx="1.75" fill="url(#gGold)"/>
-       <!-- flames with warm halo (outer g keeps position; inner g takes the CSS blow-out) -->
-       <g transform="translate(306,214)"><g class="flame-wrap fw-a"><circle class="flame-halo" cx="0" cy="-10" r="13" fill="url(#gHalo)"/><path class="flame-core" d="M0 0 C-5 -6 -5 -15 0 -20 C5 -15 5 -6 0 0 Z" fill="url(#gFlame)"/></g></g>
-       <g transform="translate(320,210)"><g class="flame-wrap fw-b"><circle class="flame-halo" cx="0" cy="-10" r="13" fill="url(#gHalo)"/><path class="flame-core" d="M0 0 C-5 -6 -5 -15 0 -20 C5 -15 5 -6 0 0 Z" fill="url(#gFlame)"/></g></g>
-       <g transform="translate(334,214)"><g class="flame-wrap fw-c"><circle class="flame-halo" cx="0" cy="-10" r="13" fill="url(#gHalo)"/><path class="flame-core" d="M0 0 C-5 -6 -5 -15 0 -20 C5 -15 5 -6 0 0 Z" fill="url(#gFlame)"/></g></g>
-       <!-- soft smoke wisps on blow-out -->
-       <g class="smoke" filter="url(#fSoft)">
-        <circle cx="306" cy="200" r="5" fill="#c9b3bc"/>
-        <circle cx="320" cy="195" r="6" fill="#c9b3bc"/>
-        <circle cx="334" cy="200" r="5" fill="#c9b3bc"/>
-       </g>
-      </g>
-      <!-- ============ CAKE KNIFE (both hands meet on the handle) ============ -->
-      <g class="knife">
-       <path d="M286 230 L322 227" stroke="url(#gGold)" stroke-width="8" stroke-linecap="round" fill="none"/>
-       <circle cx="285.5" cy="230" r="5" fill="#b78d52"/>
-       <rect x="321" y="223.5" width="4.5" height="8.5" fill="#c9a96a"/>
-       <path d="M324 224.5 L382 229.5 L381 235.8 L324 231.5 Z" fill="url(#gBlade)"/>
-       <path d="M327 226 L377 230.4" stroke="#ffffff" stroke-width="1.1" opacity=".8" stroke-linecap="round"/>
-      </g>
-      <!-- ============ WOMAN (left, elegant editorial figure) ============ -->
-      <g class="bob bob-g">
-       <g class="pose pose-g" filter="url(#fDrop)">
-        <g class="arm arm-go">
-         <path d="M146.5 216 C136 238 132.5 258 136.5 276" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-         <circle cx="136.5" cy="279" r="5" fill="url(#gSkin)"/>
-        </g>
-        <ellipse cx="159" cy="177" rx="24.5" ry="27.5" fill="url(#gHairW)"/>
-        <circle cx="140.5" cy="159.5" r="11.5" fill="url(#gHairW)"/>
-        <circle cx="137.5" cy="156" r="3.5" fill="#6d4759" opacity=".55"/>
-        <rect x="155.5" y="196" width="9" height="15" rx="3.5" fill="url(#gSkin)"/>
-        <ellipse cx="161" cy="178" rx="20.5" ry="23.5" fill="url(#gSkin)"/>
-        <path d="M141 175 C141 159 149.5 152 161.5 152 C174 152 182 159.5 182 173 C177 165 169 161.5 161 162.5 C152.5 163.5 145.5 168 141 175 Z" fill="url(#gHairW)"/>
-        <path d="M150 158 C155 155 162 154 168 155.5" stroke="#6d4759" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/>
-        <g class="eyes">
-         <path d="M150.5 170.5 Q153.5 168.3 156.5 169.8" stroke="#63404f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-         <path d="M166 169.8 Q169 168.3 172 170.5" stroke="#63404f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-         <ellipse cx="153.5" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
-         <ellipse cx="169" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
-         <circle cx="154.6" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
-         <circle cx="170.1" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
-         <path d="M150 177.8 L147.2 176.4" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
-         <path d="M172.6 177.8 L175.4 176.4" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
-        </g>
-        <ellipse cx="150.5" cy="187.5" rx="4.6" ry="2.7" fill="#ef8eac" opacity=".42"/>
-        <ellipse cx="172" cy="187.5" rx="4.6" ry="2.7" fill="#ef8eac" opacity=".42"/>
-        <path class="mouth-idle" d="M158.5 192.5 Q161.5 195 164.5 192.5" stroke="#bf567a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-        <g class="face-happy">
-         <path d="M150.6 181 Q153.5 177.2 156.4 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-         <path d="M166.2 181 Q169.1 177.2 172 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-         <path d="M157.8 191.5 Q161.5 196.2 165.2 191.5 Z" fill="#b0506f"/>
-        </g>
-        <path d="M155 300 L153.5 353" stroke="url(#gSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <path d="M167 300 L168.5 353" stroke="url(#gSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <path d="M145 213 L176 213 L169 254 L187 307 Q161 315.5 134 307 L152 254 Z" fill="url(#gDress)"/>
-        <path d="M154.5 212.5 Q160.5 221.5 166.5 212.5 Z" fill="url(#gSkin)"/>
-        <path d="M167 213 L176 213 L169 254 L187 307 Q176 311.5 167 313 L160 254 Z" fill="#c9587f" opacity=".13"/>
-        <rect x="151.5" y="250.5" width="17.5" height="4.5" rx="2" fill="url(#gGold)"/>
-        <path d="M151 354.5 h8.5 c2.8 0 4.4 1.6 4 3.8 l-.5 2.7 c-.3 1.5 -1.4 2.3 -3 2.3 h-14.5 c-1.5 0 -2.5 -1 -2.5 -2.4 v-1.6 c0 -1.5 1 -2.4 2.8 -2.4 z" fill="#8f4258"/>
-        <path d="M164 354.5 h8.5 c2.8 0 4.4 1.6 4 3.8 l-.5 2.7 c-.3 1.5 -1.4 2.3 -3 2.3 h-14.5 c-1.5 0 -2.5 -1 -2.5 -2.4 v-1.6 c0 -1.5 1 -2.4 2.8 -2.4 z" fill="#8f4258"/>
-        <g class="arm arm-g">
-         <path d="M174.5 216 C214 226.5 254 241 292 230" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-         <circle cx="293" cy="230" r="5.5" fill="url(#gSkin)"/>
+      <!-- floating hearts and confetti -->
+      <g fill="#d65c9e" opacity=".7"><path d="M275 315 C255 295 235 322 275 350 C315 322 295 295 275 315Z"/><path d="M370 350 C354 334 337 355 370 378 C403 355 386 334 370 350Z"/><path d="M95 540 C84 529 72 544 95 561 C118 544 106 529 95 540Z"/><path d="M545 545 C534 534 522 549 545 566 C568 549 556 534 545 545Z"/></g>
+      <g fill="#e7b66d"><path d="M90 460 l8 -8 8 8 -8 8z"/><path d="M550 460 l8 -8 8 8 -8 8z"/><path d="M235 420 l6 -6 6 6 -6 6z"/><path d="M400 425 l6 -6 6 6 -6 6z"/><path d="M110 650 l7 -7 7 7 -7 7z"/><path d="M520 650 l7 -7 7 7 -7 7z"/></g>
+      <!-- cake table shadow and stand -->
+      <ellipse cx="320" cy="760" rx="210" ry="25" fill="#d99db8" opacity=".18"/>
+      <g filter="url(#refShadow)">
+       <path d="M300 730 L340 730 L354 824 Q320 839 286 824Z" fill="url(#refGold)"/>
+       <ellipse cx="320" cy="824" rx="78" ry="15" fill="url(#refGold)"/>
+       <ellipse cx="320" cy="818" rx="70" ry="10" fill="#fff1db"/>
+       <ellipse cx="320" cy="710" rx="145" ry="22" fill="url(#refGold)"/>
+       <ellipse cx="320" cy="704" rx="137" ry="17" fill="#fff8ef"/>
+       <!-- cake body -->
+       <g class="ref-cake-body">
+        <path d="M190 590 Q320 565 450 590 L438 710 Q320 740 202 710Z" fill="url(#refCake)" stroke="#e6b8ca" stroke-width="2"/>
+        <ellipse cx="320" cy="590" rx="130" ry="30" fill="#fffdf9" stroke="#edc5d3" stroke-width="2"/>
+        <path d="M190 592 Q208 612 224 594 Q241 622 260 595 Q279 618 296 595 Q319 623 337 595 Q355 619 374 594 Q394 618 410 594 Q431 612 450 592" fill="none" stroke="#f5b8d0" stroke-width="10" stroke-linecap="round"/>
+        <path d="M203 704 Q320 731 437 704" fill="none" stroke="#fff" stroke-width="5" opacity=".85"/>
+        <g class="ref-cake-slice">
+         <path d="M320 590 L444 595 L432 710 Q374 726 320 716Z" fill="#fff7f5" stroke="#e5b6c8" stroke-width="2"/>
+         <path d="M321 621 L440 624" stroke="#f2c2d2" stroke-width="8"/>
+         <path d="M321 665 L436 668" stroke="#f2c2d2" stroke-width="8"/>
+         <path d="M320 590 L444 595" stroke="#fff" stroke-width="6"/>
         </g>
        </g>
-      </g>
-      <!-- ============ MAN (right, elegant editorial figure) ============ -->
-      <g class="bob bob-b">
-       <g class="pose pose-b" filter="url(#fDrop)">
-        <g class="arm arm-bo">
-         <path d="M503.5 216 C514 238 517.5 258 513.5 276" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-         <circle cx="513.5" cy="279" r="5.5" fill="url(#gSkin)"/>
-        </g>
-        <path d="M459 253 H501 L499.5 354 H483 L480 312 L477 354 H460.5 Z" fill="url(#gTrouser)"/>
-        <path d="M469.5 262 L467.5 347" stroke="#4e2135" stroke-width="1" opacity=".3" fill="none"/>
-        <path d="M490.5 262 L492.5 347" stroke="#4e2135" stroke-width="1" opacity=".3" fill="none"/>
-        <rect x="459" y="250.5" width="42" height="5.5" fill="#7a4a32"/>
-        <rect x="476.5" y="251.5" width="7.5" height="3.8" rx="1" fill="url(#gGold)"/>
-        <path d="M460 354 h16 c3 0 4.8 1.7 4.4 4.1 l-.4 2.2 c-.3 1.5 -1.5 2.3 -3.1 2.3 h-20 c-1.6 0 -2.7 -1 -2.7 -2.5 v-1.6 c0 -1.5 1.1 -2.5 3.2 -2.5 z" fill="#4c2a36"/>
-        <path d="M483 354 h16 c3 0 4.8 1.7 4.4 4.1 l-.4 2.2 c-.3 1.5 -1.5 2.3 -3.1 2.3 h-20 c-1.6 0 -2.7 -1 -2.7 -2.5 v-1.6 c0 -1.5 1.1 -2.5 3.2 -2.5 z" fill="#4c2a36"/>
-        <path d="M456 215 C457.5 231 458.5 243 459 252 H501 C501.5 243 502.5 231 504 215 Z" fill="url(#gShirt)"/>
-        <path d="M493 215 C494 231 495 243 495.5 252 H501 C501.5 243 502.5 231 504 215 Z" fill="#d9c6cf" opacity=".3"/>
-        <path d="M473.5 213 Q479.5 223.5 485.5 213 Z" fill="url(#gSkin)"/>
-        <path d="M472.5 213 L479.5 224.5 L486.5 213" stroke="#e3d2d9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        <path d="M479.5 225 L479.5 252" stroke="#e7dade" stroke-width="1.2" fill="none"/>
-        <circle cx="479.5" cy="233" r="1.3" fill="#dccad1"/>
-        <circle cx="479.5" cy="243" r="1.3" fill="#dccad1"/>
-        <g class="arm arm-b">
-         <path d="M457 217 C417 227 358 241 304 229.5" stroke="url(#gSkin)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-         <circle cx="303" cy="229.5" r="5.5" fill="url(#gSkin)"/>
-        </g>
-        <ellipse cx="456.5" cy="219" rx="7.5" ry="8.5" fill="url(#gShirt)"/>
-        <ellipse cx="503.5" cy="219" rx="7.5" ry="8.5" fill="url(#gShirt)"/>
-        <rect x="475" y="196" width="9" height="15" rx="3.5" fill="url(#gSkin)"/>
-        <ellipse cx="479" cy="178" rx="20.5" ry="23.5" fill="url(#gSkin)"/>
-        <path d="M458.5 173 C458.5 157.5 466.5 150.5 479 150.5 C492 150.5 500 157.5 500 172 C494 164 486 160.5 477 161.5 C469 162.5 462 166.5 458.5 173 Z" fill="url(#gHairM)"/>
-        <path d="M459 172.5 c-.5 4 -.5 7 .2 10 c1 -3.5 1.6 -6.5 2.4 -9 z" fill="url(#gHairM)"/>
-        <path d="M499.4 172.5 c.5 4 .5 7 -.2 10 c-1 -3.5 -1.6 -6.5 -2.4 -9 z" fill="url(#gHairM)"/>
-        <path d="M466 158.5 C471 155.5 478 154.5 484 155.5" stroke="#5f4550" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/>
-        <g class="eyes eyes-b">
-         <path d="M468.5 170.5 Q471.5 168.5 474.5 170" stroke="#5a3b48" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-         <path d="M479.5 170 Q482.5 168.5 485.5 170.5" stroke="#5a3b48" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-         <ellipse cx="472" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
-         <ellipse cx="486" cy="180" rx="3.1" ry="4.1" fill="#4a2b38"/>
-         <circle cx="473.1" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
-         <circle cx="487.1" cy="178.6" r="1.1" fill="#fff" opacity=".9"/>
-         <path d="M468.6 177.8 L466 176.5" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
-         <path d="M489.4 177.8 L492 176.5" stroke="#4a2b38" stroke-width="1.3" stroke-linecap="round"/>
-        </g>
-        <ellipse cx="463.5" cy="187.5" rx="4.4" ry="2.5" fill="#ef8eac" opacity=".34"/>
-        <ellipse cx="494.5" cy="187.5" rx="4.4" ry="2.5" fill="#ef8eac" opacity=".34"/>
-        <path class="mouth-idle" d="M476.5 192.5 Q479.5 195 482.5 192.5" stroke="#bf567a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-        <g class="face-happy">
-         <path d="M469.2 181 Q472 177.3 474.8 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-         <path d="M483.2 181 Q486 177.3 488.8 181" stroke="#4a2b38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-         <path d="M476 191.5 Q479.5 196.4 483 191.5 Z" fill="#b0506f"/>
-        </g>
+       <!-- flowers on cake -->
+       <g class="ref-top-flowers">
+        <g transform="translate(267 560) scale(.75)"><use href="#refFlower"/></g>
+        <g transform="translate(320 548) scale(.95)"><use href="#refFlower"/></g>
+        <g transform="translate(373 560) scale(.75)"><use href="#refFlower"/></g>
+        <path d="M267 580 Q290 545 320 565 Q350 540 373 580" fill="none" stroke="#7d9b68" stroke-width="3"/>
+       </g>
+       <!-- candles -->
+       <g class="ref-candles">
+        <g fill="#f7b4ce" stroke="#dc83ac" stroke-width="1"><rect x="273" y="490" width="12" height="65" rx="5"/><rect x="314" y="475" width="12" height="80" rx="5"/><rect x="355" y="490" width="12" height="65" rx="5"/></g>
+        <g stroke="#fff" stroke-width="4"><path d="M276 500 l7 12 M276 520 l7 12 M317 488 l7 12 M317 512 l7 12 M358 500 l7 12 M358 520 l7 12"/></g>
+        <g class="ref-flames" fill="#ffc45a"><path d="M279 486 Q258 464 279 441 Q300 464 279 486Z"/><path d="M320 471 Q299 448 320 425 Q341 448 320 471Z"/><path d="M361 486 Q340 464 361 441 Q382 464 361 486Z"/></g>
        </g>
       </g>
+      <!-- presents -->
+      <g class="ref-gifts" filter="url(#refShadow)">
+       <g transform="translate(80 665)"><rect x="0" y="42" width="118" height="90" rx="7" fill="url(#refPink)"/><rect x="-5" y="30" width="128" height="20" rx="5" fill="#f5b3d1"/><rect x="52" y="30" width="14" height="102" fill="#ffe0ef"/><path d="M59 31 C10 -4 26 -16 53 15 C65 -10 99 -9 65 31" fill="none" stroke="#fff0f7" stroke-width="11" stroke-linecap="round"/></g>
+       <g transform="translate(430 700)"><rect x="0" y="30" width="120" height="90" rx="7" fill="url(#refPurple)"/><rect x="-5" y="18" width="130" height="20" rx="5" fill="#e6a3d1"/><rect x="54" y="18" width="14" height="102" fill="#ffe0ef"/><path d="M61 18 C15 -12 28 -25 55 4 C68 -20 100 -14 67 18" fill="none" stroke="#fff0f7" stroke-width="11" stroke-linecap="round"/></g>
+      </g>
+      <!-- bouquets at the foot -->
+      <g fill="none" stroke="#72916c" stroke-width="3"><path d="M60 870 Q100 810 145 825 M65 870 Q120 800 170 820 M480 870 Q520 800 570 825 M490 870 Q530 810 585 845"/></g>
+      <g><g transform="translate(95 830) scale(.9)"><use href="#refFlower"/></g><g transform="translate(135 810) scale(.75)"><use href="#refFlower"/></g><g transform="translate(165 842) scale(.7)"><use href="#refFlower"/></g><g transform="translate(500 835) scale(.85)"><use href="#refFlower"/></g><g transform="translate(545 810) scale(.8)"><use href="#refFlower"/></g><g transform="translate(570 846) scale(.65)"><use href="#refFlower"/></g></g>
+      <g fill="#e77eb0" opacity=".6"><ellipse cx="150" cy="900" rx="9" ry="4" transform="rotate(-25 150 900)"/><ellipse cx="220" cy="915" rx="9" ry="4" transform="rotate(25 220 915)"/><ellipse cx="400" cy="910" rx="9" ry="4" transform="rotate(-20 400 910)"/><ellipse cx="470" cy="895" rx="9" ry="4" transform="rotate(25 470 895)"/></g>
      </svg>
      <div class="scene-confetti" id="scene-confetti" aria-hidden="true"></div>
     </div>
