@@ -269,9 +269,10 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 @keyframes scene-fall{0%{transform:translate3d(0,-24px,0) rotate(0);opacity:0}10%{opacity:1}
  50%{transform:translate3d(calc(var(--drift,12px)*-.5),calc(var(--fall,420px)*.55),0) rotate(calc(var(--spin,300deg)*.5));opacity:1}
  100%{transform:translate3d(var(--drift,12px),var(--fall,420px),0) rotate(var(--spin,300deg));opacity:.15}}
-.scene-controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;min-height:40px;margin-top:16px}
-.scene-hint{font-size:clamp(.78rem,2.8vw,.9rem);letter-spacing:.015em;color:#8c5874;margin:0}
-.scene-message{font-family:"Sacramento",cursive;font-size:clamp(1.8rem,6vw,2.3rem);color:#982c69;min-height:34px;margin-top:8px}
+.scene-controls{display:none;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:0}
+.scene-controls.show{display:flex;margin-top:12px}
+.scene-message{font-family:"Sacramento",cursive;font-size:clamp(1.8rem,6vw,2.3rem);color:#982c69;margin-top:8px}
+.scene-message:empty{display:none}
 .scene-replay{padding:9px 24px;border:1px solid #d69ab8;border-radius:999px;background:#fff9fc;color:#87315f;
  font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;opacity:0;transform:translateY(8px);
  pointer-events:none;transition:opacity .4s ease,transform .4s ease,background .2s ease;box-shadow:0 5px 15px rgba(126,53,95,.1)}
@@ -349,20 +350,21 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 .ref-balloon{transform-box:fill-box;transform-origin:50% 100%;animation:refBalloonSway 4s ease-in-out infinite}
 .ref-balloon-right{animation-delay:1.1s}
 @keyframes refBalloonSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.6deg)}}
-.ref-flames{transform-box:fill-box;transform-origin:50% 100%;animation:refFlame 650ms ease-in-out infinite alternate}
+.ref-flames{transform-box:fill-box;transform-origin:50% 100%;animation:refFlame var(--cake-flame-duration,.65s) ease-in-out infinite alternate}
 @keyframes refFlame{from{transform:scale(.94) rotate(-2deg);opacity:.9}to{transform:scale(1.05) rotate(2deg);opacity:1}}
-.ref-cake-body{transform-box:fill-box;transform-origin:50% 100%;animation:refCakeIdle 5s ease-in-out infinite}
+.ref-cake-body{transform-box:fill-box;transform-origin:50% 100%;animation:refCakeIdle var(--cake-idle-duration,5s) ease-in-out infinite}
 @keyframes refCakeIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 .ref-cake-slice{transform-box:fill-box;transform-origin:80% 60%}
-.scene-stage.cutting .ref-cake-slice{animation:refSliceCut 1.15s cubic-bezier(.3,.7,.25,1) .25s forwards}
+.scene-stage.cutting .ref-cake-slice{animation:refSliceCut var(--cake-cut-duration,1.15s) cubic-bezier(.3,.7,.25,1) var(--cake-cut-delay,.25s) forwards}
 @keyframes refSliceCut{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(8px,-12px) rotate(-4deg)}100%{transform:translate(105px,24px) rotate(18deg);opacity:0}}
 .scene-stage.cutting .ref-flames{animation:refBlowOut .5s ease .55s forwards}
 @keyframes refBlowOut{to{opacity:0;transform:scale(.1)}}
 .scene-stage.cutting .ref-top-flowers{animation:refFlowerBounce .8s ease .75s}
 @keyframes refFlowerBounce{35%{transform:translateY(-9px)}100%{transform:translateY(0)}}
 .scene-stage.celebrate .ref-cake-body{animation:refCakeCelebrate .75s ease-in-out 2}
+.cake-idle-off .ref-cake-body,.cake-flame-off .ref-flames{animation:none!important}
 @keyframes refCakeCelebrate{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-8px) rotate(-1deg)}70%{transform:translateY(-3px) rotate(1deg)}}
-.scene-hint{font-size:clamp(1rem,3.8vw,1.2rem);color:#8e245d;letter-spacing:0;margin:14px 0 4px}
+/* obsolete cake hint removed */
 .scene-message{font-size:38px;color:#97165e}
 @media(prefers-reduced-motion:reduce){.ref-balloon,.ref-flames,.ref-cake-body{animation:none!important}}
 </style>
@@ -438,8 +440,8 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
        <path d="M144 230 Q154 224 163 231" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/>
        <path d="M165 262 L225 270 L215 341 Q212 350 201 345 L153 325Z" fill="#fff8f2" stroke="#d9b4c8" stroke-width="1.5"/>
        <circle cx="174" cy="266" r="3" fill="#774a7d"/><path d="M174 266 Q169 252 157 250" fill="none" stroke="#c8a1bb" stroke-width="1.5"/>
-       <text x="188" y="298" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle" fill="#5b3159">Stay Happy</text>
-       <text x="185" y="315" font-family="Georgia,serif" font-size="12" font-style="italic" text-anchor="middle" fill="#5b3159">Always ♡</text>
+       <text x="194" y="298" font-family="Georgia,serif" font-size="11" font-style="italic" letter-spacing=".15" text-anchor="middle" fill="#5b3159">Stay Happy</text>
+       <text x="194" y="315" font-family="Georgia,serif" font-size="11" font-style="italic" letter-spacing=".15" text-anchor="middle" fill="#5b3159">Always ♡</text>
       </svg>
      </div>
      <div class="wish-top-copy">
@@ -546,7 +548,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
   <section class="section scene-card" id="scene-section" aria-label="Cutting the cake together">
    <div class="scene-wrap">
     <h2 class="scene-title">Cutting the Cake Together <span>♡</span></h2>
-    <div class="scene-stage" id="scene-stage" role="button" tabindex="0" aria-label="Tap to cut the birthday cake together">
+    <div class="scene-stage" id="scene-stage" role="button" tabindex="0" aria-label="Tap to cut the birthday cake together" aria-describedby="scene-message">
      <svg class="scene-svg" viewBox="0 0 600 635" role="img" aria-label="A fully visible pink and cream birthday cake on a gold stand, with four candles, flowers and gifts">
       <defs>
        <linearGradient id="sceneCake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset=".6" stop-color="#fff0f1"/><stop offset="1" stop-color="#eac4d3"/></linearGradient>
@@ -605,8 +607,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
      </svg>
      <div class="scene-confetti" id="scene-confetti" aria-hidden="true"></div>
     </div>
-    <div class="scene-controls">
-     <p class="scene-hint">Tap the cake to cut it together ♡</p>
+    <div class="scene-controls" id="scene-controls">
      <button class="scene-replay" id="scene-replay" type="button">↻ Play again</button>
     </div>
     <div class="scene-message" id="scene-message" aria-live="polite"></div>
@@ -623,6 +624,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    birthday.month is 0-indexed: 0 = January ... 11 = December
 */
 const BIRTHDAY = {"name":"Your Special Friend","month":11,"day":28,"year":2026};
+const CAKE_ANIMATION = /*CFG:cakeAnimation*/{"idleEnabled":true,"candleFlickerEnabled":true,"idleDurationSeconds":5,"flameDurationSeconds":0.65,"cutDurationSeconds":1.15,"cutDelaySeconds":0.25,"celebrationDelayMs":1700,"confettiEnabled":true,"confettiCount":20,"confettiMinDurationSeconds":2.4,"confettiMaxDurationSeconds":4}/*CFG-END:cakeAnimation*/;
 
 document.documentElement.classList.add("has-js");
 // Split wish words before birthday page ever shows — avoids unstyled text flash
@@ -760,6 +762,26 @@ const sceneStage=document.getElementById("scene-stage");
 const sceneReplay=document.getElementById("scene-replay");
 const sceneMessage=document.getElementById("scene-message");
 const sceneConfetti=document.getElementById("scene-confetti");
+const sceneControls=document.getElementById("scene-controls");
+const cakeRoot=document.documentElement;
+const cakeNumber=(key,fallback,min,max)=>{
+ const value=Number(CAKE_ANIMATION&&CAKE_ANIMATION[key]);
+ return Number.isFinite(value)?Math.min(max,Math.max(min,value)):fallback;
+};
+const cakeIdleDuration=cakeNumber("idleDurationSeconds",5,.5,30);
+const cakeFlameDuration=cakeNumber("flameDurationSeconds",.65,.2,5);
+const cakeCutDuration=cakeNumber("cutDurationSeconds",1.15,.3,5);
+const cakeCutDelay=cakeNumber("cutDelaySeconds",.25,0,3);
+const cakeCelebrateDelay=cakeNumber("celebrationDelayMs",1700,500,10000);
+const cakeConfettiCount=Math.round(cakeNumber("confettiCount",20,0,60));
+const cakeConfettiMin=cakeNumber("confettiMinDurationSeconds",2.4,.5,8);
+const cakeConfettiMax=Math.max(cakeConfettiMin,cakeNumber("confettiMaxDurationSeconds",4,.5,10));
+cakeRoot.style.setProperty("--cake-idle-duration",cakeIdleDuration+"s");
+cakeRoot.style.setProperty("--cake-flame-duration",cakeFlameDuration+"s");
+cakeRoot.style.setProperty("--cake-cut-duration",cakeCutDuration+"s");
+cakeRoot.style.setProperty("--cake-cut-delay",cakeCutDelay+"s");
+if(CAKE_ANIMATION&&CAKE_ANIMATION.idleEnabled===false)cakeRoot.classList.add("cake-idle-off");
+if(CAKE_ANIMATION&&CAKE_ANIMATION.candleFlickerEnabled===false)cakeRoot.classList.add("cake-flame-off");
 let sceneState="idle"; // idle | cutting | celebrating
 function sceneCelebrate(){
  sceneState="celebrating";
@@ -769,7 +791,7 @@ function sceneCelebrate(){
  sceneConfetti.innerHTML="";
  const colors=["#e77e9f","#c69a60","#b84e70","#f6b2c7","#fff1e0","#d8b078"];
  const fall=(sceneConfetti.offsetHeight||320)+30;
- for(let i=0;i<20;i++){
+ if(CAKE_ANIMATION.confettiEnabled!==false){for(let i=0;i<cakeConfettiCount;i++){
   const s=document.createElement("span");
   const dot=i%4===0;
   if(dot)s.classList.add("dot");
@@ -781,18 +803,19 @@ function sceneCelebrate(){
   s.style.setProperty("--fall",fall+"px");
   s.style.setProperty("--drift",((Math.random()*80)-40).toFixed(0)+"px");
   s.style.setProperty("--spin",((Math.random()<.5?-1:1)*(180+Math.random()*360)).toFixed(0)+"deg");
-  s.style.animationDuration=(2.4+Math.random()*1.6)+"s";
+  s.style.animationDuration=(cakeConfettiMin+Math.random()*(cakeConfettiMax-cakeConfettiMin))+"s";
   s.style.animationDelay=(Math.random()*.6)+"s";
   sceneConfetti.appendChild(s);
- }
- setTimeout(()=>{if(sceneState==="celebrating")sceneConfetti.innerHTML="";},4800);
+ }}
+ setTimeout(()=>{if(sceneState==="celebrating")sceneConfetti.innerHTML="";},Math.ceil((cakeConfettiMax+.8)*1000));
  sceneReplay.classList.add("show");
+ sceneControls.classList.add("show");
 }
 function sceneAction(){
  if(sceneState!=="idle")return;
  sceneState="cutting";
  sceneStage.classList.add("cutting");
- setTimeout(sceneCelebrate,1700);
+ setTimeout(sceneCelebrate,cakeCelebrateDelay);
 }
 function sceneReset(){
  sceneState="idle";
@@ -800,6 +823,7 @@ function sceneReset(){
  sceneMessage.textContent="";
  sceneConfetti.innerHTML="";
  sceneReplay.classList.remove("show");
+ sceneControls.classList.remove("show");
 }
 sceneStage.addEventListener("click",sceneAction);
 sceneReplay.addEventListener("click",e=>{e.stopPropagation();sceneReset();});
