@@ -45,5 +45,18 @@
       "alt": "Photo memory six",
       "caption": "True Friendship"
     }
-  ]
+  ],
+  "cakeAnimation": {
+    "idleEnabled": true,
+    "candleFlickerEnabled": true,
+    "idleDurationSeconds": 5,
+    "flameDurationSeconds": 0.65,
+    "cutDurationSeconds": 1.15,
+    "cutDelaySeconds": 0.25,
+    "celebrationDelayMs": 1700,
+    "confettiEnabled": true,
+    "confettiCount": 20,
+    "confettiMinDurationSeconds": 2.4,
+    "confettiMaxDurationSeconds": 4
+  }
 }
