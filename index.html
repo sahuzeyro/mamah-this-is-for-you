@@ -94,51 +94,53 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
  align-items:stretch;width:100%;padding:clamp(28px,7vh,64px) 0 24px}
 #calendar-section .main-script,#calendar-section .subheading{width:100%;text-align:center}
 #wish-section{
- min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
- position:relative;width:100%;border-radius:26px;overflow:hidden;isolation:isolate;
- padding:clamp(36px,8vw,64px) clamp(16px,5vw,40px);
- /* Pure CSS pink birthday theme — no background image */
+ min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+ position:relative;width:100%;border-radius:28px;overflow:hidden;isolation:isolate;
+ padding:clamp(30px,6vw,48px) clamp(18px,5vw,42px) 0;
  background:
- radial-gradient(ellipse 85% 70% at 50% 18%,rgba(255,255,255,.42) 0%,transparent 62%),
- radial-gradient(ellipse 70% 55% at 12% 88%,rgba(255,221,232,.42) 0%,transparent 70%),
- linear-gradient(145deg,#f8bfd0 0%,#ee9ab7 45%,#dc789d 100%);
- box-shadow:0 24px 60px rgba(184,78,112,.22),0 0 0 1px rgba(255,255,255,.48)}
+  radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.94) 0%,rgba(255,231,241,.96) 58%,transparent 100%),
+  linear-gradient(145deg,#fff0f6 0%,#fbd5e5 52%,#f6c2d9 100%);
+ border:1px solid rgba(183,94,139,.28);
+ box-shadow:0 20px 48px rgba(123,38,91,.14),inset 0 0 35px rgba(255,255,255,.65)}
 #wish-section:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- background:
- radial-gradient(circle at 82% 16%,rgba(255,255,255,.24),transparent 28%),
- linear-gradient(125deg,rgba(255,255,255,.12) 0%,transparent 48%,rgba(160,48,91,.10) 100%)}
-#wish-section:after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:0;pointer-events:none;
- background:linear-gradient(180deg,transparent 0%,rgba(153,45,87,.08) 100%)}
-.wish-content{position:relative;z-index:1;width:100%;max-width:560px;text-align:center}
-.wish-badge{display:inline-block;font-size:10px;letter-spacing:3.2px;text-transform:uppercase;font-weight:600;
- color:#ffe7b8;margin-bottom:16px;padding:7px 16px;border-radius:999px;
- background:rgba(40,24,18,.28);border:1px solid rgba(255,215,150,.45);
- backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
- box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.wish-headline{font-family:"Playfair Display",Georgia,serif;font-weight:700;margin:0 0 12px;
- font-size:clamp(1.55rem,5.5vw,2.15rem);line-height:1.35;color:#fff6e8;
- text-shadow:0 2px 4px rgba(20,10,5,.55),0 8px 28px rgba(255,170,70,.4),0 1px 0 rgba(0,0,0,.25)}
+ background:radial-gradient(circle at 88% 18%,rgba(255,255,255,.8),transparent 24%),
+ radial-gradient(circle at 10% 82%,rgba(255,255,255,.55),transparent 25%)}
+.wish-content{position:relative;z-index:2;width:100%;max-width:560px;text-align:center}
+.wish-badge{display:inline-block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8c245f;margin-bottom:12px}
+.wish-headline{font-family:"Sacramento",cursive;font-weight:400;margin:0 0 8px;
+ font-size:clamp(3.4rem,12vw,5.6rem);line-height:.92;color:#53104e;
+ text-shadow:0 2px 0 rgba(255,255,255,.8),0 8px 20px rgba(127,31,103,.12)}
 .wish-emoji{font-style:normal}
-.wish-returns{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;margin:0 0 8px;
- font-size:clamp(1.02rem,3.8vw,1.25rem);color:#ffd98f;letter-spacing:.02em;
- text-shadow:0 2px 6px rgba(20,10,5,.6),0 4px 22px rgba(255,170,60,.45)}
-.wish-dedication{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(.92rem,3.4vw,1.05rem);
- color:#fff0d8;margin:0;font-weight:500;letter-spacing:.03em;
- text-shadow:0 2px 6px rgba(20,10,5,.55)}
-.wish-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0}
-.wish-divider:before,.wish-divider:after{content:"";height:1px;flex:1;
- background:linear-gradient(90deg,transparent,rgba(255,220,160,.75),transparent)}
-.wish-divider span{width:7px;height:7px;border-radius:50%;background:#ffd98a;
- box-shadow:0 0 14px rgba(255,200,100,.9),0 0 4px rgba(255,255,255,.6)}
-.wish-body{font-family:"Noto Serif Bengali","Playfair Display",serif;color:#fff4e4;
- font-size:clamp(1rem,4.2vw,1.14rem);line-height:2.05;text-align:center;
- text-shadow:0 1px 3px rgba(15,8,4,.7),0 4px 18px rgba(15,8,4,.45)}
-.wish-body p{margin:0 0 16px}
+.wish-returns{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;margin:12px 0 10px;
+ font-size:clamp(1rem,3.8vw,1.25rem);color:#67205b;letter-spacing:.01em}
+.wish-dedication{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(.88rem,3.3vw,1rem);
+ color:#54204e;margin:0;font-weight:600;letter-spacing:.025em}
+.wish-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 10px;color:#7a1c68}
+.wish-divider:before,.wish-divider:after{content:"";height:1px;width:74px;background:#7a1c68}
+.wish-body{font-family:"Noto Serif Bengali","Playfair Display",serif;color:#4c164b;
+ font-size:clamp(.98rem,4vw,1.12rem);line-height:1.85;text-align:center;
+ text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.wish-body p{margin:0 0 13px}
 .wish-body p:last-child{margin-bottom:0}
-.wish-wisher{position:relative;z-index:1;width:100%;text-align:center;font-family:"Sacramento",cursive;
- font-size:clamp(2.1rem,7vw,2.7rem);color:#ffe2a8;
- margin:28px 0 0;text-align:center;letter-spacing:.03em;
- text-shadow:0 2px 6px rgba(10,6,4,.75),0 6px 28px rgba(255,180,70,.45)}
+.wish-friendship{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#54104d;
+ font-size:clamp(.95rem,3.7vw,1.08rem);line-height:1.55;margin:18px auto 14px;max-width:470px}
+.wish-friendship strong{display:block;font-family:"Sacramento",cursive;font-size:clamp(2.3rem,8vw,3rem);
+ font-weight:400;font-style:normal;line-height:1.05}
+.wish-wisher{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ width:max-content;max-width:100%;padding:7px 24px;margin:10px auto 18px;
+ border-radius:999px;background:linear-gradient(100deg,#65134f,#84205e,#65134f);
+ border:1px solid rgba(255,221,180,.8);font-family:"Sacramento",cursive;
+ font-size:clamp(2rem,7vw,2.7rem);color:#ffe6b7;letter-spacing:.02em;
+ text-shadow:0 1px 3px rgba(0,0,0,.25);box-shadow:0 7px 20px rgba(88,18,69,.18)}
+.wish-wisher:before,.wish-wisher:after{content:"♥";font-family:Arial,sans-serif;font-size:15px;color:#ffd4d7}
+.wish-art{position:relative;z-index:1;width:calc(100% + 36px);height:clamp(145px,34vw,220px);margin:0 -18px;overflow:hidden;
+ background:linear-gradient(180deg,transparent 0%,rgba(241,159,199,.16) 100%)}
+.wish-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:420px){
+ #wish-section{padding-left:15px;padding-right:15px}
+ .wish-body{line-height:1.75}
+ .wish-wisher{padding:6px 18px}
+}
 #video-section{min-height:88svh;display:flex;flex-direction:column;justify-content:center}
 #album-section{min-height:92svh}
 #scene-section{min-height:90svh;display:flex;flex-direction:column;justify-content:center}
@@ -398,16 +400,53 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    </div>
   </section>
 
-  <!-- 2. Birthday wish message — reference photo as full section background -->
+  <!-- 2. Birthday wish message — pink floral birthday-card design -->
   <section class="section" id="wish-section" aria-label="Birthday wish">
    <div class="wish-content">
-    <h2 class="wish-headline">Happy Birthday, Mamah! <span class="wish-emoji">🎂❤️</span></h2>
+    <h2 class="wish-headline">Happy Birthday, Mamah!</h2>
     <p class="wish-returns">Many Many Happy Returns of the Day!</p>
-    <p class="wish-dedication">My Dear Sister + Friend <span class="wish-emoji">💖</span></p>
+    <p class="wish-dedication">My Dear Sister + Friend</p>
+    <div class="wish-divider"><span>♥</span></div>
     <div class="wish-body"><p>আজকের দিনটা তোর জন্য খুবই স্পেশাল। এই স্পেশাল দিনে আল্লাহর কাছে একটাই দোয়া করি—পৃথিবীর সব সুখ যেন তোকে দেন, তোর জীবনের সব দুঃখ-কষ্ট যেন দূরে সরে যায়। তোর জীবনের প্রতিটি দিন যেন হাসি, আনন্দ আর ভালোবাসায় ভরে ওঠে।</p>
      <p>জীবনের প্রতিটি দিন আরও ভালো কাটুক, আমাদের Friendship যেন এমনি থাকে। সবসময় হাসিখুশি থাকিস থাকিস। ❤️</p></div>
+    <p class="wish-friendship"><strong>Friendship</strong>can make life more beautiful...<br>And you are one of the most special friends in my life. ♡</p>
+    <p class="wish-wisher">Your Favorite Sahu</p>
    </div>
-   <p class="wish-wisher">Your Favorite Sahu</p>
+   <div class="wish-art" aria-hidden="true">
+    <svg viewBox="0 0 560 190" preserveAspectRatio="xMidYMax meet">
+     <defs>
+      <linearGradient id="cakePink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf7"/><stop offset="1" stop-color="#f3c4d8"/></linearGradient>
+      <linearGradient id="giftPurple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d979bd"/><stop offset="1" stop-color="#76206e"/></linearGradient>
+      <radialGradient id="flowerPink"><stop stop-color="#fff4f6"/><stop offset=".55" stop-color="#f28ab9"/><stop offset="1" stop-color="#b92b83"/></radialGradient>
+     </defs>
+     <g opacity=".92">
+      <path d="M38 185 Q65 110 110 60 M55 185 Q75 125 145 82 M505 185 Q475 110 440 68" fill="none" stroke="#668b5d" stroke-width="3"/>
+      <g fill="#6e9a68"><ellipse cx="70" cy="133" rx="17" ry="7" transform="rotate(-35 70 133)"/><ellipse cx="105" cy="108" rx="18" ry="7" transform="rotate(28 105 108)"/><ellipse cx="480" cy="128" rx="18" ry="7" transform="rotate(35 480 128)"/></g>
+      <g fill="url(#flowerPink)" stroke="#d65c9e" stroke-width=".8">
+       <g transform="translate(104 60)"><ellipse cy="-14" rx="8" ry="15"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(45)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(90)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(135)"/><circle r="7" fill="#f9d16d"/></g>
+       <g transform="translate(54 105) scale(.8)"><ellipse cy="-14" rx="8" ry="15"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(45)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(90)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(135)"/><circle r="7" fill="#f9d16d"/></g>
+       <g transform="translate(455 72) scale(.85)"><ellipse cy="-14" rx="8" ry="15"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(45)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(90)"/><ellipse cy="-14" rx="8" ry="15" transform="rotate(135)"/><circle r="7" fill="#f9d16d"/></g>
+      </g>
+     </g>
+     <g transform="translate(205 32)">
+      <path d="M20 94 Q70 82 120 94 L112 146 Q70 160 28 146 Z" fill="url(#cakePink)" stroke="#d98eaf" stroke-width="2"/>
+      <ellipse cx="70" cy="94" rx="50" ry="14" fill="#fff7f1" stroke="#d98eaf" stroke-width="2"/>
+      <path d="M20 100 Q30 112 38 101 Q47 115 55 102 Q65 117 75 102 Q85 115 95 101 Q106 113 120 99" fill="none" stroke="#e8a0c1" stroke-width="4" stroke-linecap="round"/>
+      <path d="M66 77 V49 Q70 39 74 49 V77" fill="#f5a9ce"/><path d="M70 48 Q59 37 70 24 Q81 37 70 48" fill="#ffc94e"/>
+      <g fill="url(#flowerPink)"><circle cx="47" cy="88" r="9"/><circle cx="91" cy="86" r="10"/><circle cx="70" cy="79" r="11"/></g>
+      <path d="M30 148 Q70 161 110 148" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+     </g>
+     <g transform="translate(405 98)">
+      <rect x="0" y="24" width="92" height="56" rx="7" fill="url(#giftPurple)"/>
+      <rect x="-5" y="17" width="102" height="14" rx="4" fill="#e5a0d4"/>
+      <path d="M45 18 C5 -4 20 -12 39 4 C44 8 46 12 46 18 M48 18 C89 -5 75 -14 54 4 C49 8 47 12 48 18" fill="none" stroke="#f8d5ee" stroke-width="7" stroke-linecap="round"/>
+      <rect x="41" y="18" width="10" height="62" fill="#f6c8e5"/>
+      <path d="M22 48 Q46 39 70 48" fill="none" stroke="#f8c7e3" stroke-width="2" opacity=".8"/>
+     </g>
+     <g fill="#e45a9f" opacity=".7"><circle cx="165" cy="160" r="3"/><circle cx="178" cy="170" r="2"/><circle cx="375" cy="160" r="3"/><circle cx="390" cy="170" r="2"/></g>
+     <path d="M0 185 Q140 177 280 184 T560 181" fill="none" stroke="#d77da9" stroke-width="2" opacity=".5"/>
+    </svg>
+   </div>
   </section>
 
   <!-- 3. Birthday video -->
