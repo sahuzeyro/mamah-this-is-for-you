@@ -78,58 +78,50 @@ const DEFAULT_VIDEO_URL = "https://i.imgur.com/gH0iw88.mp4";
 function applyConfig(html, cfg) {
   const putHtml = (key, value) => {
     const re = new RegExp("<!--CFG:" + key + "-->[\\s\\S]*?<!--/CFG:" + key + "-->", "g");
-    // function replacer so "$", "'" etc. in values stay literal
     html = html.replace(re, () => String(value));
   };
+  const putText = (key, value) => {
+    if (typeof value === "string") putHtml(key, escapeHtml(value));
+  };
+  if (!cfg || typeof cfg !== "object") return html;
 
-  if (cfg && typeof cfg === "object") {
-    if (cfg.cakeAnimation && typeof cfg.cakeAnimation === "object") {
-      html = html.replace(
-        /\/\*CFG:cakeAnimation\*\/[\\s\\S]*?\/\*CFG-END:cakeAnimation\*\//g,
-        () => JSON.stringify(cfg.cakeAnimation)
-      );
-    }
-    if (cfg.birthday && typeof cfg.birthday === "object") {
-      html = html.replace(
-        /\/\*CFG:birthday\*\/[\s\S]*?\/\*CFG-END:birthday\*\//g,
-        () => JSON.stringify(cfg.birthday)
-      );
-    }
-    if (typeof cfg.wishHeadline === "string") putHtml("wishHeadline", escapeHtml(cfg.wishHeadline));
-    if (typeof cfg.wishReturns === "string") putHtml("wishReturns", escapeHtml(cfg.wishReturns));
-    if (typeof cfg.wishDedication === "string") putHtml("wishDedication", escapeHtml(cfg.wishDedication));
-    if (typeof cfg.signature === "string") putHtml("signature", escapeHtml(cfg.signature));
-    if (typeof cfg.videoUrl === "string" && cfg.videoUrl) {
-      html = html.split(DEFAULT_VIDEO_URL).join(escapeHtml(cfg.videoUrl));
-    }
-    if (Array.isArray(cfg.wishMessage) && cfg.wishMessage.length) {
-      const body = cfg.wishMessage
-        .filter((p) => typeof p === "string")
-        .map((p) => "<p>" + escapeHtml(p) + "</p>")
-        .join("\n     ");
-      if (body) putHtml("wishBody", body);
-    }
-    if (Array.isArray(cfg.album) && cfg.album.length) {
-      const tilts = [-2, 2, 1.5, -2, -1, 2]; // original design tilt pattern
-      const figures = cfg.album.map((item, i) => {
-        const src = escapeHtml((item && item.src) || "");
-        const alt = escapeHtml((item && item.alt) || "Photo memory " + (i + 1));
-        const caption = escapeHtml((item && item.caption) || "");
-        return (
-          '    <figure class="polaroid" style="--tilt:' +
-          tilts[i % tilts.length] +
-          'deg"><img src="' +
-          src +
-          '" alt="' +
-          alt +
-          '" loading="lazy"><figcaption>' +
-          caption +
-          "</figcaption></figure>"
-        );
-      });
-      putHtml("album", figures.join("\n"));
-    }
+  if (cfg.birthday && typeof cfg.birthday === "object") {
+    html = html.replace(/\/\*CFG:birthday\*\/[\s\S]*?\/\*CFG-END:birthday\*\//g,
+      () => JSON.stringify(cfg.birthday));
   }
+  if (cfg.cakeAnimation && typeof cfg.cakeAnimation === "object") {
+    html = html.replace(/\/\*CFG:cakeAnimation\*\/[\s\S]*?\/\*CFG-END:cakeAnimation\*\//g,
+      () => JSON.stringify(cfg.cakeAnimation));
+  }
+  [
+    "welcomeAria","calendarHeading","calendarSubheading","calendarCaption",
+    "wishHeadline","wishReturns","wishDedication","wishFriendshipHeading",
+    "wishFriendshipText","signature","videoHeading","albumHeading",
+    "albumFooter","cakeHeading"
+  ].forEach(key => putText(key, cfg[key]));
+
+  if (Array.isArray(cfg.wishMessage) && cfg.wishMessage.length) {
+    const body = cfg.wishMessage.filter(p => typeof p === "string")
+      .map(p => "<p>" + escapeHtml(p) + "</p>").join("\\n     ");
+    if (body) putHtml("wishBody", body);
+  }
+  if (Array.isArray(cfg.album)) {
+    const tilts = [-2, 2, 1.5, -2, -1, 2];
+    const figures = cfg.album.filter(item => item && typeof item === "object").map((item, i) => {
+      const src = escapeHtml(item.src || "");
+      const alt = escapeHtml(item.alt || "Photo memory " + (i + 1));
+      const caption = escapeHtml(item.caption || "");
+      return '    <figure class="polaroid" style="--tilt:' + tilts[i % tilts.length] +
+        'deg"><img src="' + src + '" alt="' + alt +
+        '" loading="lazy"><figcaption>' + caption + '</figcaption></figure>';
+    });
+    putHtml("album", figures.join("\\n"));
+  }
+  if (typeof cfg.videoUrl === "string" && cfg.videoUrl.trim()) putText("videoUrl", cfg.videoUrl.trim());
+  if (typeof cfg.musicUrl === "string" && cfg.musicUrl.trim()) putText("musicUrl", cfg.musicUrl.trim());
+  const volume = Number(cfg.musicVolume);
+  if (Number.isFinite(volume)) html = html.replace(/\/\*CFG:musicVolume\*\/[\s\S]*?\/\*CFG-END:musicVolume\*\//g,
+    () => String(Math.max(0, Math.min(1, volume))));
   return html;
 }
 
