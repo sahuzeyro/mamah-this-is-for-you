@@ -370,7 +370,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 </style>
 </head>
 <body>
-<section id="welcome" aria-label="Birthday welcome">
+<section id="welcome" aria-label="<!--CFG:welcomeAria-->Birthday welcome<!--/CFG:welcomeAria-->">
   <div class="gift-hit" id="gift-hit" role="button" tabindex="0" aria-label="Open the birthday gift">
     <div class="gift-shadow"></div>
     <div class="gift-bow"><i class="gift-knot"></i></div>
@@ -382,8 +382,8 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
  <div class="page-shell">
   <!-- 1. Calendar is the first section, as in the supplied reference. -->
   <section class="section" id="calendar-section">
-   <h1 class="main-script">Happy Birthday</h1>
-   <p class="subheading">May all your dreams come true... ♡</p>
+   <h1 class="main-script"><!--CFG:calendarHeading-->Happy Birthday<!--/CFG:calendarHeading--></h1>
+   <p class="subheading"><!--CFG:calendarSubheading-->May all your dreams come true... ♡<!--/CFG:calendarSubheading--></p>
    <div class="calendar-card">
     <div class="calendar-ribbon"></div>
     <div class="calendar-top">
@@ -392,7 +392,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
      <button class="month-arrow" id="following-month" aria-label="Next month">›</button>
     </div>
     <div class="calendar-grid" id="calendar-grid"></div>
-    <p class="calendar-caption">Your special day ♡</p>
+    <p class="calendar-caption"><!--CFG:calendarCaption-->Your special day ♡<!--/CFG:calendarCaption--></p>
    </div>
   </section>
 
@@ -445,15 +445,15 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
       </svg>
      </div>
      <div class="wish-top-copy">
-      <h2 class="wish-headline">Happy Birthday, Mamah!</h2>
-      <p class="wish-returns">Many Many Happy Returns of the Day!</p>
-      <p class="wish-dedication">My Dear Sister + Friend</p>
+      <h2 class="wish-headline"><!--CFG:wishHeadline-->Happy Birthday, Mamah!<!--/CFG:wishHeadline--></h2>
+      <p class="wish-returns"><!--CFG:wishReturns-->Many Many Happy Returns of the Day!<!--/CFG:wishReturns--></p>
+      <p class="wish-dedication"><!--CFG:wishDedication-->My Dear Sister + Friend<!--/CFG:wishDedication--></p>
      </div>
     </div>
-    <div class="wish-body"><p>আজকের দিনটা তোর জন্য খুবই স্পেশাল। এই স্পেশাল দিনে আল্লাহর কাছে একটাই দোয়া করি—পৃথিবীর সব সুখ যেন তোকে দেন, তোর জীবনের সব দুঃখ-কষ্ট যেন দূরে সরে যায়। তোর জীবনের প্রতিটি দিন যেন হাসি, আনন্দ আর ভালোবাসায় ভরে ওঠে।</p>
-     <p>জীবনের প্রতিটি দিন আরও ভালো কাটুক, আমাদের Friendship যেন এমনি থাকে। সবসময় হাসিখুশি থাকিস থাকিস। ❤️</p></div>
-    <p class="wish-friendship"><strong>Friendship</strong>can make life more beautiful...<br>And you are one of the most special friends in my life. ♡</p>
-    <p class="wish-wisher">Your Favorite Sahu</p>
+    <div class="wish-body"><!--CFG:wishBody--><p>আজকের দিনটা তোর জন্য খুবই স্পেশাল। এই স্পেশাল দিনে আল্লাহর কাছে একটাই দোয়া করি—পৃথিবীর সব সুখ যেন তোকে দেন, তোর জীবনের সব দুঃখ-কষ্ট যেন দূরে সরে যায়। তোর জীবনের প্রতিটি দিন যেন হাসি, আনন্দ আর ভালোবাসায় ভরে ওঠে।</p>
+     <p>জীবনের প্রতিটি দিন আরও ভালো কাটুক, আমাদের Friendship যেন এমনি থাকে। সবসময় হাসিখুশি থাকিস থাকিস। ❤️</p><!--/CFG:wishBody--></div>
+    <p class="wish-friendship"><strong><!--CFG:wishFriendshipHeading-->Friendship<!--/CFG:wishFriendshipHeading--></strong><!--CFG:wishFriendshipText-->can make life more beautiful...<br>And you are one of the most special friends in my life. ♡<!--/CFG:wishFriendshipText--></p>
+    <p class="wish-wisher"><!--CFG:signature-->Your Favorite Sahu<!--/CFG:signature--></p>
    </div>
    <div class="wish-bottom-art" aria-hidden="true">
     <svg viewBox="0 0 560 330" preserveAspectRatio="xMidYMid meet">
@@ -522,10 +522,10 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 
   <!-- 3. Birthday video -->
   <section class="section" id="video-section">
-   <h2 class="media-heading">A Little Birthday Surprise ♡</h2>
+   <h2 class="media-heading"><!--CFG:videoHeading-->A Little Birthday Surprise ♡<!--/CFG:videoHeading--></h2>
    <div class="video-shell">
     <video controls playsinline preload="metadata">
-     <source src="https://i.imgur.com/gH0iw88.mp4" type="video/mp4">
+     <source src="<!--CFG:videoUrl-->https://i.imgur.com/gH0iw88.mp4<!--/CFG:videoUrl-->" type="video/mp4">
      Your browser does not support video playback.
     </video>
    </div>
@@ -533,7 +533,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
 
   <!-- 4. Photo album -->
   <section class="section panel album-panel" id="album-section">
-   <h2 class="media-heading">My Special Album ♡</h2>
+   <h2 class="media-heading"><!--CFG:albumHeading-->My Special Album ♡<!--/CFG:albumHeading--></h2>
    <div class="album-grid">
         <figure class="polaroid" style="--tilt:-2deg"><img src="https://i.ibb.co.com/Tdr0tz2/1796620000357.jpg" alt="Photo memory one" loading="lazy"><figcaption>Sweet Memory ♡</figcaption></figure>
     <figure class="polaroid" style="--tilt:2deg"><img src="https://i.ibb.co.com/rKKWH7j6/1796619926693.jpg" alt="Photo memory two" loading="lazy"><figcaption>Beautiful Day</figcaption></figure>
@@ -541,13 +541,13 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
     <figure class="polaroid" style="--tilt:-2deg"><img src="https://i.ibb.co.com/JWHM3GB7/Messenger-creation-C3282483-3-D0-D-42-E3-969-B-F6430-C935-A18.jpg" alt="Photo memory four" loading="lazy"><figcaption>Good Times ♡</figcaption></figure>
     <figure class="polaroid" style="--tilt:-1deg"><img src="https://i.ibb.co.com/dwwTgCQW/Messenger-creation-0-E389112-2-D3-B-464-D-A1-F6-4-F8-B95-F4-D653.jpg" alt="Photo memory five" loading="lazy"><figcaption>Forever Friend ♡</figcaption></figure>
     <figure class="polaroid" style="--tilt:2deg"><img src="https://i.ibb.co.com/GvCgnTxV/Messenger-creation-72629-D30-323-D-472-F-B3-F8-B47-E61-E8479-B.jpg" alt="Photo memory six" loading="lazy"><figcaption>True Friendship</figcaption></figure></div>
-   <p class="album-footer">Thanks for being a part of my life ♡</p>
+   <p class="album-footer"><!--CFG:albumFooter-->Thanks for being a part of my life ♡<!--/CFG:albumFooter--></p>
   </section>
 
   <!-- 5. Premium interactive cake-cutting experience -->
   <section class="section scene-card" id="scene-section" aria-label="Cutting the cake together">
    <div class="scene-wrap">
-    <h2 class="scene-title">Cutting the Cake Together <span>♡</span></h2>
+    <h2 class="scene-title"><!--CFG:cakeHeading-->Cutting the Cake Together<!--/CFG:cakeHeading--> <span>♡</span></h2>
     <div class="scene-stage" id="scene-stage" role="button" tabindex="0" aria-label="Tap to cut the birthday cake together" aria-describedby="scene-message">
      <svg class="scene-svg" viewBox="0 0 600 635" role="img" aria-label="A fully visible pink and cream birthday cake on a gold stand, with four candles, flowers and gifts">
       <defs>
@@ -615,7 +615,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
   </section>
  </main>
 
-<audio id="background-music" src="background-music.mp3" loop preload="auto"></audio>
+<audio id="background-music" src="<!--CFG:musicUrl-->background-music.mp3<!--/CFG:musicUrl-->" loop preload="auto"></audio>
 <button class="music-button hidden" id="music-button" aria-label="Play or pause background music">♫</button>
 
 <script>
@@ -623,7 +623,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid #d87898;outli
    Opening this file directly shows the built-in defaults.
    birthday.month is 0-indexed: 0 = January ... 11 = December
 */
-const BIRTHDAY = {"name":"Your Special Friend","month":11,"day":28,"year":2026};
+const BIRTHDAY = /*CFG:birthday*/{"name":"Your Special Friend","month":11,"day":28,"year":2026}/*CFG-END:birthday*/;
 const CAKE_ANIMATION = /*CFG:cakeAnimation*/{"idleEnabled":true,"candleFlickerEnabled":true,"idleDurationSeconds":5,"flameDurationSeconds":0.65,"cutDurationSeconds":1.15,"cutDelaySeconds":0.25,"celebrationDelayMs":1700,"confettiEnabled":true,"confettiCount":20,"confettiMinDurationSeconds":2.4,"confettiMaxDurationSeconds":4}/*CFG-END:cakeAnimation*/;
 
 document.documentElement.classList.add("has-js");
@@ -638,7 +638,7 @@ const giftHit = document.getElementById("gift-hit");
 const birthdayPage = document.getElementById("birthday-page");
 const music = document.getElementById("background-music");
 const musicButton = document.getElementById("music-button");
-music.volume=0.5; // low, natural background level
+music.volume=Math.max(0,Math.min(1,Number(/*CFG:musicVolume*/0.5/*CFG-END:musicVolume*/))); // config-controlled volume
 document.title = `Happy Birthday, ${BIRTHDAY.name}!`;
 
 // Sparse sparkles — left & right edges only, centre stays clean.
