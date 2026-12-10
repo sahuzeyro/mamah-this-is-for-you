@@ -1,81 +1,103 @@
-# 🎂 Birthday Surprise — Reusable & Deploy-Ready
+# 🎂 Birthday Surprise
 
-A complete birthday surprise website (welcome gift box → music → calendar, wish,
-video, album, cake scene) that anyone can personalize **by editing only
-`config.json`** — no HTML/JS changes needed.
+একটি সুন্দর, মোবাইল-ফ্রেন্ডলি Birthday Surprise Website। নিজের নাম, জন্মদিন, Wish, ছবি, ভিডিও ও মিউজিক পরিবর্তন করতে শুধু `config.json` এডিট করুন।
 
-## Files
+## 🔗 দরকারি লিংক
 
-| File | Purpose |
-|------|---------|
-| `index.js` | Node.js server — serves the site and injects `config.json` into the page |
-| `index.html` | The complete website (design, animations, music, video player) |
-| `config.json` | **All personal content**: name, birthday date, wish texts, video link, photo links |
-| `package.json` | Run scripts (`npm start`) — zero dependencies |
-| `background-music.mp3` | Background music (looped, first-tap autoplay) |
-| `image-1.jpeg` | Default wish-section background photo |
+- **GitHub Repository:** https://github.com/sahuzeyro/mamah-this-is-for-you
+- **Render Dashboard:** https://dashboard.render.com/
+- **Render – New Web Service:** https://dashboard.render.com/select-repo?type=web
+- **Render Documentation:** https://render.com/docs
+- **UptimeRobot Dashboard:** https://dashboard.uptimerobot.com/
 
-## Run locally
+## 🚀 Render-এ চালু করার নিয়ম
 
-```bash
-npm start
-# → open http://localhost:3000
-```
+1. GitHub-এ লগইন করে উপরের Repository-টি খুলুন।
+2. [Render Dashboard](https://dashboard.render.com/) এ গিয়ে **New → Web Service** নির্বাচন করুন।
+3. GitHub Repository কানেক্ট করে `mamah-this-is-for-you` সিলেক্ট করুন।
+4. নিচের সেটিংস দিন:
 
-Requires Node.js 18+. No `npm install` needed (no dependencies).
+   | Setting | Value |
+   |---|---|
+   | Name | `birthday-surprise` |
+   | Runtime | `Node` |
+   | Branch | `main` |
+   | Build Command | ফাঁকা রাখুন |
+   | Start Command | `npm start` |
+   | Instance Type | প্রয়োজন অনুযায়ী নির্বাচন করুন |
 
-## Customize — edit only `config.json`
+5. **Create Web Service** চাপুন। Deploy শেষ হলে Render একটি ওয়েব লিংক দেবে—সেটিই সবার সঙ্গে শেয়ার করতে পারবেন।
 
-```jsonc
+## 📡 Website Uptime Monitor
+
+Website চালু হওয়ার পর Render থেকে পাওয়া সম্পূর্ণ URL কপি করুন। এরপর:
+
+1. [UptimeRobot](https://uptimerobot.com/) এ অ্যাকাউন্ট খুলুন।
+2. Dashboard থেকে **Add New Monitor** নির্বাচন করুন।
+3. Monitor Type হিসেবে **HTTP(s)** দিন।
+4. URL ঘরে আপনার Render Website URL পেস্ট করুন।
+5. Monitor Name দিন `Birthday Surprise Website`, তারপর Save করুন।
+
+এখন UptimeRobot নিয়মিত ওয়েবসাইটটি চেক করবে এবং সাইট ডাউন হলে নোটিফিকেশন দিতে পারবে।
+
+> **মনে রাখবেন:** UptimeRobot হলো Website Monitoring Service—এটি ১০০% Uptime নিশ্চিত করে না। Render-এর Free Web Service-এ ১৫ মিনিট কোনো Inbound Traffic না থাকলে Service Sleep করতে পারে; পরের Visit-এ আবার চালু হতে প্রায় এক মিনিট লাগতে পারে। সবসময় চালু রাখতে Render-এর Paid Instance প্রয়োজন হতে পারে। [Render Free Service-এর সীমাবদ্ধতা](https://render.com/docs/free)
+
+## ⚙️ নিজের মতো Customize করুন
+
+সব ব্যক্তিগত Content `config.json` ফাইলে রাখা হয়েছে। সাধারণত HTML বা JavaScript পরিবর্তন করতে হবে না।
+
+| Config Key | কী পরিবর্তন হবে |
+|---|---|
+| `birthday` | নাম ও জন্মদিনের তারিখ |
+| `welcomeAria` | Welcome Gift-এর Accessibility Text |
+| `calendarHeading`, `calendarSubheading`, `calendarCaption` | Calendar-এর লেখা |
+| `wishHeadline`, `wishReturns`, `wishDedication` | Birthday Wish-এর শিরোনাম ও Caption |
+| `wishMessage` | Wish Message-এর Paragraph |
+| `wishFriendshipHeading`, `wishFriendshipText` | Friendship Section |
+| `signature` | Wish-এর নিচের Signature |
+| `videoUrl`, `videoHeading` | Video Link ও Heading |
+| `album`, `albumHeading`, `albumFooter` | ছবির Link, Caption ও Album-এর লেখা |
+| `cakeHeading`, `cakeAnimation` | Cake Section-এর লেখা ও Animation Settings |
+| `musicUrl`, `musicVolume` | Background Music ও Volume |
+
+**জন্মদিনের মাস:** `month` এর মান ০ থেকে শুরু হবে—জানুয়ারি `0`, ফেব্রুয়ারি `1`, … ডিসেম্বর `11`।
+
+**Album Photo Format:**
+```json
 {
-  "birthday":   { "name": "Maya", "month": 11, "day": 28, "year": 2026 },
-  //               month is 0-indexed: 0 = January … 11 = December
-
-  "wishHeadline":  "Happy Birthday, Maya!",        // big wish headline
-  "wishReturns":   "Many Many Happy Returns of the Day!",
-  "wishDedication":"My Dear Sister + Friend",
-  "wishMessage":   ["First paragraph…", "Second paragraph…"],
-  "signature":     "Your Favorite Sahu",
-
-  "videoUrl":  "https://example.com/video.mp4",    // video player source
-  "wishPhoto": "image-1.jpeg",                     // wish bg — local file or full image URL
-
-  "album": [
-    { "src": "https://…/1.jpg", "caption": "Sweet Memory ♡" },
-    { "src": "https://…/2.jpg", "caption": "Beautiful Day" }
-    // … six photos recommended (tilt pattern is automatic)
-  ]
+  "src": "https://example.com/photo.jpg",
+  "alt": "Photo description",
+  "caption": "Sweet Memory ♡"
 }
 ```
 
-Save the file → refresh the browser. The server re-reads `config.json` on every
-request, so changes appear immediately (no restart).
+পরিবর্তনগুলো Save করে GitHub-এ Push করুন। Render স্বয়ংক্রিয়ভাবে নতুন Version Deploy করবে (Auto-Deploy চালু থাকলে)। Config পরিবর্তনের পর Website Refresh করলেই নতুন Content দেখা যাবে।
 
-To use your own background photo, drop the file next to `index.html` and set
-`"wishPhoto": "your-file.jpg"` (or use a full `https://` URL).
+## 💻 নিজের কম্পিউটারে চালানোর নিয়ম
 
-## Deploy on Render (free)
+প্রয়োজন: **Node.js 18 বা তার পরের Version**।
 
-1. Put this folder in a **GitHub repository** (all files above, including the
-   `.mp3` and `.jpeg`).
-2. On [render.com](https://render.com) → **New → Web Service** → connect the repo.
-3. Settings:
-   - **Runtime:** Node
-   - **Build Command:** *(leave empty)*
-   - **Start Command:** `npm start`
-4. Click **Create Web Service**. In ~1 minute you get a public link like
-   `https://birthday-surprise-xxxx.onrender.com` — share it as your birthday surprise. 🎁
+Repository Clone/Download করে Project Folder-এ Terminal খুলুন, তারপর:
 
-Any other Node host works the same way (Railway, Fly.io, Cyclic, a VPS…):
-the server reads `process.env.PORT` automatically.
+```bash
+npm start
+```
 
-## Notes
+Browser-এ খুলুন: http://localhost:3000
 
-- `index.html` also works when you double-click it directly (file://) — it shows
-  the built-in default content. Run `npm start` when you want `config.json` to apply.
-- Only the main page and media assets are served over HTTP; `config.json`,
-  `index.js` and `package.json` are not exposed, and there is no directory listing.
-- The welcome page shows only the gift box (surprise stays hidden).
-- First tap starts the background music; the ♪/♫ button toggles it any time.
-- Playing the video auto-pauses the music; it never resumes on its own —
-  the visitor can restart it with the button.
+এই Project-এ আলাদা কোনো Package Install করার প্রয়োজন নেই।
+
+## ✨ প্রধান ফিচার
+
+- Surprise Gift Box দিয়ে Birthday Page Open
+- Birthday Calendar ও Wish Message
+- Background Music ও Music On/Off Control
+- Video Section—Video চললে Background Music Pause হয়
+- Photo Album ও Caption
+- Animated Birthday Cake
+- Mobile Responsive Design
+- `config.json` থেকে Content Customize
+
+---
+
+**Made with ❤️ for a special birthday.**
