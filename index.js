@@ -99,6 +99,9 @@ function applyConfig(html, cfg) {
     "wishFriendshipText","signature","videoHeading","albumHeading",
     "albumFooter","cakeHeading"
   ].forEach(key => putText(key, cfg[key]));
+  if (typeof cfg.wishFriendshipText === "string") {
+    putHtml("wishFriendshipText", escapeHtml(cfg.wishFriendshipText).replace(/\\r?\\n/g, "<br>"));
+  }
 
   if (Array.isArray(cfg.wishMessage) && cfg.wishMessage.length) {
     const body = cfg.wishMessage.filter(p => typeof p === "string")
